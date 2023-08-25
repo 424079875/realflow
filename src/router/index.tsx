@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Suspense, FC, lazy } from 'react';
+import {BrowserRouter, Routes, Route} from "react-router-dom";
+import {Suspense, FC, lazy} from "react";
 import Home from "@/pages/Home";
 import Layout from "@components/Layout";
 import Loading from "@/components/Loading";
@@ -21,15 +21,15 @@ const MyRoute: FC = () => {
         },
         {
           path: "/setting",
-          component: lazy(() => import("@/pages/Setting"))
+          component: lazy(() => import("@/pages/Setting")),
         },
         {
           path: "/explore",
-          component: lazy(() => import("@/pages/Explore"))
+          component: lazy(() => import("@/pages/Explore")),
         },
         {
           path: "/create",
-          component: lazy(() => import("@/pages/Create"))
+          component: lazy(() => import("@/pages/Create")),
         },
       ],
     },
@@ -37,7 +37,7 @@ const MyRoute: FC = () => {
 
   return (
     <BrowserRouter>
-      <Suspense fallback={<Loading/>}>
+      <Suspense fallback={<Loading />}>
         <Routes>
           {routerList.map((item, index) => (
             <Route key={index} path={item.path} element={<item.component />}>

@@ -1,12 +1,12 @@
-import './App.css'
-import MyRoute from './router'
+import "./App.css";
+import MyRoute from "./router";
 
 function App() {
   return (
     <>
-      <MyRoute/>
+      <MyRoute />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
