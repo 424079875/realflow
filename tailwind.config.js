@@ -6,10 +6,11 @@ export default {
     extend: {
       colors: {
         "global-bg": "var(--bg-color)",
-        "link-color": "var(--link-color)",
+        "text-color": "var(--link-color)",
       },
       borderColor: {
         "border-link": "var(--link-color)",
+        "border-color": "var(--border-color)",
       },
     },
   },

@@ -25,3 +25,18 @@
   --active-bg: #29282e;
   --hover-bg: #232227;
 }
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  font-family: Cambria;
+  background-color: var(--bg-color);
+  line-height: inherit;
+}
+
+a,
+.a {
+  color: var(--link-color);
+}
