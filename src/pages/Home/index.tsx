@@ -6,7 +6,7 @@ const lngs = {
 const Home = () => {
   const {t, i18n} = useTranslation();
   return (
-    <div className=" w-full h-12 bg-green-400 text-white">
+    <div className=" w-full h-12 bg-globalBg text-white">
       <select
         onChange={(evt) => {
           i18n.changeLanguage(evt.target.value);
