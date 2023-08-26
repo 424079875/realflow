@@ -12,13 +12,26 @@ export default {
       "2xl": "1536px",
     },
     extend: {
+      padding: {
+        "px-16px": "16px",
+      },
+      width: {
+        modal: "438px",
+      },
+      maxWidth: {
+        modal: "438px",
+      },
       colors: {
         "global-bg": "var(--bg-color)",
         "text-color": "var(--link-color)",
+        mask: "rgba(0,0,0,.4)",
       },
       borderColor: {
         "border-link": "var(--link-color)",
         "border-color": "var(--border-color)",
+      },
+      animation: {
+        loading: "spin 0.7s linear infinite",
       },
     },
   },

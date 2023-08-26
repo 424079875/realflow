@@ -40,3 +40,7 @@ a,
 .a {
   color: var(--link-color);
 }
+
+* {
+  border-color: var(--border-color);
+}
