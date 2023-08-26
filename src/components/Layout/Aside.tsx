@@ -1,10 +1,11 @@
 import imgUrl from "@/utils/constants/imgUrl";
 import classNames from "classnames";
+import "./style.css";
 const Aside = ({showAside}: {showAside: boolean}) => {
   return (
     <aside
       className={classNames(
-        "w-0 fixed top-0 left-0 bottom-0 text-center overflow-hidden lg:w-[72px] duration-300 ease-in-out",
+        "w-0 fixed top-0 left-0 bottom-0 text-center overflow-hidden lg:w-[72px] width_transtion",
         showAside ? "w-[72px]" : "",
       )}
     >

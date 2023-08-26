@@ -15,6 +15,10 @@ const Layout = () => {
     if (matches || showAside) return true;
     return false;
   }, [matches, showAside]);
+  const showMask = useMemo(() => {
+    if (!matches && showAside) return true;
+    return false;
+  }, [matches, showAside]);
   return (
     <div className="w-full min-h-screen flex font">
       <Aside showAside={showAside} />
@@ -23,6 +27,13 @@ const Layout = () => {
         <div className="pt-[72px]">
           <Outlet />
         </div>
+        <div
+          onClick={changeAside}
+          className={classNames(
+            "fixed top-0 bottom-0 right-0 bg-mask -z-10 left_bg_transtion",
+            showMask ? "left-[72px] !z-10" : "",
+          )}
+        ></div>
       </section>
     </div>
   );

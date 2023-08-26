@@ -3,22 +3,34 @@ import {AnchorHTMLAttributes, PropsWithChildren, useMemo} from "react";
 import {AiOutlineLoading3Quarters} from "react-icons/ai";
 interface IButton extends AnchorHTMLAttributes<HTMLButtonElement> {
   disabled?: boolean;
+  type?: "circle" | "defaut";
   loading?: boolean;
   notPadding?: boolean;
 }
 const Button = (props: PropsWithChildren<IButton>) => {
-  const {className = "", notPadding = false, disabled, loading, children, onClick} = props;
+  const {
+    type = "defaut",
+    className = "",
+    notPadding = false,
+    disabled,
+    loading,
+    children,
+    onClick,
+  } = props;
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled || loading) return;
     onClick && onClick(e);
   };
   const padding = useMemo(() => {
-    if (notPadding) return "";
-    if (!notPadding && !loading) {
-      return "sm:px-px-16px";
+    if (type === "defaut") {
+      if (notPadding) return "";
+      if (!notPadding && !loading) {
+        return "sm:px-px-16px";
+      }
+      return "sm:px-3.5";
     }
-    return "sm:px-3.5";
-  }, [notPadding, loading]);
+    return "";
+  }, [notPadding, loading, type]);
   return (
     <button
       onClick={handleClick}

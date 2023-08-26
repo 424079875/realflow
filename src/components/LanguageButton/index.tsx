@@ -18,6 +18,7 @@ export default function LanguageButton() {
   const changeLanguate = (lang: string) => {
     console.log(i18n);
     i18n.changeLanguage(lang);
+    localStorage.setItem("lang", lang);
   };
   return (
     <div className="w-full max-w-[46px]">
