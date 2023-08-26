@@ -3,7 +3,7 @@ import {useMemo} from "react";
 import {IconType} from "react-icons";
 import {HiOutlineMoon, HiOutlineSun} from "react-icons/hi2";
 const ThemeToggle = () => {
-  const [theme, setTheme] = useTheme();
+  const {theme, setTheme} = useTheme();
   const changeTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
   };

@@ -1,15 +1,9 @@
-import {useState, useEffect} from "react";
-const localTheme = localStorage.theme ? localStorage.theme : "light";
-export default function useTheme() {
-  const [theme, setTheme] = useState(localTheme);
-  const colorTheme = theme === "dark" ? "light" : "dark";
+import {ThemeContext} from "@/components/Provides/ThemeProvide";
+import {useContext} from "react";
 
-  useEffect(() => {
-    const root = window.document.documentElement;
-    root.classList.remove(colorTheme);
-    root.classList.add(theme);
-    localStorage.setItem("theme", theme);
-  }, [theme, colorTheme]);
+const useTheme = () => {
+  const context = useContext(ThemeContext);
+  return context;
+};
 
-  return [theme, setTheme];
-}
+export default useTheme;

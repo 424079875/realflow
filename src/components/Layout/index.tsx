@@ -4,7 +4,7 @@ import Aside from "./Aside";
 
 const Layout = () => {
   return (
-    <div className="w-full h-full flex">
+    <div className="w-full min-h-screen flex">
       <Aside />
       <section className="flex-1">
         <Header />
