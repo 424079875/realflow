@@ -1,8 +1,9 @@
 import {HiBars3BottomLeft} from "react-icons/hi2";
-import ThemeToggle from "../ThemeToggle";
-import CustomButton from "@/components/ConnectButton/CustomButton";
 import {useMediaQuery} from "usehooks-ts";
 import {useMemo} from "react";
+import ConnectButton from "../ConnectButton";
+import ThemeToggle from "../ThemeToggle";
+
 interface IHeader {
   showAside: boolean;
   changeAside: () => void;
@@ -25,9 +26,7 @@ const Header = ({showAside, changeAside}: IHeader) => {
         </a>
       </div>
       <div className="flex items-center gap-2">
-        {/* <ConnectButton /> */}
-        {/* <ConnectButton /> */}
-        <CustomButton />
+        <ConnectButton />
         {showThemeToggle && <ThemeToggle />}
       </div>
     </header>
