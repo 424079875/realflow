@@ -15,6 +15,9 @@ export default {
       padding: {
         "px-16px": "16px",
       },
+      fontSize: {
+        44: ["44px", "1.1em"],
+      },
       width: {
         modal: "438px",
       },

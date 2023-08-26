@@ -1,0 +1,21 @@
+.light .hero {
+  background-image: url(../../assets/images//home/grid-light.svg);
+}
+.dark .hero {
+  background-image: url(../../assets/images//home/grid-dark.svg);
+}
+
+.hero {
+  background-repeat: repeat;
+  /* background-position: top center; */
+}
+.mono {
+  font-family:
+    Space Mono,
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -1px;
+  font-weight: 700;
+  line-height: 1.1em;
+}
