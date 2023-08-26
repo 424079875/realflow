@@ -7,7 +7,7 @@ const resources = {
   en: {
     translation: en,
   },
-  zh: {
+  "zh-CN": {
     translation: zh,
   },
 };

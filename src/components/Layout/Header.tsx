@@ -3,6 +3,7 @@ import {useMediaQuery} from "usehooks-ts";
 import {useMemo} from "react";
 import ConnectButton from "../ConnectButton";
 import ThemeToggle from "../ThemeToggle";
+import LanguageButton from "../LanguageButton";
 
 interface IHeader {
   showAside: boolean;
@@ -27,6 +28,7 @@ const Header = ({showAside, changeAside}: IHeader) => {
       </div>
       <div className="flex items-center gap-2">
         <ConnectButton />
+        <LanguageButton />
         {showThemeToggle && <ThemeToggle />}
       </div>
     </header>

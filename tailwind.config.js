@@ -25,6 +25,7 @@ export default {
         "global-bg": "var(--bg-color)",
         "text-color": "var(--link-color)",
         mask: "rgba(0,0,0,.4)",
+        "hover-bg": "var(--hover-bg)",
       },
       borderColor: {
         "border-link": "var(--link-color)",

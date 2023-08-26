@@ -12,7 +12,7 @@ const ThemeToggle = () => {
   }, [theme]);
   return (
     <button
-      className=" inline-flex justify-center items-center rounded-full border w-[46px] h-[46px] text-link-color bg-global-bg"
+      className=" inline-flex justify-center items-center rounded-full border w-[46px] h-[46px] text-link-color bg-global-bg flex-shrink-0"
       onClick={changeTheme}
     >
       <ThemeIcon size={24} />

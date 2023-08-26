@@ -19,7 +19,7 @@ const UserButton = (props: IUserButton) => {
     <Button className={className} onClick={handleClick}>
       <div className="flex justify-center items-center gap-2">
         <img className="w-[18px] h-[18px] rounded-full" src={avatarUrl} alt="" />
-        <span className="text-sm pb-[2px]">{displayName}</span>
+        <span className="hidden sm:block text-sm pb-[2px]">{displayName}</span>
         {external && (
           <span className="pb-[2px]">
             <HiOutlineArrowTopRightOnSquare />
