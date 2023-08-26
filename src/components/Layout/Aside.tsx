@@ -4,7 +4,7 @@ const Aside = ({showAside}: {showAside: boolean}) => {
   return (
     <aside
       className={classNames(
-        "w-0 text-center overflow-hidden lg:w-[72px] duration-300 ease-in-out",
+        "w-0 fixed top-0 left-0 bottom-0 text-center overflow-hidden lg:w-[72px] duration-300 ease-in-out",
         showAside ? "w-[72px]" : "",
       )}
     >

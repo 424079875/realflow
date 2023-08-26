@@ -4,12 +4,14 @@ import {useMemo} from "react";
 import ConnectButton from "../ConnectButton";
 import ThemeToggle from "../ThemeToggle";
 import LanguageButton from "../LanguageButton";
-
+import classNames from "classnames";
+import "./style.css";
 interface IHeader {
   showAside: boolean;
+  asidePadding: boolean;
   changeAside: () => void;
 }
-const Header = ({showAside, changeAside}: IHeader) => {
+const Header = ({showAside, asidePadding, changeAside}: IHeader) => {
   const matches = useMediaQuery("(min-width: 1012px)");
   console.log("matches", matches);
   const showThemeToggle = useMemo(() => {
@@ -19,17 +21,24 @@ const Header = ({showAside, changeAside}: IHeader) => {
     return true;
   }, [matches, showAside]);
   return (
-    <header className="w-full h-[72px] flex text-text-color justify-between items-center border-b border-border-color px-4">
-      <div className="flex items-center gap-6">
-        <HiBars3BottomLeft size={20} className="block lg:hidden" onClick={changeAside} />
-        <a href="/" className=" text-xl" style={{letterSpacing: 2}}>
-          snappoll
-        </a>
-      </div>
-      <div className="flex items-center gap-2">
-        <ConnectButton />
-        <LanguageButton />
-        {showThemeToggle && <ThemeToggle />}
+    <header
+      className={classNames(
+        "h-[72px] fixed  bg-global-bg top-0 right-0 text-text-color border-b border-border-color px-4 left_transtion",
+        asidePadding ? "left-[72px]" : "left-0",
+      )}
+    >
+      <div className="w-full h-full flex justify-between items-center">
+        <div className="flex items-center gap-6">
+          <HiBars3BottomLeft size={20} className="block lg:hidden" onClick={changeAside} />
+          <a href="/" className=" text-xl" style={{letterSpacing: 2}}>
+            snappoll
+          </a>
+        </div>
+        <div className="flex items-center gap-2">
+          <ConnectButton />
+          <LanguageButton />
+          {showThemeToggle && <ThemeToggle />}
+        </div>
       </div>
     </header>
   );

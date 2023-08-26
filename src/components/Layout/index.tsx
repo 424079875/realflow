@@ -1,18 +1,28 @@
-import {useState} from "react";
+import {useMemo, useState} from "react";
 import {Outlet} from "react-router-dom";
 import Header from "./Header";
 import Aside from "./Aside";
+import {useMediaQuery} from "usehooks-ts";
+import classNames from "classnames";
+import "./style.css";
 const Layout = () => {
   const [showAside, setShowAside] = useState<boolean>(true);
+  const matches = useMediaQuery("(min-width: 1012px)");
   const changeAside = () => {
     setShowAside((val) => !val);
   };
+  const asidePadding = useMemo(() => {
+    if (matches || showAside) return true;
+    return false;
+  }, [matches, showAside]);
   return (
     <div className="w-full min-h-screen flex font">
       <Aside showAside={showAside} />
-      <section className="flex-1">
-        <Header showAside={showAside} changeAside={changeAside} />
-        <Outlet />
+      <section className={classNames("flex-1 padding_transtion", asidePadding ? "pl-[72px]" : "")}>
+        <Header showAside={showAside} asidePadding={asidePadding} changeAside={changeAside} />
+        <div className="pt-[72px]">
+          <Outlet />
+        </div>
       </section>
     </div>
   );
