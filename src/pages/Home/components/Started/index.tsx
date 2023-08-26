@@ -7,8 +7,8 @@ const Started = () => {
   return (
     <TitleBox title={t("home.started")}>
       <>
-        <Button className="text-sm">{t("home.explore")}</Button>
-        <Button className="text-sm">{t("home.create")}</Button>
+        <Button className="text-xs sm:text-sm">{t("home.explore")}</Button>
+        <Button className="text-xs sm:text-sm">{t("home.create")}</Button>
       </>
     </TitleBox>
   );

@@ -22,9 +22,14 @@ const Layout = () => {
   return (
     <div className="w-full min-h-screen flex font">
       <Aside showAside={showAside} />
-      <section className={classNames("flex-1 padding_transtion", asidePadding ? "pl-[72px]" : "")}>
+      <section
+        className={classNames(
+          "flex-1 padding_transtion overflow-hidden",
+          asidePadding ? "pl-[72px]" : "",
+        )}
+      >
         <Header showAside={showAside} asidePadding={asidePadding} changeAside={changeAside} />
-        <div className="pt-[72px]">
+        <div className="pt-[72px] overflow-hidden">
           <Outlet />
         </div>
         <div

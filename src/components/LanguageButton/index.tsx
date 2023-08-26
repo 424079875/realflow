@@ -25,7 +25,7 @@ export default function LanguageButton() {
       <Popover className="relative">
         {() => (
           <>
-            <Popover.Button>
+            <Popover.Button className="outline-none">
               <Button
                 notPadding
                 className="hidden sm:flex items-center justify-center !w-[46px] !h-[46px] sm:!px-0"

@@ -4,11 +4,11 @@ import {HiOutlineExclamationTriangle} from "react-icons/hi2";
 const HomeTips = () => {
   const {t} = useTranslation();
   return (
-    <div className="flex items-center gap-4 mx-auto  rounded-lg max-w-screen-md border">
-      <span className="flex items-center justify-center bg-hover-bg w-16 px-2 py-4 text-text-color">
+    <div className="relative flex gap-4 mx-auto px-2 py-2 sm:py-4  rounded-lg max-w-screen-md border">
+      <div className="absolute left-0 top-0 w-16 flex h-full  items-center justify-center bg-hover-bg text-text-color">
         <HiOutlineExclamationTriangle size={20} />
-      </span>
-      <span>{t("home.tips")}</span>
+      </div>
+      <div className="text-xs sm:text-sm pl-16">{t("home.tips")}</div>
     </div>
   );
 };

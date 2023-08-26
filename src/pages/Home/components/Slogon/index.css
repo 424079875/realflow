@@ -1,8 +1,8 @@
 .light .hero {
-  background-image: url(../../assets/images//home/grid-light.svg);
+  background-image: url(../../../../assets/images//home/grid-light.svg);
 }
 .dark .hero {
-  background-image: url(../../assets/images//home/grid-dark.svg);
+  background-image: url(../../../../assets/images//home/grid-dark.svg);
 }
 
 .hero {

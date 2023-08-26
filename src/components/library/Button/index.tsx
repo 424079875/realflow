@@ -3,13 +3,13 @@ import {AnchorHTMLAttributes, PropsWithChildren, useMemo} from "react";
 import {AiOutlineLoading3Quarters} from "react-icons/ai";
 interface IButton extends AnchorHTMLAttributes<HTMLButtonElement> {
   disabled?: boolean;
-  type?: "circle" | "defaut";
+  buttonType?: "circle" | "defaut";
   loading?: boolean;
   notPadding?: boolean;
 }
 const Button = (props: PropsWithChildren<IButton>) => {
   const {
-    type = "defaut",
+    buttonType = "defaut",
     className = "",
     notPadding = false,
     disabled,
@@ -22,21 +22,25 @@ const Button = (props: PropsWithChildren<IButton>) => {
     onClick && onClick(e);
   };
   const padding = useMemo(() => {
-    if (type === "defaut") {
+    if (buttonType === "defaut") {
       if (notPadding) return "";
       if (!notPadding && !loading) {
-        return "sm:px-px-16px";
+        return "px-px-16px";
       }
-      return "sm:px-3.5";
+      return "px-3.5";
     }
     return "";
-  }, [notPadding, loading, type]);
+  }, [notPadding, loading, buttonType]);
+  const width = useMemo(() => {
+    return buttonType === "circle" ? "w-[46px]" : "w-auto";
+  }, [buttonType]);
   return (
     <button
       onClick={handleClick}
       className={classNames(
-        "rounded-full leading-[100%] border button h-[46px] outline-0 text-text-color focus-within:border-border-color bg-global-bg float-left w-[46px] sm:w-auto text-center",
+        "rounded-full leading-[100%] border button h-[46px] outline-0 text-text-color focus-within:border-border-color bg-global-bg float-left text-center",
         padding,
+        width,
         className,
       )}
     >

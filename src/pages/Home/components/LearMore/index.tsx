@@ -7,7 +7,7 @@ const LearMore = () => {
   return (
     <TitleBox title={t("home.learnMore")}>
       <div>
-        <Button className="text-sm">{t("home.documentation")}</Button>
+        <Button className="text-xs sm:text-sm">{t("home.documentation")}</Button>
       </div>
     </TitleBox>
   );
