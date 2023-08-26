@@ -1,7 +1,13 @@
 import imgUrl from "@/utils/constants/imgUrl";
-const Aside = () => {
+import classNames from "classnames";
+const Aside = ({showAside}: {showAside: boolean}) => {
   return (
-    <aside className="w-0 text-center overflow-hidden lg:w-[72px] duration-300 ease-in-out">
+    <aside
+      className={classNames(
+        "w-0 text-center overflow-hidden lg:w-[72px] duration-300 ease-in-out",
+        showAside ? "w-[72px]" : "",
+      )}
+    >
       <div className="w-full h-full border-r border-border-color">
         <a href="/" className="inline-flex w-full h-[72px] justify-center items-center">
           <img className="w-[32px] h-[32px]" src={imgUrl.Logo} alt="" />
