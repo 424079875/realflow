@@ -4,6 +4,7 @@ import Button from "../library/Button";
 import UserButton from "./UserButton";
 import {useDisconnect} from "wagmi";
 import {useTranslation} from "react-i18next";
+import {useNavigate} from "react-router-dom";
 export interface IAccountModalRef {
   open: () => void;
   close: () => void;
@@ -15,6 +16,7 @@ export interface IAccountModal {
 const AccountModal = forwardRef<IAccountModalRef, PropsWithChildren<IAccountModal>>(
   (props, ref) => {
     const {address, displayName} = props;
+    const navigate = useNavigate();
     const {t} = useTranslation();
     const {disconnect} = useDisconnect();
     const modalRef = useRef<IModalRef>(null);
@@ -23,6 +25,10 @@ const AccountModal = forwardRef<IAccountModalRef, PropsWithChildren<IAccountModa
       close: () => modalRef.current?.refsetOpen(false),
     }));
     const openUserDetail = () => {};
+    const openSettings = () => {
+      navigate("/setting");
+      modalRef.current?.refsetOpen(false);
+    };
     return (
       <Modal title={t("header.account")} ref={modalRef}>
         <div className="flex flex-col p-6 gap-2">
@@ -33,7 +39,7 @@ const AccountModal = forwardRef<IAccountModalRef, PropsWithChildren<IAccountModa
             address={address}
             displayName={displayName}
           />
-          <Button>{t("header.settings")}</Button>
+          <Button onClick={openSettings}>{t("header.settings")}</Button>
           <Button onClick={() => disconnect()} className=" text-red-500">
             {t("header.logout")}
           </Button>

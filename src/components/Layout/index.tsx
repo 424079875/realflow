@@ -1,24 +1,33 @@
-import {useMemo, useState} from "react";
-import {Outlet} from "react-router-dom";
+import {useEffect, useMemo, useState} from "react";
+import {Outlet, useLocation} from "react-router-dom";
 import Header from "./Header";
 import Aside from "./Aside";
 import {useMediaQuery} from "usehooks-ts";
 import classNames from "classnames";
 import "./style.css";
 const Layout = () => {
+  const location = useLocation();
   const [showAside, setShowAside] = useState<boolean>(true);
   const matches = useMediaQuery("(min-width: 1012px)");
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+
   const changeAside = () => {
     setShowAside((val) => !val);
   };
+
   const asidePadding = useMemo(() => {
     if (matches || showAside) return true;
     return false;
   }, [matches, showAside]);
+
   const showMask = useMemo(() => {
     if (!matches && showAside) return true;
     return false;
   }, [matches, showAside]);
+
   return (
     <div className="w-full min-h-screen flex font">
       <Aside showAside={showAside} />
