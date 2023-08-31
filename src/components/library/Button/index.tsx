@@ -42,6 +42,7 @@ const Button = (props: PropsWithChildren<IButton>) => {
         padding,
         width,
         className,
+        disabled ? "text-border-color cursor-not-allowed" : "",
       )}
     >
       {loading ? <AiOutlineLoading3Quarters className="animate-loading" /> : children}

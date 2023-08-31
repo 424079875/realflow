@@ -1,0 +1,22 @@
+import {useAppSelector} from "@/store/hook";
+import {Link} from "react-router-dom";
+
+const AsideFavoriteList = () => {
+  const favorites = useAppSelector((state) => state.favorite.list);
+  return (
+    <div className="w-full flex flex-col items-center gap-4">
+      {favorites.map((item) => (
+        <Link to={`/${item.id}`}>
+          <img
+            key={item.id}
+            className="w-8 h-8 rounded-sm overflow-hidden"
+            src={item.avatar}
+            alt=""
+          />
+        </Link>
+      ))}
+    </div>
+  );
+};
+
+export default AsideFavoriteList;

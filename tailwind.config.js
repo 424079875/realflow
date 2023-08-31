@@ -29,10 +29,15 @@ export default {
         "text-color": "var(--link-color)",
         mask: "rgba(0,0,0,.4)",
         "hover-bg": "var(--hover-bg)",
+        "border-color": "var(--border-color)",
+        error: "#ef4444",
+        favorite: "var(--text-color)",
       },
       borderColor: {
         "border-link": "var(--link-color)",
         "border-color": "var(--border-color)",
+        "bg-color": "var(--bg-color)",
+        "border-error": "#ef4444",
       },
       animation: {
         loading: "spin 0.7s linear infinite",

@@ -12,7 +12,7 @@
   --block-bg: white;
   --active-bg: #ededed;
   --hover-bg: #f7f7f7;
-  --hover-bg: #f1f5f9;
+  /* --hover-bg: #f1f5f9; */
 }
 .dark {
   --primary-color: #384aff;
@@ -25,17 +25,38 @@
   --block-bg: #1c1b20;
   --active-bg: #29282e;
   --hover-bg: #232227;
-  --hover-bg: #333236;
+  /* --hover-bg: #333236; */
 }
 
 html,
 body,
 #root {
+  font-size: 16px;
   width: 100%;
   height: 100%;
   /* font-family: Cambria; */
   background-color: var(--bg-color);
-  line-height: inherit;
+  line-height: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+  color: var(--text-color);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    Segoe UI,
+    Roboto,
+    Helvetica Neue,
+    Arial,
+    Noto Sans,
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    Segoe UI Symbol,
+    "Noto Color Emoji";
 }
 
 a,
@@ -45,6 +66,18 @@ a,
 
 * {
   border-color: var(--border-color);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+h5 {
+  font-size: 14px;
+  font-weight: 500;
 }
 
 @font-face {

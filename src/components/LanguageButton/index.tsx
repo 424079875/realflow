@@ -1,6 +1,5 @@
 import {Popover, Transition} from "@headlessui/react";
 import {Fragment} from "react";
-import Button from "../library/Button";
 import {HiOutlineGlobeAlt} from "react-icons/hi2";
 import {useTranslation} from "react-i18next";
 const languageList = [
@@ -26,12 +25,9 @@ export default function LanguageButton() {
         {() => (
           <>
             <Popover.Button className="outline-none">
-              <Button
-                notPadding
-                className="hidden sm:flex items-center justify-center !w-[46px] !h-[46px] sm:!px-0"
-              >
+              <div className="hidden sm:flex items-center justify-center w-[46px] h-[46px] border rounded-full">
                 <HiOutlineGlobeAlt size={20} />
-              </Button>
+              </div>
             </Popover.Button>
             <Transition
               as={Fragment}

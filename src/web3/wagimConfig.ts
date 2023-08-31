@@ -1,9 +1,10 @@
 import {configureChains, createConfig} from "wagmi";
-import {mainnet, polygon, optimism, arbitrum, base, zora} from "wagmi/chains";
 import {getDefaultWallets} from "@rainbow-me/rainbowkit";
 import {publicProvider} from "wagmi/providers/public";
+import {pegoChain, pegoTestnetChain} from "./pegoChainInfo";
+const env = import.meta.env.VITE_ENV;
 export const {chains, publicClient} = configureChains(
-  [mainnet, polygon, optimism, arbitrum, base, zora],
+  [env === "prod" ? pegoChain : pegoTestnetChain],
   [publicProvider()],
 );
 const {connectors} = getDefaultWallets({

@@ -2,7 +2,6 @@ import {BrowserRouter, Routes, Route} from "react-router-dom";
 import {Suspense, FC, lazy} from "react";
 import Home from "@/pages/Home";
 import Layout from "@components/Layout";
-import Loading from "@/components/Loading";
 interface IRoute {
   path: string;
   component: FC; // Use FC (FunctionComponent) type for component
@@ -31,13 +30,17 @@ const MyRoute: FC = () => {
           path: "/create",
           component: lazy(() => import("@/pages/Create")),
         },
+        {
+          path: "/:id",
+          component: lazy(() => import("@/pages/Dao/Detail")),
+        },
       ],
     },
   ];
 
   return (
     <BrowserRouter>
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<></>}>
         <Routes>
           {routerList.map((item, index) => (
             <Route key={index} path={item.path} element={<item.component />}>

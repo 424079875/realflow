@@ -8,8 +8,10 @@ import "./style.css";
 const Layout = () => {
   const location = useLocation();
   const [showAside, setShowAside] = useState<boolean>(true);
-  const matches = useMediaQuery("(min-width: 1012px)");
-
+  const isPc = useMediaQuery("(min-width: 1012px)");
+  useEffect(() => {
+    setShowAside(isPc);
+  }, [isPc]);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location]);
@@ -19,15 +21,14 @@ const Layout = () => {
   };
 
   const asidePadding = useMemo(() => {
-    if (matches || showAside) return true;
+    if (isPc || showAside) return true;
     return false;
-  }, [matches, showAside]);
+  }, [isPc, showAside]);
 
   const showMask = useMemo(() => {
-    if (!matches && showAside) return true;
+    if (!isPc && showAside) return true;
     return false;
-  }, [matches, showAside]);
-
+  }, [isPc, showAside]);
   return (
     <div className="w-full min-h-screen flex font">
       <Aside showAside={showAside} />

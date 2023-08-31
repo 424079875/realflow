@@ -1,0 +1,54 @@
+import {Chain} from "@rainbow-me/rainbowkit";
+export const pegoTestnetChain: Chain = {
+  id: 123456,
+  name: "PEGO Testnet",
+  network: "PEGO Testnet",
+  // iconUrl: '	https://pioneer.etmscan.network/images/ETMP-1b80e103d94f4abdaa25463dc0d9702f.svg?vsn=d',
+  iconBackground: "#000",
+  nativeCurrency: {
+    name: "PG",
+    symbol: "PG",
+    decimals: 18,
+  },
+  rpcUrls: {
+    default: {
+      http: ["https://rpc.pegotest.net"],
+      webSocket: undefined,
+    },
+    public: {
+      http: ["https://rpc.pegotest.net"],
+      webSocket: undefined,
+    },
+  },
+  blockExplorers: {
+    default: {name: "pegpScan", url: "https://scan.pegotest.net"},
+  },
+  testnet: true,
+};
+
+export const pegoChain: Chain = {
+  id: 20201022,
+  name: "PEGO Mainnet",
+  network: "PEGO Mainnet",
+  // iconUrl: '	https://pioneer.etmscan.network/images/ETMP-1b80e103d94f4abdaa25463dc0d9702f.svg?vsn=d',
+  iconBackground: "#000",
+  nativeCurrency: {
+    name: "PG",
+    symbol: "PG",
+    decimals: 18,
+  },
+  rpcUrls: {
+    default: {
+      http: ["https://pegorpc.com"],
+      webSocket: undefined,
+    },
+    public: {
+      http: ["https://pegorpc.com"],
+      webSocket: undefined,
+    },
+  },
+  blockExplorers: {
+    default: {name: "pegpScan", url: "https://scan.pego.network"},
+  },
+  testnet: false,
+};

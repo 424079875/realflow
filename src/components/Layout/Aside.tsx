@@ -1,6 +1,7 @@
-import imgUrl from "@/utils/constants/imgUrl";
 import classNames from "classnames";
 import "./style.css";
+import {Logo} from "@/utils/constants/assets";
+import AsideFavoriteList from "./AsideFavoriteList";
 const Aside = ({showAside}: {showAside: boolean}) => {
   return (
     <aside
@@ -11,8 +12,9 @@ const Aside = ({showAside}: {showAside: boolean}) => {
     >
       <div className="w-full h-full border-r border-border-color">
         <a href="/" className="inline-flex w-full h-[72px] justify-center items-center">
-          <img className="w-[32px] h-[32px]" src={imgUrl.Logo} alt="" />
+          <img className="w-[32px] h-[32px]" src={Logo} alt="" />
         </a>
+        <AsideFavoriteList />
       </div>
     </aside>
   );

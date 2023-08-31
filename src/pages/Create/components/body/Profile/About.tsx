@@ -1,0 +1,21 @@
+import React from "react";
+import FormItem from "../../Form/FormItem";
+import TextArea from "@/components/TextArea";
+import {useAppDispatch, useAppSelector} from "@/store/hook";
+import {setProfileItem} from "@/store/module/create";
+
+const ProfileAbout = () => {
+  const dispatch = useAppDispatch();
+  const about = useAppSelector((state) => state.create.profile.about);
+  const changeAbout = (e: React.FocusEvent<HTMLTextAreaElement>) => {
+    console.log(e.target.value);
+    dispatch(setProfileItem({name: e.target.value}));
+  };
+  return (
+    <FormItem label="create.profile.about">
+      <TextArea placeholder="Dao description" defaultValue={about} onBlurCapture={changeAbout} />
+    </FormItem>
+  );
+};
+
+export default ProfileAbout;

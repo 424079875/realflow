@@ -24,7 +24,9 @@ const AccountModal = forwardRef<IAccountModalRef, PropsWithChildren<IAccountModa
       open: () => modalRef.current?.refsetOpen(true),
       close: () => modalRef.current?.refsetOpen(false),
     }));
-    const openUserDetail = () => {};
+    const openUserDetail = () => {
+      window.open(`https://scan.pegotest.net/address/${address}`);
+    };
     const openSettings = () => {
       navigate("/setting");
       modalRef.current?.refsetOpen(false);
@@ -40,7 +42,7 @@ const AccountModal = forwardRef<IAccountModalRef, PropsWithChildren<IAccountModa
             displayName={displayName}
           />
           <Button onClick={openSettings}>{t("header.settings")}</Button>
-          <Button onClick={() => disconnect()} className=" text-red-500">
+          <Button onClick={() => disconnect()} className=" !text-red-500">
             {t("header.logout")}
           </Button>
         </div>
