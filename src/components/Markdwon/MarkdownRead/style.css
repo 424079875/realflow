@@ -1,0 +1,34 @@
+.markdown_read h1,
+.markdown_read h2,
+.markdown_read h3,
+.markdown_read h4,
+.markdown_read h5,
+.markdown_read h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  line-height: 1.4 !important;
+}
+.markdown_read h1 {
+  font-size: 1.25em;
+  margin-top: 0 !important;
+}
+
+.markdown_read h2 {
+  font-size: 1.15em;
+}
+
+.markdown_read h3 {
+  font-size: 1em;
+}
+.markdown_read h4 {
+  font-size: 1em;
+}
+
+.markdown_read h5 {
+  font-size: 1em;
+}
+
+.markdown_read h6 {
+  font-size: 1em;
+  margin-bottom: 0 !important;
+}

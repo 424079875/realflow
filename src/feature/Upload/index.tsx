@@ -3,12 +3,14 @@ import Upload from "../../components/library/Upload";
 import {HiOutlinePencil} from "react-icons/hi";
 import Loading from "../../components/library/Loading";
 import {useState} from "react";
+import classNames from "classnames";
 interface IUploadBox {
   imageUrl: string;
+  prevent?: boolean;
   onSuccess?: (url: string) => void;
 }
 const UploadBox = (props: IUploadBox) => {
-  const {imageUrl, onSuccess} = props;
+  const {imageUrl, onSuccess, prevent = false} = props;
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const onUpload = async (file: File | FileList) => {
     console.log(file);
@@ -20,9 +22,12 @@ const UploadBox = (props: IUploadBox) => {
   };
   return (
     <div className={`relative w-full h-full bg-border-color group cursor-pointer overflow-hidden`}>
-      <Upload handleUpload={onUpload} loading={isLoading}>
+      <Upload handleUpload={onUpload} prevent={prevent} loading={isLoading}>
         {imageUrl && (
-          <img src={imageUrl} className={`w-full h-full object-cover group-hover:opacity-80`} />
+          <img
+            src={imageUrl}
+            className={`w-full h-full object-cover ${!prevent && "group-hover:opacity-80"}`}
+          />
         )}
       </Upload>
       {isLoading ? (
@@ -30,7 +35,12 @@ const UploadBox = (props: IUploadBox) => {
           <Loading />
         </span>
       ) : (
-        <span className="hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-text-color group-hover:block">
+        <span
+          className={classNames(
+            "hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-text-color",
+            !prevent && "group-hover:block",
+          )}
+        >
           <HiOutlinePencil size={20} />
         </span>
       )}

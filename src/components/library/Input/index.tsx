@@ -17,7 +17,6 @@ const Input = (props: IInput) => {
     className = "",
     defaultValue = "",
     disabled = false,
-    inputClassName = "",
     onBlurCapture,
     ...reset
   } = props;
@@ -37,7 +36,7 @@ const Input = (props: IInput) => {
       ref={inputRef}
       {...reset}
       className={classNames(
-        `block font-normal ring-0 outline-none text-text-color bg-border-color w-full ${inputClassName}`,
+        `block font-normal ring-0 outline-none text-text-color bg-border-color w-full`,
         disabled ? "cursor-not-allowed" : "cursor-auto",
         className,
       )}

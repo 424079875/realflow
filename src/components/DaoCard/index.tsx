@@ -3,6 +3,7 @@ import CountStatistics from "../CountStatistics";
 import Favorite from "./Favorite";
 import {useMemo} from "react";
 import {IDaoCard} from "@/type/store/daoCard";
+import Avatar from "../library/Avatar";
 
 export interface IDaoCardAndFun extends IDaoCard {
   onFavorite?: (id: number) => void;
@@ -22,11 +23,12 @@ const DaoCard = (props: IDaoCardAndFun) => {
     >
       <div>
         <div className="flex justify-between items-start">
-          <img
+          {/* <img
             className="avatar w-8 h-8 object-cover rounded-sm overflow-hidden"
             src={avatar}
             alt="dao avatar"
-          />
+          /> */}
+          <Avatar image={avatar} className="rounded-sm overflow-hidden" />
           <Favorite
             className=" hidden group-hover:block"
             isFavorite={isFavorite}

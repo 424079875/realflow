@@ -70,7 +70,7 @@ const Modal = forwardRef<IModalRef, PropsWithChildren<IModal>>((props, ref) => {
         <div className="fixed inset-0 z-[51] overflow-y-auto">
           <div
             className={classNames(
-              "flex min-h-full items-end justify-center p-4 sm:items-center sm:p-0",
+              "flex min-h-full justify-center p-4 items-center sm:p-0",
               containerClass,
             )}
           >

@@ -1,19 +1,17 @@
 import {AnchorHTMLAttributes} from "react";
 import UploadBox from "./index";
 import classNames from "classnames";
-import {useAppDispatch, useAppSelector} from "@/store/hook";
-import {setProfileItem} from "@/store/module/create";
-interface IBackgroundUpload extends AnchorHTMLAttributes<HTMLDivElement> {}
+interface IBackgroundUpload extends AnchorHTMLAttributes<HTMLDivElement> {
+  image: string;
+  bannerHegith?: string;
+  prevent?: boolean;
+  onSuccess: (url: string) => void;
+}
 const BackgroundUpload = (props: IBackgroundUpload) => {
-  const dispatch = useAppDispatch();
-  const {className = ""} = props;
-  const background = useAppSelector((state) => state.create.profile.background);
-  const uploadSuccess = (url: string) => {
-    dispatch(setProfileItem({background: url}));
-  };
+  const {className = "", bannerHegith = "h-[100px]", image, prevent = false, onSuccess} = props;
   return (
-    <div className={classNames(className, "h-[100px]")}>
-      <UploadBox imageUrl={background} onSuccess={uploadSuccess} />
+    <div className={classNames(className, bannerHegith)}>
+      <UploadBox imageUrl={image} onSuccess={onSuccess} prevent={prevent} />
     </div>
   );
 };

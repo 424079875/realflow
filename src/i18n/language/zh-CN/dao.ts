@@ -1,0 +1,33 @@
+export default {
+  newProposals: "发起提案",
+  edit: "编辑资料",
+  favorites: "添加收藏夹",
+  power: "您的投票权",
+  active: "正在进行的提案",
+  close: "已经结束的提案",
+  proposalsTitle: "提案",
+  treasury: "国库",
+  tokens: "TOKENS",
+  nfts: "NFTS",
+  empty: "这里没有提案。",
+  transaction: "Ethereum交易",
+  voting: "投票权",
+  openZeppelin: "OpenZeppelin 投票",
+  timelock: "时间锁",
+  proposals: {
+    status: {
+      any: "全部",
+      active: "正在进行",
+      close: "已完成",
+      pending: "等待中",
+    },
+  },
+  setting: {
+    voting: "投票",
+    controller: "控制器",
+    auths: "验证器",
+    validation: "提案验证",
+    startegie: "策略",
+    excution: "执行",
+  },
+};

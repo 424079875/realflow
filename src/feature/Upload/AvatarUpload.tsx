@@ -1,16 +1,18 @@
 import {AnchorHTMLAttributes} from "react";
 import classNames from "classnames";
 import UploadBox from "./index";
-import {useAppDispatch, useAppSelector} from "@/store/hook";
-import {setProfileItem} from "@/store/module/create";
-interface IAvatarUpload extends AnchorHTMLAttributes<HTMLDivElement> {}
+interface IAvatarUpload extends AnchorHTMLAttributes<HTMLDivElement> {
+  image: string;
+  prevent?: boolean;
+  onSuccess?: (url: string) => void;
+}
 const AvatarUpload = (props: IAvatarUpload) => {
-  const dispatch = useAppDispatch();
-  const {className = ""} = props;
-  const avatar = useAppSelector((state) => state.create.profile.avatar);
-  const uploadSuccess = (url: string) => {
-    dispatch(setProfileItem({avatar: url}));
-  };
+  const {className = "", image, prevent = false, onSuccess} = props;
+  // const dispatch = useAppDispatch();
+  // const avatar = useAppSelector((state) => state.create.profile.avatar);
+  // const uploadSuccess = (url: string) => {
+  //   dispatch(setProfileItem({avatar: url}));
+  // };
   return (
     <div
       className={classNames(
@@ -18,7 +20,7 @@ const AvatarUpload = (props: IAvatarUpload) => {
         "w-[88px] h-[88px] border-[4px] rounded-lg overflow-hidden border-bg-color shadow-sm",
       )}
     >
-      <UploadBox imageUrl={avatar} onSuccess={uploadSuccess} />
+      <UploadBox prevent={prevent} imageUrl={image} onSuccess={onSuccess} />
     </div>
   );
 };

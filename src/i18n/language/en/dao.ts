@@ -1,0 +1,33 @@
+export default {
+  newProposals: "New proposal",
+  edit: "Edit profile",
+  favorites: "Add to favorites",
+  power: "Your voting power",
+  active: "ACTIVE PROPOSALS",
+  close: "CLOSED PROPOSALS",
+  proposalsTitle: "PROPOSALS",
+  treasury: "TREASURY",
+  tokens: "TOKENS",
+  nfts: "NFTS",
+  empty: "There are no proposals here.",
+  transaction: "Ethereum transaction",
+  voting: "Voting power",
+  openZeppelin: "OpenZeppelin Votes",
+  timelock: "Timelock",
+  proposals: {
+    status: {
+      any: "Any",
+      active: "Active",
+      close: "Closed",
+      pending: "Pending",
+    },
+  },
+  setting: {
+    voting: "VOTING",
+    controller: "CONTROLLER",
+    auths: "AUTH(S)",
+    validation: "PROPOSAL VALIDATION",
+    startegie: "STRATEGIE(S)",
+    excution: "EXECUTION(S)",
+  },
+};

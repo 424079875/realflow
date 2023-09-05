@@ -4,11 +4,26 @@ export interface IProfile {
   background: string;
   about: string;
   website: string;
-  github: string;
   twitter: string;
   discord: string;
-  symbol: string;
-  network: string;
+  telegram: string;
 }
 
-export interface IStrategies {}
+export interface IStrategies {
+  tokenAddress: string;
+  decimals: string;
+  symbol: string;
+}
+
+export interface IExecution {
+  quorum: string;
+  timeDay: string;
+  timeHours: string;
+  timeMin: string;
+}
+
+export interface IVotings {
+  delay: string;
+  minDuration: string;
+  maxDuration: string;
+}

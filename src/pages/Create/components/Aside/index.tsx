@@ -17,7 +17,7 @@ const CreateAside = (props: ICreateAside) => {
     }
   };
   return (
-    <ul className="flex fixed lg:sticky top-[72px] inset-x-0 p-3 border-b z-10 bg-skin-bg lg:top-auto lg:inset-x-auto lg:p-0 lg:pr-5 lg:border-0 lg:flex-col gap-1 min-w-[180px] overflow-auto">
+    <ul className="flex fixed lg:sticky top-[72px] inset-x-0 p-3 border-b z-10 bg-global-bg lg:top-auto lg:inset-x-auto lg:p-0 lg:pr-5 lg:border-0 lg:flex-col gap-1 min-w-[180px] overflow-auto">
       {stepList.map((item, index) => (
         <StepItem
           key={item.label}

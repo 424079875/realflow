@@ -1,4 +1,4 @@
-import {IProfile} from "@/type/store/create";
+import {IExecution, IProfile, IStrategies, IVotings} from "@/type/store/create";
 
 export const profileDefaultValue: IProfile = {
   name: "",
@@ -6,9 +6,26 @@ export const profileDefaultValue: IProfile = {
   background: "",
   about: "",
   website: "",
-  github: "",
+  telegram: "",
   twitter: "",
   discord: "",
+};
+
+export const strategiesDefaultValue: IStrategies = {
+  tokenAddress: "",
+  decimals: "",
   symbol: "",
-  network: "",
+};
+
+export const executionDefaultValue: IExecution = {
+  quorum: "",
+  timeDay: "",
+  timeHours: "",
+  timeMin: "",
+};
+
+export const votingsDefaultValue: IVotings = {
+  delay: "",
+  minDuration: "",
+  maxDuration: "",
 };

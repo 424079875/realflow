@@ -20,7 +20,7 @@ export default function LanguageButton() {
     localStorage.setItem("lang", lang);
   };
   return (
-    <div className="w-full max-w-[46px]">
+    <div className="w-full max-w-fit">
       <Popover className="relative">
         {() => (
           <>

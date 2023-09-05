@@ -6,11 +6,12 @@ interface IAvatarProps {
   image?: string;
   width?: number;
   height?: number;
+  rounded?: boolean;
   onClick?: () => void;
 }
 const Avatar = (props: IAvatarProps) => {
   const {theme} = useTheme();
-  const {className = "", image = "", width = 40, height = 40, onClick} = props;
+  const {className = "", image = "", width = 32, height = 32, rounded = false, onClick} = props;
   const imageStyle = useMemo(() => {
     return {
       height: height + "px",
@@ -75,10 +76,12 @@ const Avatar = (props: IAvatarProps) => {
   };
 
   return (
-    <div style={imageStyle} onClick={handleClick}>
+    <div style={imageStyle} className="flex-shrink-0" onClick={handleClick}>
       {image ? (
         <img
-          className={`inline-block rounded-full object-cover w-full h-full ${className}`}
+          className={`inline-block object-cover w-full h-full ${
+            rounded ? "rounded-full" : "rounded-sm"
+          } ${className}`}
           src={image}
           alt="avatar"
         />

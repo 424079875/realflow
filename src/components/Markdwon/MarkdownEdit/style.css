@@ -1,0 +1,23 @@
+.rc-md-editor {
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  padding-bottom: 0px !important;
+  background: var(--bg-color);
+
+  overflow: hidden;
+}
+.rc-md-navigation {
+  background: var(--bg-color) !important;
+  padding: 8px 16px !important;
+  justify-content: flex-end !important;
+  border-bottom: none !important;
+}
+.editor-container .sec-md {
+  border-right: none !important;
+}
+.rc-md-editor .rc-md-navigation .button-wrap .button {
+  color: var(--text-color);
+}
+.rc-md-editor .rc-md-navigation .button-wrap .button:hover {
+  color: var(--link-color);
+}

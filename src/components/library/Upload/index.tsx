@@ -5,6 +5,7 @@ interface IUpload {
   loading?: boolean;
   max?: number;
   acceptType?: string;
+  prevent?: boolean;
   handleUpload: (file: File | FileList) => void;
 }
 const Upload = (props: PropsWithChildren<IUpload>) => {
@@ -12,12 +13,14 @@ const Upload = (props: PropsWithChildren<IUpload>) => {
     acceptType = "image/png, image/jpeg, image/gif",
     multiple = false,
     loading = false,
+    prevent = false,
     max = 5,
     handleUpload,
     children,
   } = props;
   const uploadRef = useRef<HTMLInputElement | null>(null);
   const openUpload = () => {
+    if (prevent) return;
     if (loading) return;
     if (uploadRef.current) {
       uploadRef.current.value = "";

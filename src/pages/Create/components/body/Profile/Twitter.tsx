@@ -1,5 +1,5 @@
 import React from "react";
-import FormItem from "../../Form/FormItem";
+import FormItem from "@/components/Form/FormItem";
 import Input from "@/components/library/Input";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
 import {setProfileItem} from "@/store/module/create";

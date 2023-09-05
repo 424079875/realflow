@@ -1,13 +1,35 @@
 import Avatar from "@/components/library/Avatar";
-
-const ListItem = () => {
+import classNames from "classnames";
+import {PropsWithChildren} from "react";
+export interface IListItem {
+  avatar: string;
+  label: string;
+  desc: string;
+  value: string;
+  disabled?: boolean;
+  className?: string;
+}
+interface IListItemProps extends IListItem {
+  onClick?: () => void;
+}
+const ListItem = (props: PropsWithChildren<IListItemProps>) => {
+  const {avatar, label, desc, className = "", onClick, children} = props;
+  const handleClick = () => {
+    onClick && onClick();
+  };
   return (
-    <div className="flex items-center">
-      <Avatar />
-      <div>
-        <span>1</span>
-        <span>2</span>
+    <div
+      className={classNames("flex items-center justify-between cursor-pointer", className)}
+      onClick={handleClick}
+    >
+      <div className="flex items-center gap-4">
+        <Avatar image={avatar} rounded className=" flex-shrink-0" />
+        <div className="w-full flex flex-col">
+          <span className="text-text-color">{label}</span>
+          <span className="text-sm">{desc}</span>
+        </div>
       </div>
+      {children}
     </div>
   );
 };

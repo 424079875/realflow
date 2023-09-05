@@ -1,6 +1,6 @@
 import React from "react";
-import FormItem from "../../Form/FormItem";
-import TextArea from "@/components/TextArea";
+import FormItem from "@/components/Form/FormItem";
+import TextArea from "@/components/library/TextArea";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
 import {setProfileItem} from "@/store/module/create";
 

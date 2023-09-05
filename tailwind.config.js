@@ -27,11 +27,14 @@ export default {
       colors: {
         "global-bg": "var(--bg-color)",
         "text-color": "var(--link-color)",
+        "secourd-text-color": "var(--text-color)",
         mask: "rgba(0,0,0,.4)",
         "hover-bg": "var(--hover-bg)",
         "border-color": "var(--border-color)",
         error: "#ef4444",
         favorite: "var(--text-color)",
+        heading: "var(--heading-color)",
+        "media-color": "var(--media-color)",
       },
       borderColor: {
         "border-link": "var(--link-color)",

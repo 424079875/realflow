@@ -1,27 +1,41 @@
-import AvatartAndBackground from "./AvatartAndBackground";
+import AvatartAndBackground from "../../../../../components/AvatartAndBackground";
 import ProfileName from "./Name";
 import ProfileAbout from "./About";
 import ProfileWebsite from "./Website";
-import ProfileGithub from "./Github";
+import ProfileTelegram from "./Telegram";
 import ProfileTwitter from "./Twitter";
 import ProfileDiscord from "./Discord";
-import ProfileSymbol from "./Symbol";
 import FormButton from "../../Form/FormButton";
 import useIsNext from "@/pages/Create/hook/useIsNext";
+import {useAppDispatch, useAppSelector} from "@/store/hook";
+import {setProfileItem} from "@/store/module/create";
 
 const Profile = () => {
+  const dispatch = useAppDispatch();
   const {profileIsNext} = useIsNext();
+  const background = useAppSelector((state) => state.create.profile.background);
+  const avatar = useAppSelector((state) => state.create.profile.avatar);
+  const uploadBgSuccess = (url: string) => {
+    dispatch(setProfileItem({background: url}));
+  };
+  const uploaAvatardSuccess = (url: string) => {
+    dispatch(setProfileItem({avatar: url}));
+  };
   return (
     <div className="w-full">
-      <AvatartAndBackground />
+      <AvatartAndBackground
+        background={background}
+        avatar={avatar}
+        onAvatarSuccess={uploaAvatardSuccess}
+        onBackgroundSuccess={uploadBgSuccess}
+      />
       <div className="w-full px-6">
         <ProfileName />
         <ProfileAbout />
         <ProfileWebsite />
-        <ProfileGithub />
         <ProfileTwitter />
         <ProfileDiscord />
-        <ProfileSymbol />
+        <ProfileTelegram />
       </div>
       <FormButton isNext={profileIsNext} />
     </div>

@@ -1,0 +1,48 @@
+import MarkdownEdit from "@/components/Markdwon/MarkdownEdit";
+import MarkdownRead from "@/components/Markdwon/MarkdownRead";
+import Tab from "@/components/library/Tab";
+import {useMemo, useState} from "react";
+const editTab = [
+  {
+    name: "proposals.create.write",
+    value: "write",
+  },
+  {
+    name: "proposals.create.prrview",
+    value: "prrview",
+  },
+];
+const EditBox = () => {
+  const [markdown, setMarkdown] = useState<string>("");
+  const [currentTab, setCurrentTab] = useState<string>("write");
+  const changeTab = (tab: string) => {
+    setCurrentTab(tab);
+  };
+  const onChangeMarkdown = (value: string) => {
+    setMarkdown(value);
+  };
+  const currentPage = useMemo(() => {
+    return currentTab === "write" ? (
+      <MarkdownEdit defaultValue={markdown} onChangeMarkdown={onChangeMarkdown} />
+    ) : (
+      <div className="border rounded-lg h-full min-h-[300px] py-2 px-4">
+        <MarkdownRead markdown={markdown} />
+      </div>
+    );
+  }, [currentTab, markdown]);
+  return (
+    <>
+      <Tab
+        className="!px-0"
+        showBottomBorder={false}
+        tabsList={editTab}
+        defaultTab={currentTab}
+        onTabChange={changeTab}
+      />
+      {/* <MarkdownEdit defaultValue={""} /> */}
+      {currentPage}
+    </>
+  );
+};
+
+export default EditBox;

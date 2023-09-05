@@ -12,6 +12,7 @@
   --block-bg: white;
   --active-bg: #ededed;
   --hover-bg: #f7f7f7;
+  --media-color: #606060;
   /* --hover-bg: #f1f5f9; */
 }
 .dark {
@@ -25,6 +26,7 @@
   --block-bg: #1c1b20;
   --active-bg: #29282e;
   --hover-bg: #232227;
+  --media-color: #505050;
   /* --hover-bg: #333236; */
 }
 
@@ -35,7 +37,7 @@ body,
   width: 100%;
   height: 100%;
   /* font-family: Cambria; */
-  background-color: var(--bg-color);
+  background-color: var(--bg-color) !important;
   line-height: 1.5rem;
   -webkit-text-size-adjust: 100%;
   -moz-tab-size: 4;
