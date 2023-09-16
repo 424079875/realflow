@@ -13,10 +13,10 @@ const UploadBox = (props: IUploadBox) => {
   const {imageUrl, onSuccess, prevent = false} = props;
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const onUpload = async (file: File | FileList) => {
-    console.log(file);
+    //console.log(file);
     setIsLoading(true);
     const res = await uploadIPFS(file as File);
-    console.log(res);
+    //console.log(res);
     onSuccess && onSuccess(res);
     setIsLoading(false);
   };

@@ -1,12 +1,14 @@
 import MarkdownRead from "@/components/Markdwon/MarkdownRead";
-
-const ProposalsContext = () => {
+interface IProposalsContext {
+  title: string;
+  content: string;
+}
+const ProposalsContext = (props: IProposalsContext) => {
+  const {title, content} = props;
   return (
-    <div className="px-4 mx-auto pt-5 pb-4 max-w-[630px]">
-      <h1 className="mb-4 text-[36px] leading-[1.3em]">
-        Nullam non nisi est sit amet facilisis magna etiam
-      </h1>
-      <MarkdownRead markdown={"1231231232 demo"} />
+    <div className="pt-5 pb-10 w-full overflow-hidden">
+      <h1 className="mb-6 text-[34px] leading-[1.3em]">{title}</h1>
+      <MarkdownRead markdown={content} />
     </div>
   );
 };

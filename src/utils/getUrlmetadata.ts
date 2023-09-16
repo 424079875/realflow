@@ -16,7 +16,7 @@ export default async (url: string) => {
   const iframelyUrl = `https://cdn.iframe.ly/api/iframely?url=${encodeURI(url)}&api_key=${key}`;
   const res = await axios.get(iframelyUrl);
   const info = res.data as IWebsiteInfo;
-  console.log("res12", res.data);
+  //console.log("res12", res.data);
   websiteInfo.logo = info.links.icon[0].href;
   websiteInfo.name = info.meta.title;
   websiteInfo.descript = info.meta.description;

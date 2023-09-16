@@ -5,26 +5,32 @@ import Aside from "./Aside";
 import {useMediaQuery} from "usehooks-ts";
 import classNames from "classnames";
 import "./style.css";
+import {useAppDispatch, useAppSelector} from "@/store/hook";
+import {setAside} from "@/store/module/common";
 const Layout = () => {
+  const dispatch = useAppDispatch();
   const location = useLocation();
   const params = useParams();
-  const [showAside, setShowAside] = useState<boolean>(true);
+  const showAside = useAppSelector((state) => state.common.showAside);
+  // const [showAside, setShowAside] = useState<boolean>(true);
   const [showHeader, setShowHeader] = useState<boolean>(true);
   const isPc = useMediaQuery("(min-width: 1012px)");
   useEffect(() => {
-    setShowAside(isPc);
-  }, [isPc]);
+    dispatch(setAside(isPc));
+  }, [isPc, dispatch]);
   useEffect(() => {
-    console.log("location", location);
-    console.log("params", params);
+    //console.log("location", location);
+    //console.log("params", params);
     window.scrollTo(0, 0);
     if (params.id && params.draftsId) {
       setShowHeader(false);
+    } else {
+      setShowHeader(true);
     }
   }, [location, params]);
 
   const changeAside = () => {
-    setShowAside((val) => !val);
+    dispatch(setAside(!showAside));
   };
 
   const asidePadding = useMemo(() => {

@@ -2,18 +2,21 @@ import {Link} from "react-router-dom";
 import CountStatistics from "../CountStatistics";
 import Favorite from "./Favorite";
 import {useMemo} from "react";
-import {IDaoCard} from "@/type/store/daoCard";
 import Avatar from "../library/Avatar";
+import {IExplore} from "@/type/explore";
 
-export interface IDaoCardAndFun extends IDaoCard {
-  onFavorite?: (id: number) => void;
+export interface IDaoCardAndFun extends IExplore {
+  onFavorite?: (id: string) => void;
 }
 const DaoCard = (props: IDaoCardAndFun) => {
-  const {id, avatar, isFavorite, daoAbout, daoName, proposals, votes, onFavorite} = props;
+  const {id, isFavorite, metadata, proposals, votes, onFavorite} = props;
+  console.log("proposals", proposals);
+  console.log("proposals", proposals.length);
   const url = useMemo(() => {
     return `/${id}`;
   }, [id]);
   const handleFavorite = () => {
+    //console.log("id", id);
     onFavorite && onFavorite(id);
   };
   return (
@@ -28,17 +31,17 @@ const DaoCard = (props: IDaoCardAndFun) => {
             src={avatar}
             alt="dao avatar"
           /> */}
-          <Avatar image={avatar} className="rounded-sm overflow-hidden" />
+          <Avatar image={metadata.avatar} className="rounded-sm overflow-hidden" />
           <Favorite
             className=" hidden group-hover:block"
             isFavorite={isFavorite}
             onClick={handleFavorite}
           />
         </div>
-        <h3 className="name truncate pt-3 pb-1">{daoName}</h3>
-        <h5 className="about line-clamp-2">{daoAbout}</h5>
+        <h3 className="name truncate pt-3 pb-1">{metadata.name}</h3>
+        <h5 className="about line-clamp-2">{metadata.about}</h5>
       </div>
-      <CountStatistics className="text-sm font-medium" proposals={proposals} votes={votes} />
+      <CountStatistics className="text-sm font-medium" proposals={proposals.length} votes={votes} />
     </Link>
   );
 };

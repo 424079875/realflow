@@ -4,7 +4,7 @@ import {HiOutlineGlobeAlt} from "react-icons/hi";
 interface IDaoInfo {
   name: string;
   proposals: number;
-  votes: number;
+  votes: string;
   website?: string;
   twitter?: string;
   discord?: string;

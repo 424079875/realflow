@@ -1,4 +1,4 @@
-import Empty from "../Components/Empty";
+import Empty from "../../../components/Empty";
 import IToken from "@/type/dao/token";
 import Erc20TokenItem from "../Components/Erc20TokenItem";
 interface IERC20List {
@@ -7,7 +7,7 @@ interface IERC20List {
 const Erc20List = (props: IERC20List) => {
   const {list} = props;
   if (list.length === 0) {
-    return <Empty />;
+    return <Empty tips="common.noToken" />;
   }
   return (
     <div>

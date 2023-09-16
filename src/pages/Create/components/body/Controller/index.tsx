@@ -1,16 +1,18 @@
 import FormItem from "@/components/Form/FormItem";
 import Input from "@/components/library/Input";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
-import {setController} from "@/store/module/create";
+import {setController, setisCreateding} from "@/store/module/create";
 import checkAddress from "@/utils/checkAddress";
 import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import FormButton from "../../Form/FormButton";
 import {useAccount} from "wagmi";
+import useCreate from "@/pages/Create/hook/useCreate";
 
 const Controller = () => {
   const dispatch = useAppDispatch();
   const {address} = useAccount();
+  const {createGov} = useCreate();
   const [error, setError] = useState<boolean>(false);
   const {t} = useTranslation();
   const controller = useAppSelector((state) => state.create.controller);
@@ -26,12 +28,18 @@ const Controller = () => {
     const isAddress = checkAddress(value);
     setError(!isAddress);
   };
+  const createDao = () => {
+    //console.log("create");
+    dispatch(setisCreateding(true));
+    createGov();
+    //upload info to ipfs;
+  };
   return (
     <div>
       <FormItem error={error} label={t("create.controller.title")} errorMsg={errorMessage}>
         <Input defaultValue={controller} onBlurCapture={changeValue} />
       </FormItem>
-      <FormButton isNext={!error} />
+      <FormButton nextText="create.createButton" isNext={!error} handleNext={createDao} />
     </div>
   );
 };

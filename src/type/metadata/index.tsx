@@ -1,4 +1,10 @@
-export interface IMatadata {
+export interface IProposalsMetadata {
+  title: string;
+  content: string;
+  discustion: string;
+}
+
+export interface IDaoMatadata {
   avatar: string;
   banner: string;
   about: string;

@@ -51,6 +51,7 @@ export default {
     delay: "Voting delay in blocks",
     minDuration: "Min. voting duration in blocks",
     maxDuration: "Max. voting duration in blocks",
+    time: "about {{time}}",
   },
   controller: {
     title: "Controller",
@@ -59,6 +60,15 @@ export default {
   vaildaMsg: {
     stringError: "Must not have fewer than 1 characters.",
   },
+  creating: {
+    title: "Create new space",
+    tips: "Do not refresh this page until process is complete.",
+    step1: "Check approve",
+    step2: "Upload IPFS",
+    step3: "Deploying Timelock execution strategy",
+  },
   nextButton: "Next",
+  createButton: "Create",
   reuqire: "Required field(s) have not been filled.",
+  success: "Create successfuly",
 };

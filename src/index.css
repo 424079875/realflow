@@ -13,6 +13,8 @@
   --active-bg: #ededed;
   --hover-bg: #f7f7f7;
   --media-color: #606060;
+  --tips-color: #ffffff;
+  --tips-icon-color: #ffffff;
   /* --hover-bg: #f1f5f9; */
 }
 .dark {
@@ -27,6 +29,8 @@
   --active-bg: #29282e;
   --hover-bg: #232227;
   --media-color: #505050;
+  --tips-color: #393939;
+  --tips-icon-color: #252525;
   /* --hover-bg: #333236; */
 }
 
@@ -80,6 +84,17 @@ h4 {
 h5 {
   font-size: 14px;
   font-weight: 500;
+}
+
+.mono {
+  font-family:
+    Space Mono,
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -1px;
+  font-weight: 700;
+  line-height: 1.1em;
 }
 
 @font-face {

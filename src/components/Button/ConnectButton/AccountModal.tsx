@@ -37,6 +37,7 @@ const AccountModal = forwardRef<IAccountModalRef, PropsWithChildren<IAccountModa
           <UserButton
             className="w-full"
             external
+            defaultButton
             onClick={openUserDetail}
             address={address}
             displayName={displayName}

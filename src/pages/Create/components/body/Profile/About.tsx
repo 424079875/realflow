@@ -8,12 +8,12 @@ const ProfileAbout = () => {
   const dispatch = useAppDispatch();
   const about = useAppSelector((state) => state.create.profile.about);
   const changeAbout = (e: React.FocusEvent<HTMLTextAreaElement>) => {
-    console.log(e.target.value);
-    dispatch(setProfileItem({name: e.target.value}));
+    //console.log(e.target.value);
+    dispatch(setProfileItem({about: e.target.value}));
   };
   return (
     <FormItem label="create.profile.about">
-      <TextArea placeholder="Dao description" defaultValue={about} onBlurCapture={changeAbout} />
+      <TextArea placeholder="DAO description" defaultValue={about} onBlurCapture={changeAbout} />
     </FormItem>
   );
 };

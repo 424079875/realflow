@@ -8,7 +8,7 @@ const ProfileWebsite = () => {
   const dispatch = useAppDispatch();
   const website = useAppSelector((state) => state.create.profile.website);
   const changeWebsite = (e: React.FocusEvent<HTMLInputElement>) => {
-    console.log(e.target.value);
+    //console.log(e.target.value);
     dispatch(setProfileItem({website: e.target.value}));
   };
   return (

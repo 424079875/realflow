@@ -1,3 +1,4 @@
+import useEnv from "@/Hook/common/useEnv";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
 import {setExecutionItem} from "@/store/module/create";
 import {IExecution} from "@/type/store/create";
@@ -5,7 +6,9 @@ import {useCallback, useState} from "react";
 type IType = "timeDay" | "timeHours" | "timeMin";
 type ITimeObject = Omit<IExecution, "quorum">;
 function useTimeLock() {
+  const env = useEnv();
   const [error, setError] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string>("common.require");
   const timeDay = useAppSelector((state) => state.create.execution.timeDay);
   const timeHours = useAppSelector((state) => state.create.execution.timeHours);
   const timeMin = useAppSelector((state) => state.create.execution.timeMin);
@@ -27,6 +30,15 @@ function useTimeLock() {
     }
     if (type === "timeHours") {
       timeObject = clacHourse(timeObject);
+    }
+    //console.log("timeObject", timeObject);
+    if (parseInt(timeObject.timeDay) < 2 && env !== "dev") {
+      setError(true);
+      setErrorMsg("common.timeDelyMin");
+    }
+    if (parseInt(timeObject.timeDay) > 30 && env !== "dev") {
+      setError(true);
+      setErrorMsg("common.timeDelyMax");
     }
     dispatch(setExecutionItem({...timeObject}));
   };
@@ -74,11 +86,13 @@ function useTimeLock() {
   const checkTime = useCallback(() => {
     const {currentDay, currentHour, currentMin} = parseTime();
     const isAllZero = currentHour === 0 && currentDay === 0 && currentMin === 0;
-    console.log("isAllZero", isAllZero);
+    //console.log("isAllZero", isAllZero);
     setError(isAllZero);
+    setErrorMsg("common.require");
   }, [parseTime]);
   return {
     error,
+    errorMsg,
     changeTime,
     checkTime,
     parseTime,

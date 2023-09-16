@@ -12,6 +12,7 @@ import Executions from "./components/body/Executions";
 import Voting from "./components/body/Voting";
 import Controller from "./components/body/Controller";
 import StepBox from "./components/body/StepBox";
+import Creading from "./components/Creading";
 export interface IStep {
   title: string;
   label: string;
@@ -44,6 +45,7 @@ const stepCompoents = [
 const Create = () => {
   // const dispatch = useAppDispatch();
   const currentStep = useAppSelector((state) => state.create.currentStep);
+  const isCreading = useAppSelector((state) => state.create.isCreading);
   const currentPage = useMemo(() => {
     return stepCompoents[currentStep];
   }, [currentStep]);
@@ -53,10 +55,16 @@ const Create = () => {
   return (
     <div className="sm:max-w-screen-sm md:max-w-screen-md sm:mx-auto px-6 py-8">
       <div className="w-full flex gap-8">
-        <Aside stepList={stepList} />
-        <StepBox title={currentStepInfo.title} desc={currentStepInfo.desc}>
-          {currentPage}
-        </StepBox>
+        {isCreading ? (
+          <Creading />
+        ) : (
+          <>
+            <Aside stepList={stepList} />
+            <StepBox title={currentStepInfo.title} desc={currentStepInfo.desc}>
+              {currentPage}
+            </StepBox>
+          </>
+        )}
       </div>
     </div>
   );

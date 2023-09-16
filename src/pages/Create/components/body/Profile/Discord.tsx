@@ -8,7 +8,7 @@ const ProfileDiscord = () => {
   const dispatch = useAppDispatch();
   const discord = useAppSelector((state) => state.create.profile.discord);
   const changeDiscord = (e: React.FocusEvent<HTMLInputElement>) => {
-    console.log(e.target.value);
+    //console.log(e.target.value);
     dispatch(setProfileItem({discord: e.target.value}));
   };
   return (

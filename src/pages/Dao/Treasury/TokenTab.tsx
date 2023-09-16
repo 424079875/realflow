@@ -1,7 +1,10 @@
 import Tab from "@/components/library/Tab";
-import {useMemo, useState} from "react";
+import {useEffect, useMemo, useState} from "react";
 import Erc20List from "./Erc20List";
 import Erc721List from "./Erc721List";
+import getTokenList from "@/web3/methods/getTokenList";
+import {ResultItem} from "@/type/dao/token";
+import {formatEther} from "viem";
 const tabList = [
   {
     name: "dao.tokens",
@@ -12,14 +15,8 @@ const tabList = [
     value: "nfts",
   },
 ];
-const TokenTab = () => {
-  const [currentTab, setCurrentTab] = useState<string>("tokens");
-  const currentMode = useMemo(() => {
-    return currentTab === "tokens" ? (
-      <Erc20List list={[]} />
-    ) : (
-      <Erc721List
-        list={[
+/*
+[
           {
             contractAddress: "0x9ac2f6c9b0a411b336edb487bb5e8588da36b180",
             balance: "1",
@@ -28,12 +25,36 @@ const TokenTab = () => {
             decimals: "18",
             type: "123",
           },
-        ]}
-      />
-    );
-  }, [currentTab]);
+        ]
+
+
+*/
+const TokenTab = ({timelockAddress}: {timelockAddress: string}) => {
+  const [currentTab, setCurrentTab] = useState<string>("tokens");
+  const [tokenList, setTokenList] = useState<ResultItem[]>([]);
+  useEffect(() => {
+    const getTokens = async () => {
+      const list = await getTokenList(timelockAddress);
+      const newList = list.map((item) => {
+        return {
+          ...item,
+          balance: formatEther(item.balance as unknown as bigint),
+        };
+      });
+      setTokenList(newList);
+    };
+    if (timelockAddress) {
+      getTokens();
+    }
+  }, [currentTab, timelockAddress]);
+  const erc20List = useMemo(() => {
+    return tokenList.filter((item) => item.type === "ERC-20");
+  }, [tokenList]);
+  const currentMode = useMemo(() => {
+    return currentTab === "tokens" ? <Erc20List list={erc20List} /> : <Erc721List list={[]} />;
+  }, [currentTab, erc20List]);
   const changeTab = (value: string) => {
-    console.log("value", value);
+    //console.log("value", value);
     setCurrentTab(value);
   };
   return (

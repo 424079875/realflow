@@ -7,4 +7,5 @@ export default {
   learnMore: "Learn more",
   documentation: "Documentation",
   join: "Join the community",
+  start: "Start governance",
 };

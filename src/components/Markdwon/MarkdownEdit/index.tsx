@@ -2,6 +2,8 @@ import {useEffect, useRef, useState} from "react";
 import MdEditor, {Plugins} from "react-markdown-editor-lite";
 import "react-markdown-editor-lite/lib/index.css";
 import "./style.css";
+import {uploadIPFS} from "@/utils/upload-ipfs";
+import {useDebounce} from "usehooks-ts";
 interface IMarkdownEdit {
   defaultValue: string;
   onChangeMarkdown?: (value: string) => void;
@@ -19,34 +21,40 @@ const MarkdownEdit = (props: IMarkdownEdit) => {
   MdEditor.unuse(Plugins.Logger);
   MdEditor.unuse(Plugins.FullScreen);
   MdEditor.addLocale("en", {
-    btnBold: "粗體",
-    btnItalic: "斜体11111",
-    btnUnderline: "下划线1111",
-    btnUnordered: "无序猎豹111",
-    btnOrdered: "有序列表111",
-    btnQuote: "引用111",
-    btnWrap: "换行1111",
-    btnImage: "图片上传1111",
-    btnLink: "超链接111",
+    btnBold: "bold",
+    btnItalic: "italic",
+    btnUnderline: "underline",
+    btnUnordered: "unordered list",
+    btnOrdered: "ordered list",
+    btnQuote: "quote",
+    btnWrap: "warp",
+    btnImage: "image",
+    btnLink: "link",
   });
   // MdEditor.useLocale("en")
   const mdEditor = useRef(null);
   const [value, setValue] = useState("");
+  const debouncedValue = useDebounce<string>(value, 500);
+
   useEffect(() => {
     if (defaultValue) {
       setValue(defaultValue);
     }
-  }, [defaultValue]);
+  }, [defaultValue, setValue]);
+  useEffect(() => {
+    if (debouncedValue) {
+      onChangeMarkdown && onChangeMarkdown(value);
+    }
+  }, [debouncedValue, onChangeMarkdown, value]);
   const handleEditorChange = ({html, text}: {html: string; text: string}) => {
     console.log("html", html);
-    console.log("text", text);
     setValue(text);
-    onChangeMarkdown && onChangeMarkdown(text);
   };
   function onImageUpload(file: File) {
-    return new Promise((resolve) => {
-      console.log(file);
-      resolve("http://img.netbian.com/file/2023/0903/165930e9BGL.jpg");
+    // eslint-disable-next-line no-async-promise-executor
+    return new Promise(async (resolve) => {
+      const url = await uploadIPFS(file);
+      resolve(url);
     });
   }
   return (

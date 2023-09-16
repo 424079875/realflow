@@ -1,0 +1,154 @@
+import useEnvChain from "@/Hook/common/useEnvChain";
+import {useAppSelector} from "@/store/hook";
+import {uploadJSONToIPFS} from "@/utils/upload-ipfs";
+import {useCallback, useMemo, useState} from "react";
+import {formatEther, parseEther} from "viem";
+import {erc20ABI, useAccount} from "wagmi";
+import methodToCallData from "@/web3/methods/methodToCallData";
+import useEnvFactoryAddress from "@/Hook/common/useEnvFactoryAddress";
+import {checkApprove} from "@/web3/methods/checkApprove";
+import usePayTokenAddress from "@/Hook/common/usePayTokenAddress";
+import {readContract, fetchBalance} from "@wagmi/core";
+import {FactotyAbi, GovernorAbi} from "@/utils/constants/assets";
+import writeContractUtil from "@/web3/writeContract";
+import errorMessage from "@/web3/methods/formateError";
+import {Message} from "@/utils/toast";
+import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCreat";
+import {useTranslation} from "react-i18next";
+import {useNavigate} from "react-router-dom";
+const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
+  const navigate = useNavigate();
+  const {t} = useTranslation();
+  const {address} = useAccount();
+  // const proposalsContractAddress = "0x07414b903200E69B746e67D5E7eAD59cE660Ae6e";
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const factoryAddress = useEnvFactoryAddress();
+  const payToken = usePayTokenAddress();
+  const envChainInfo = useEnvChain();
+  const content = useAppSelector((state) => state.proposals.content);
+  const title = useAppSelector((state) => state.proposals.title);
+  const discustion = useAppSelector((state) => state.proposals.discustion);
+  const transtionList = useAppSelector((state) => state.proposals.transtionList);
+  const uploadMatadata = useCallback(async () => {
+    const url = await uploadJSONToIPFS({
+      title,
+      content,
+      discustion,
+    });
+    return url;
+  }, [title, discustion, content]);
+  const contractData = useMemo(() => {
+    const targets: string[] = [];
+    const values: string[] = [];
+    const calldatas: string[] = [];
+    const signatures: string[] = [];
+    transtionList.forEach((item) => {
+      // send token
+      if (item.type === "token") {
+        const info = item.info as ISendTokenStore;
+        // is send eth
+        if (info.defaultToken === envChainInfo.weth) {
+          //send eth
+          targets.push(info.recipient);
+          values.push(parseEther(info.amout).toString());
+          calldatas.push("");
+          signatures.push("");
+        } else {
+          //send other erc20
+          targets.push(info.defaultToken);
+          values.push("0");
+          const call = methodToCallData(erc20ABI, "transfer", [
+            info.recipient,
+            parseEther(info.amout),
+          ]);
+          calldatas.push(call);
+          signatures.push("");
+        }
+      }
+      if (item.type === "contract") {
+        const info = item.info as IContractCall;
+        const inputValues = info.inputValues.map((item) => {
+          return item.type === "address" ? item.value : parseEther(item.value);
+        });
+        targets.push(info.contractAddress);
+        values.push("0");
+        const call = methodToCallData(JSON.parse(info.originAbi), info.functionName, inputValues);
+        //console.log("call", call);
+        calldatas.push(call);
+        signatures.push("");
+      }
+    });
+    return {
+      targets,
+      values,
+      calldatas,
+      signatures,
+    };
+  }, [transtionList, envChainInfo.weth]);
+  const getProposeCost = async () => {
+    //get proposeCost count
+    const res = (await readContract({
+      address: factoryAddress,
+      abi: FactotyAbi,
+      functionName: "proposeCost",
+    })) as bigint;
+    const needCount = formatEther(res);
+    return needCount;
+  };
+  const createProposals = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      //console.log("data", contractData);
+      //check payToken balance
+      const balance = await fetchBalance({
+        address: address as unknown as `0x${string}`,
+        token: payToken,
+      });
+      const balanceNumber = balance.formatted;
+      // return;
+      //step1 get need paytoken amout
+      //console.log("start get proposals count ");
+      const approveCount = await getProposeCost();
+      //console.log("approveCount", approveCount);
+      // check is have enough token
+      if (parseFloat(balanceNumber) < parseFloat(approveCount)) {
+        setIsLoading(false);
+        return Message.error(t("proposals.create.payTokenNotEnough"));
+      }
+      //step2 check approve
+      //console.log("start check approve ");
+      await checkApprove(vtokenAddress, erc20ABI, approveCount, factoryAddress);
+      //step3 upload to ipfs
+      //console.log("start upload ipfs");
+      const description = await uploadMatadata();
+      //console.log("ipfs", description);
+      //step4 start send transtion
+      //console.log("start write contract ");
+      const receipt = await writeContractUtil({
+        contractAddress: govnenorAddress,
+        abi: GovernorAbi,
+        functionName: "propose",
+        args: [
+          contractData.targets,
+          contractData.values,
+          contractData.signatures,
+          contractData.calldatas,
+          description,
+        ],
+      });
+      console.log("receipt", receipt);
+      Message.success(t("proposals.create.createProposalsSuccess"));
+      navigate(`/${govnenorAddress}/proposals`);
+    } catch (err) {
+      errorMessage(err);
+    }
+    setIsLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [contractData, factoryAddress, payToken, address]);
+  return {
+    isLoading,
+    createProposals,
+  };
+};
+
+export default usePublish;

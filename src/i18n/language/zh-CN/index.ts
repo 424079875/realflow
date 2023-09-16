@@ -4,6 +4,8 @@ import create from "./create";
 import common from "./common";
 import dao from "./dao";
 import proposals from "./proposals";
+import setting from "./setting";
+import explore from "./explore";
 export default {
   header,
   home,
@@ -11,4 +13,6 @@ export default {
   common,
   dao,
   proposals,
+  setting,
+  explore,
 };

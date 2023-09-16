@@ -1,4 +1,4 @@
-import {addThousandSeparator} from "@/utils/formate/formateNumber";
+import {formatNumber} from "@/utils/formate/formateNumber";
 import classNames from "classnames";
 import AgreeIcon from "./AgreeIcon";
 import {useTranslation} from "react-i18next";
@@ -6,23 +6,25 @@ interface IStatusBar {
   agreeCount: number;
   disagreeCount: number;
   abstainCount: number;
-  vote: number;
+  // vote: number;
   voteSymbal: string;
 }
-const StatusBar = ({agreeCount, disagreeCount, abstainCount, vote, voteSymbal}: IStatusBar) => {
+const StatusBar = ({agreeCount, disagreeCount, abstainCount, voteSymbal}: IStatusBar) => {
   const {t} = useTranslation();
   const totalVotes = agreeCount + disagreeCount + abstainCount;
-  const agreePercentage = (agreeCount / totalVotes) * 100;
-  const disagreePercentage = (disagreeCount / totalVotes) * 100;
-  const abstainPercentage = (abstainCount / totalVotes) * 100;
+  console.log("totalVotes", totalVotes);
+  const agreePercentage = (agreeCount / totalVotes) * 100 || 0;
+  console.log("agreePercentage", agreePercentage);
+  const disagreePercentage = (disagreeCount / totalVotes) * 100 || 0;
+  const abstainPercentage = (abstainCount / totalVotes) * 100 || 0;
   return (
-    <div className="w-full pt-6">
-      <h2>{t("proposals.results")}</h2>
+    <div className="w-full pt-8">
+      <h2 className=" text-sm tracking-wider">{t("proposals.results")}</h2>
       <div className="flex items-center gap-2 my-3">
         <span className="flex items-center gap-1">
           <AgreeIcon />
-          <span className=" text-text-color">
-            {addThousandSeparator(vote.toString())} {voteSymbal}
+          <span className="pl-1 text-text-color">
+            {formatNumber(agreeCount.toString(), "symbol")} {voteSymbal}
           </span>
         </span>
         <span>{agreePercentage}%</span>

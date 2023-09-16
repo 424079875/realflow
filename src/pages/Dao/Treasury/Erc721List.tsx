@@ -1,4 +1,4 @@
-import Empty from "../Components/Empty";
+import Empty from "../../../components/Empty";
 import IToken from "@/type/dao/token";
 import Erc721TokenItem from "../Components/Erc721TokenItem";
 interface IERC721List {
@@ -7,7 +7,7 @@ interface IERC721List {
 const Erc721List = (props: IERC721List) => {
   const {list} = props;
   if (list.length === 0) {
-    return <Empty />;
+    return <Empty tips="common.noToken" />;
   }
   return (
     <div>

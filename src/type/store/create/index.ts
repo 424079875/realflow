@@ -27,3 +27,10 @@ export interface IVotings {
   minDuration: string;
   maxDuration: string;
 }
+
+export interface ICreatingStepItem {
+  id: number;
+  label: string;
+  state: 0 | 1 | 2 | 3; //0:loading   1:waiting 2:success 3:error
+  hash: string;
+}

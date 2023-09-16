@@ -13,7 +13,7 @@ interface IHeader {
 }
 const Header = ({showAside, asidePadding, changeAside}: IHeader) => {
   const matches = useMediaQuery("(min-width: 1012px)");
-  console.log("matches", matches);
+  //console.log("matches", matches);
   const showThemeToggle = useMemo(() => {
     if (showAside && !matches) {
       return false;
@@ -23,7 +23,7 @@ const Header = ({showAside, asidePadding, changeAside}: IHeader) => {
   return (
     <header
       className={classNames(
-        "h-[72px] fixed z-[20]  bg-global-bg top-0 right-0 text-text-color border-b border-border-color px-4 left_transtion",
+        "h-[72px] fixed z-[20]  bg-global-bg top-0 right-0 text-text-color border-b border-border-color px-6 left_transtion",
         asidePadding ? "left-[72px]" : "left-0",
       )}
     >

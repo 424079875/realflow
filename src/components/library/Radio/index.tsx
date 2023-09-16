@@ -18,13 +18,13 @@ const Radio = (props: IChainRadio) => {
   const [selected, setSelected] = useState<IChainRadioItem>(list[0]);
   useEffect(() => {
     const item = list?.find((item) => item.value === defaultSelected);
-    console.log("selectItem", item);
+    //console.log("selectItem", item);
     if (item) {
       setSelected(item);
     }
   }, [defaultSelected, list]);
   const handleChange = (value: IChainRadioItem) => {
-    console.log("radio", value);
+    //console.log("radio", value);
     if (!value.disable) {
       setSelected(value);
       changeRadio && changeRadio(value);

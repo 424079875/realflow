@@ -9,13 +9,3 @@
   background-repeat: repeat;
   /* background-position: top center; */
 }
-.mono {
-  font-family:
-    Space Mono,
-    Helvetica,
-    Arial,
-    sans-serif;
-  letter-spacing: -1px;
-  font-weight: 700;
-  line-height: 1.1em;
-}

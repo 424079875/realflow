@@ -1,7 +1,7 @@
 import MarkdownEdit from "@/components/Markdwon/MarkdownEdit";
 import MarkdownRead from "@/components/Markdwon/MarkdownRead";
 import Tab from "@/components/library/Tab";
-import {useMemo, useState} from "react";
+import {useEffect, useMemo, useState} from "react";
 const editTab = [
   {
     name: "proposals.create.write",
@@ -12,14 +12,26 @@ const editTab = [
     value: "prrview",
   },
 ];
-const EditBox = () => {
+interface IEditBox {
+  defaultValue?: string;
+  onChangeMarkdwon?: (value: string) => void;
+}
+const EditBox = (props: IEditBox) => {
+  const {defaultValue, onChangeMarkdwon} = props;
   const [markdown, setMarkdown] = useState<string>("");
   const [currentTab, setCurrentTab] = useState<string>("write");
+  useEffect(() => {
+    if (defaultValue) {
+      setMarkdown(defaultValue);
+    }
+  }, [defaultValue]);
   const changeTab = (tab: string) => {
     setCurrentTab(tab);
   };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const onChangeMarkdown = (value: string) => {
     setMarkdown(value);
+    onChangeMarkdwon && onChangeMarkdwon(value);
   };
   const currentPage = useMemo(() => {
     return currentTab === "write" ? (
@@ -29,7 +41,7 @@ const EditBox = () => {
         <MarkdownRead markdown={markdown} />
       </div>
     );
-  }, [currentTab, markdown]);
+  }, [currentTab, markdown, onChangeMarkdown]);
   return (
     <>
       <Tab

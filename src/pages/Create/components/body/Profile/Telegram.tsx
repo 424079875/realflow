@@ -8,7 +8,7 @@ const ProfileTelegram = () => {
   const dispatch = useAppDispatch();
   const telegram = useAppSelector((state) => state.create.profile.telegram);
   const changeGithub = (e: React.FocusEvent<HTMLInputElement>) => {
-    console.log(e.target.value);
+    //console.log(e.target.value);
     dispatch(setProfileItem({telegram: e.target.value}));
   };
   return (

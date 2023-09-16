@@ -15,7 +15,7 @@ const languageList = [
 export default function LanguageButton() {
   const {i18n} = useTranslation();
   const changeLanguate = (lang: string) => {
-    console.log(i18n);
+    //console.log(i18n);
     i18n.changeLanguage(lang);
     localStorage.setItem("lang", lang);
   };
