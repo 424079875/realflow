@@ -13,22 +13,22 @@ const Aside = () => {
     return [
       {
         icon: <HiOutlineGlobeAlt size={20} />,
-        name: "Overview",
+        name: "dao.aside.overview",
         path: `/${params.id}`,
       },
       {
         icon: <HiOutlineNewspaper size={20} />,
-        name: "Proposals",
+        name: "dao.aside.proposals",
         path: `/${params.id}/proposals`,
       },
       {
         icon: <HiOutlineCash size={20} />,
-        name: "Treasury",
+        name: "dao.aside.treasury",
         path: `/${params.id}/treasury`,
       },
       {
         icon: <HiOutlineCog size={20} />,
-        name: "Settings",
+        name: "dao.aside.settings",
         path: `/${params.id}/settings`,
       },
     ];

@@ -22,7 +22,7 @@ export const multicallStatusAndResult = async (addressList: IGovUser, govAddress
     abi: GovernorAbi,
     calls: [],
   };
-  addressList.map((item) => {
+  addressList?.map((item) => {
     {
       item.userAddress &&
         contractCall.calls.push({
@@ -38,6 +38,7 @@ export const multicallStatusAndResult = async (addressList: IGovUser, govAddress
     });
   });
   console.log("3", contractCall);
+  if (contractCall.calls.length === 0) return [];
   const results: ContractCallResults = await multicall.call([contractCall]);
   console.log("results", results);
   const list: multicallResult[] = [];

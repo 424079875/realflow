@@ -7,8 +7,10 @@ import Empty from "../../components/Empty";
 import {useAppDispatch} from "@/store/hook";
 import {addFavorite, removeFavorite} from "@/store/module/favorite";
 import DaoCard2 from "@/components/DaoCard/Card";
+import {useTranslation} from "react-i18next";
 
 const Explore = () => {
+  const {t} = useTranslation();
   const dispatch = useAppDispatch();
   const {loading, isEmpty, list} = useExploreData();
   const [daoList, setDaoList] = useState<IExplore[]>([]);
@@ -32,7 +34,7 @@ const Explore = () => {
   };
   return (
     <div className="px-4 mx-auto max-w-screen-md pt-5">
-      <h2 className="mt-3 mb-6 mono text-text-color !text-[28px]">Explore</h2>
+      <h2 className="mt-3 mb-6 mono text-text-color !text-[28px]">{t("explore.explore")}</h2>
       {loading && <Loading className=" text-text-color" size={24} />}
       {isEmpty && <Empty tips="explore.notData" />}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-3">

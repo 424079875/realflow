@@ -2,6 +2,7 @@ import {useAppDispatch} from "@/store/hook";
 import {setAside} from "@/store/module/common";
 import classNames from "classnames";
 import {ReactNode, useMemo} from "react";
+import {useTranslation} from "react-i18next";
 import {Link, useLocation} from "react-router-dom";
 import {useMediaQuery} from "usehooks-ts";
 interface ILinkItem {
@@ -10,6 +11,7 @@ interface ILinkItem {
   path: string;
 }
 const LinkItem = (props: ILinkItem) => {
+  const {t} = useTranslation();
   const dispatch = useAppDispatch();
   const {pathname} = useLocation();
   const {icon, name, path} = props;
@@ -30,7 +32,7 @@ const LinkItem = (props: ILinkItem) => {
       )}
     >
       {icon}
-      <span>{name}</span>
+      <span>{t(name)}</span>
     </Link>
   );
 };

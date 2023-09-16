@@ -30,4 +30,10 @@ export default {
     startegie: "策略",
     excution: "执行",
   },
+  aside: {
+    overview: "概述",
+    proposals: "提案",
+    treasury: "国库",
+    settings: "设置",
+  },
 };
