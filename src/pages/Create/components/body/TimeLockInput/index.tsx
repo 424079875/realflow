@@ -6,7 +6,7 @@ import classNames from "classnames";
 import {useTranslation} from "react-i18next";
 const TimeLock = () => {
   const {t} = useTranslation();
-  const {error, changeTime, checkTime} = useTimeLock();
+  const {error, errorMsg, changeTime, checkTime} = useTimeLock();
   const timeDay = useAppSelector((state) => state.create.execution.timeDay);
   const timeHours = useAppSelector((state) => state.create.execution.timeHours);
   const timeMin = useAppSelector((state) => state.create.execution.timeMin);
@@ -50,7 +50,7 @@ const TimeLock = () => {
           </FormItem>
         </div>
       </div>
-      {error && <span className="block pt-1 text-error">{t("common.require")}</span>}
+      {error && <span className="block pt-1 text-error">{t(errorMsg)}</span>}
     </div>
   );
 };

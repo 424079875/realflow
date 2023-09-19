@@ -8,7 +8,7 @@ const ProfileTwitter = () => {
   const dispatch = useAppDispatch();
   const twitter = useAppSelector((state) => state.create.profile.twitter);
   const changeTwitter = (e: React.FocusEvent<HTMLInputElement>) => {
-    console.log(e.target.value);
+    //console.log(e.target.value);
     dispatch(setProfileItem({twitter: e.target.value}));
   };
   return (

@@ -1,8 +1,8 @@
-import {IMatadata} from "./metadata";
+import {IDaoMatadata} from "../metadata";
 
 type IRemoveMetadataIGovernorProject = Omit<IGovernorProject, "metadata">;
 export interface IDaoInfo extends IRemoveMetadataIGovernorProject {
-  metadata: IMatadata;
+  metadata: IDaoMatadata;
 }
 export interface IGovernorProject {
   id: string;

@@ -19,10 +19,10 @@ const FormItem = (props: PropsWithChildren<IFormItem>) => {
     children,
   } = props;
   return (
-    <div className={classNames("relative mb-4", className)}>
+    <div className={classNames("mb-4", className)}>
       <div
         className={classNames(
-          "px-[15px] py-[7px] border bg-border-color rounded-lg",
+          "relative px-[15px] py-[7px] border bg-border-color rounded-lg",
           error ? " border-border-error text-error" : "",
         )}
       >

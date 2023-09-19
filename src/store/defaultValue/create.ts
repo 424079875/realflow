@@ -1,4 +1,4 @@
-import {IExecution, IProfile, IStrategies, IVotings} from "@/type/store/create";
+import {ICreatingStepItem, IExecution, IProfile, IStrategies, IVotings} from "@/type/store/create";
 
 export const profileDefaultValue: IProfile = {
   name: "",
@@ -29,3 +29,24 @@ export const votingsDefaultValue: IVotings = {
   minDuration: "",
   maxDuration: "",
 };
+
+export const creatingStepDefaultValue: ICreatingStepItem[] = [
+  {
+    id: 1,
+    label: "create.creating.step1",
+    state: 0,
+    hash: "",
+  },
+  {
+    id: 2,
+    label: "create.creating.step2",
+    state: 1,
+    hash: "",
+  },
+  {
+    id: 3,
+    label: "create.creating.step3",
+    state: 1,
+    hash: "",
+  },
+];

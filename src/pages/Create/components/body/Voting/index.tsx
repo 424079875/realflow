@@ -7,6 +7,7 @@ import checkNumber from "@/utils/checkNumber";
 import {useMemo, useState} from "react";
 import {useTranslation} from "react-i18next";
 import FormButton from "../../Form/FormButton";
+import {convertSeconds} from "@/utils/formate/formateTime";
 type IType = keyof IVotings;
 type ICheckObj = Record<IType, boolean>;
 const Voting = () => {
@@ -19,23 +20,38 @@ const Voting = () => {
   });
   const votings = useAppSelector((state) => state.create.voting);
   const errorMessage = t("common.vaildNumber");
-  const isNext = useMemo(() => {
-    return !(errors.delay && errors.maxDuration && errors.minDuration);
+  const isErros = useMemo(() => {
+    //console.log(errors);
+    //console.log(errors.delay && errors.maxDuration && errors.minDuration);
+    return !errors.delay && !errors.maxDuration && !errors.minDuration;
   }, [errors]);
 
   const changeValue = (type: IType, e: React.FocusEvent<HTMLInputElement>) => {
-    console.log(type, e.target.value);
+    //console.log(type, e.target.value);
     const value = e.target.value;
-    dispatch(setVotingItem({[type]: e.target.value}));
     const isNumber = checkNumber(value);
     setErrors({...errors, [type]: !isNumber});
+    isNumber && dispatch(setVotingItem({[type]: e.target.value}));
   };
   return (
     <div>
-      <FormItem error={errors["delay"]} label={t("create.voting.delay")} errorMsg={errorMessage}>
+      <FormItem
+        className={errors["delay"] || !votings.delay ? "" : "!mb-0"}
+        error={errors["delay"]}
+        label={t("create.voting.delay")}
+        errorMsg={errorMessage}
+      >
         <Input defaultValue={votings.delay} onBlurCapture={(e) => changeValue("delay", e)} />
       </FormItem>
+      {!errors["delay"] && votings.delay && (
+        <div className="pb-4 pt-1 text-sm">
+          {t("create.voting.time", {
+            time: convertSeconds(parseInt(votings.delay) * 5),
+          })}
+        </div>
+      )}
       <FormItem
+        className={errors["minDuration"] || !votings.minDuration ? "" : "!mb-0"}
         error={errors["minDuration"]}
         label={t("create.voting.minDuration")}
         errorMsg={errorMessage}
@@ -45,7 +61,15 @@ const Voting = () => {
           onBlurCapture={(e) => changeValue("minDuration", e)}
         />
       </FormItem>
+      {!errors["minDuration"] && votings.minDuration && (
+        <div className="pb-4 pt-1 text-sm">
+          {t("create.voting.time", {
+            time: convertSeconds(parseInt(votings.minDuration) * 5),
+          })}
+        </div>
+      )}
       <FormItem
+        className={errors["maxDuration"] || !votings.maxDuration ? "" : "!mb-0"}
         error={errors["maxDuration"]}
         label={t("create.voting.maxDuration")}
         errorMsg={errorMessage}
@@ -55,7 +79,14 @@ const Voting = () => {
           onBlurCapture={(e) => changeValue("maxDuration", e)}
         />
       </FormItem>
-      <FormButton isNext={isNext} />
+      {!errors["maxDuration"] && votings.maxDuration && (
+        <div className="pb-4 pt-1 text-sm">
+          {t("create.voting.time", {
+            time: convertSeconds(parseInt(votings.maxDuration) * 5),
+          })}
+        </div>
+      )}
+      <FormButton isNext={isErros} />
     </div>
   );
 };

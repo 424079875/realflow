@@ -50,6 +50,7 @@ export default {
     delay: "公示期区块数",
     minDuration: "最小投票期区块数",
     maxDuration: "最大投票期区块数",
+    time: "大约为 {{time}}",
   },
   controller: {
     title: "控制器",
@@ -58,6 +59,15 @@ export default {
   vaildaMsg: {
     stringError: "不得少于1个字符。",
   },
+  creating: {
+    title: "创建治理",
+    tips: "在进程完成之前不要刷新此页。",
+    step1: "部署 Timelock 执行策略",
+    step2: "部署空间",
+    step3: "索引空间",
+  },
   nextButton: "下一步",
+  createButton: "创建",
   reuqire: "所需字段尚未填写。",
+  success: "创建成功",
 };

@@ -6,14 +6,16 @@ export interface IListItem {
   label: string;
   desc: string;
   value: string;
+  balance?: string;
   disabled?: boolean;
+  showRounded?: boolean;
   className?: string;
 }
 interface IListItemProps extends IListItem {
   onClick?: () => void;
 }
 const ListItem = (props: PropsWithChildren<IListItemProps>) => {
-  const {avatar, label, desc, className = "", onClick, children} = props;
+  const {avatar, label, desc, className = "", showRounded = true, onClick, children} = props;
   const handleClick = () => {
     onClick && onClick();
   };
@@ -23,7 +25,7 @@ const ListItem = (props: PropsWithChildren<IListItemProps>) => {
       onClick={handleClick}
     >
       <div className="flex items-center gap-4">
-        <Avatar image={avatar} rounded className=" flex-shrink-0" />
+        <Avatar image={avatar} rounded={showRounded} className=" flex-shrink-0" />
         <div className="w-full flex flex-col">
           <span className="text-text-color">{label}</span>
           <span className="text-sm">{desc}</span>

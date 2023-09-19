@@ -40,7 +40,7 @@ const Modal = forwardRef<IModalRef, PropsWithChildren<IModal>>((props, ref) => {
   const [open, setOpen] = useState(false);
   const handleClose = useCallback(() => {
     if (preventClose) {
-      console.log("preventClose");
+      //console.log("preventClose");
       onClose && onClose();
       return;
     }

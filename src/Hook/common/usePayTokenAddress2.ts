@@ -1,0 +1,28 @@
+import {useEffect, useState} from "react";
+import {readContract} from "@wagmi/core";
+import useEnvFactoryAddress from "./useEnvFactoryAddress";
+import {FactotyAbi} from "@/utils/constants/assets";
+const usePayTokenAddress2 = () => {
+  const [payAddress, setPayAddress] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(true);
+  const factoryAddress = useEnvFactoryAddress();
+  useEffect(() => {
+    const getContract = async () => {
+      setLoading(true);
+      const payAddress = (await readContract({
+        address: factoryAddress as `0x${string}`,
+        abi: FactotyAbi,
+        functionName: "token",
+      })) as string;
+      setPayAddress(payAddress);
+      setLoading(false);
+    };
+    getContract();
+  }, [factoryAddress]);
+  return {
+    payAddress,
+    loading,
+  };
+};
+
+export default usePayTokenAddress2;

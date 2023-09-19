@@ -1,8 +1,10 @@
 import {BrowserRouter, Routes, Route} from "react-router-dom";
 import {Suspense, FC, lazy} from "react";
-import Home from "@/pages/Home";
+import Home from "@/pages/Home/Home2";
 import RootLayout from "@/components/Layout/RootLayout";
 import DaoLayout from "@/components/Layout/DaoLayout";
+import RouterLoading from "./Loading";
+import SettingLayout from "@/components/Layout/SettingLayout";
 interface IRoute {
   path: string;
   component: FC; // Use FC (FunctionComponent) type for component
@@ -18,10 +20,6 @@ const MyRoute: FC = () => {
         {
           path: "/", // This should be the index route of the Layout
           component: Home,
-        },
-        {
-          path: "/setting",
-          component: lazy(() => import("@/pages/Setting")),
         },
         {
           path: "/explore",
@@ -54,7 +52,22 @@ const MyRoute: FC = () => {
           ],
         },
         {
-          path: "/:id/create/:draftsId",
+          path: "/setting",
+          component: SettingLayout,
+          children: [
+            {
+              path: "/setting",
+              component: lazy(() => import("@/pages/Setting")),
+            },
+            {
+              path: "/setting/contracts",
+              component: lazy(() => import("@/pages/Setting/Contacts")),
+            },
+          ],
+        },
+
+        {
+          path: "/:id/create",
           component: lazy(() => import("@/pages/Proposals/Create")),
         },
         {
@@ -62,6 +75,10 @@ const MyRoute: FC = () => {
           component: lazy(() => import("@/pages/Proposals/Detail")),
         },
       ],
+    },
+    {
+      path: "/graph",
+      component: lazy(() => import("@/pages/graph1")),
     },
   ];
 
@@ -77,7 +94,7 @@ const MyRoute: FC = () => {
 
   return (
     <BrowserRouter>
-      <Suspense fallback={<></>}>
+      <Suspense fallback={<RouterLoading />}>
         <Routes>{renderRoutes(routerList)}</Routes>
       </Suspense>
     </BrowserRouter>

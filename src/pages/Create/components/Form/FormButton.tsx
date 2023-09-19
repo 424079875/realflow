@@ -6,6 +6,7 @@ import {useMemo} from "react";
 import {Message} from "@/utils/toast";
 import classNames from "classnames";
 interface IFormButton {
+  nextText?: string;
   isNext: boolean;
   classNmae?: string;
   isTrasnlation?: boolean;
@@ -19,6 +20,7 @@ const FormButton = (props: IFormButton) => {
   const currentStep = useAppSelector((state) => state.create.currentStep);
   const {
     isNext,
+    nextText,
     classNmae = "",
     disabled = false,
     isTrasnlation = true,
@@ -34,7 +36,7 @@ const FormButton = (props: IFormButton) => {
     return tips;
   }, [isTrasnlation, tips, t]);
   const onNext = () => {
-    console.log("123123");
+    //console.log("123123");
     if (!isNext) return Message.error(tipsMessage);
     if (disabled) return;
     if (handleNext) {
@@ -46,7 +48,7 @@ const FormButton = (props: IFormButton) => {
   };
   return (
     <Button className={classNames("w-full", classNmae)} disabled={disabled} onClick={onNext}>
-      {t("create.nextButton")}
+      {t(nextText ? nextText : "create.nextButton")}
     </Button>
   );
 };

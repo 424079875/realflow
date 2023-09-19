@@ -24,7 +24,12 @@ export default {
       maxWidth: {
         modal: "438px",
       },
+      boxShadow: {
+        cardShow: "10px 10px 30px 0px rgba(0, 0, 0, 0.10)",
+        homeTipShow: "0px 4px 10px 0px rgba(0, 0, 0, 0.10)",
+      },
       colors: {
+        themeColor: "#FFA82E",
         "global-bg": "var(--bg-color)",
         "text-color": "var(--link-color)",
         "secourd-text-color": "var(--text-color)",
@@ -35,11 +40,15 @@ export default {
         favorite: "var(--text-color)",
         heading: "var(--heading-color)",
         "media-color": "var(--media-color)",
+        "tips-bg-color": "var(--tips-color)",
+        "tips-icon-color": "var(--tips-icon-color)",
+        "tips-text-color": "#FF6161",
       },
       borderColor: {
         "border-link": "var(--link-color)",
         "border-color": "var(--border-color)",
         "bg-color": "var(--bg-color)",
+        "text-color": "var(--text-color)",
         "border-error": "#ef4444",
       },
       animation: {

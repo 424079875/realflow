@@ -5,6 +5,8 @@ import {RainbowKitProvider, darkTheme, lightTheme} from "@rainbow-me/rainbowkit"
 import useTheme from "@/Hook/common/useTheme";
 import {Provider} from "react-redux";
 import {store} from "@/store";
+import {ApolloProvider} from "@apollo/client";
+import {apollo} from "@/graph";
 const Provides = ({children}: {children: ReactNode}) => {
   const {theme} = useTheme();
   const ModalTheme = useMemo(() => {
@@ -14,7 +16,7 @@ const Provides = ({children}: {children: ReactNode}) => {
     <Provider store={store}>
       <WagmiConfig config={wagmiConfig}>
         <RainbowKitProvider theme={ModalTheme} modalSize="compact" chains={chains}>
-          {children}
+          <ApolloProvider client={apollo}>{children}</ApolloProvider>
         </RainbowKitProvider>
       </WagmiConfig>
     </Provider>

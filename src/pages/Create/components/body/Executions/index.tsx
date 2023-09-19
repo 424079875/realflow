@@ -6,18 +6,40 @@ import {useTranslation} from "react-i18next";
 import TimeLock from "../TimeLockInput";
 import FormButton from "../../Form/FormButton";
 import useIsNext from "@/pages/Create/hook/useIsNext";
+import {useState} from "react";
+import checkNumber from "@/utils/checkNumber";
+import useEnv from "@/Hook/common/useEnv";
 
 const Executions = () => {
+  const env = useEnv();
   const dispatch = useAppDispatch();
   const {executionIsNext} = useIsNext();
   const {t} = useTranslation();
+  const [error, setError] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string>("");
   const quorum = useAppSelector((state) => state.create.execution.quorum);
   const changQuorum = (e: React.FocusEvent<HTMLInputElement>) => {
+    let errorTemp = false;
+    let errorMsgTemp = "";
+    const value = e.target.value;
+    //console.log(value);
+    const isNumber = checkNumber(value);
+    const valueInt = parseInt(value);
+    if (!isNumber) {
+      errorTemp = !isNumber;
+      errorMsgTemp = "common.vaildNumber";
+    }
+    if (valueInt < 1000 && env === "prod") {
+      errorTemp = true;
+      errorMsgTemp = "common.quorumMin";
+    }
+    setError(errorTemp);
+    setErrorMsg(errorMsgTemp);
     dispatch(setExecutionItem({quorum: e.target.value}));
   };
   return (
     <div>
-      <FormItem label={t("create.execution.quorum")}>
+      <FormItem label={t("create.execution.quorum")} isRequire error={error} errorMsg={errorMsg}>
         <Input defaultValue={quorum} placeholder="1" onBlurCapture={changQuorum} />
       </FormItem>
       <TimeLock />

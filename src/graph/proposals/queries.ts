@@ -1,0 +1,138 @@
+import gql from "graphql-tag";
+
+// get curent governor proposals first three
+export const PERPOSALS_FIRST_THREE_QUERY = gql`
+  query MyQuery($gov: String, $status: String) {
+    governorProposals(where: {gov: $gov, status: $status}, first: 3) {
+      id
+      description
+      status
+      agreeVotes
+      againstVotes
+      abstainVotes
+      quorumVotes
+      createTimestamp
+      proposer {
+        id
+      }
+      gov {
+        id
+      }
+    }
+  }
+`;
+export const PERPOSALS_FIRST_THREE_CLOSE_QUERY = gql`
+  query MyQuery($gov: String, $status: [String!]) {
+    governorProposals(
+      where: {
+        gov: $gov
+        status_in: ["Canceled", "Defeated", "Succeeded", "Queued", "Expired", "Executed"]
+      }
+      first: 3
+    ) {
+      id
+      description
+      status
+      agreeVotes
+      againstVotes
+      abstainVotes
+      quorumVotes
+      createTimestamp
+      proposer {
+        id
+      }
+      gov {
+        id
+      }
+    }
+  }
+`;
+export const PERPOSALS_ALL_CLOSE_QUERY = gql`
+  query MyQuery($gov: String, $status: [String!]) {
+    governorProposals(
+      where: {
+        gov: $gov
+        status_in: ["Canceled", "Defeated", "Succeeded", "Queued", "Expired", "Executed"]
+      }
+    ) {
+      id
+      description
+      status
+      agreeVotes
+      againstVotes
+      abstainVotes
+      quorumVotes
+      createTimestamp
+      proposer {
+        id
+      }
+      gov {
+        id
+      }
+    }
+  }
+`;
+export const PERPOSALS_ALL_QUERY = gql`
+  query MyQuery($gov: String, $status: String) {
+    governorProposals(where: {gov: $gov, status: $status}) {
+      id
+      description
+      status
+      agreeVotes
+      againstVotes
+      abstainVotes
+      quorumVotes
+      createTimestamp
+      proposer {
+        id
+      }
+      gov {
+        id
+      }
+    }
+  }
+`;
+
+export const PERPOSALS_ALL_ANY_QUERY = gql`
+  query MyQuery($gov: String, $status: String) {
+    governorProposals(where: {gov: $gov}) {
+      id
+      description
+      status
+      agreeVotes
+      againstVotes
+      abstainVotes
+      quorumVotes
+      createTimestamp
+      proposer {
+        id
+      }
+      gov {
+        id
+      }
+    }
+  }
+`;
+
+// get proposals detail
+export const PERPOSALS_DETAIL_QUERY = gql`
+  query MyQuery($id: ID = String) {
+    governorProposal(id: $id) {
+      id
+      description
+      status
+      agreeVotes
+      againstVotes
+      abstainVotes
+      quorumVotes
+      createTimestamp
+      strategyReference
+      calldatas
+      targets
+      values
+      proposer {
+        id
+      }
+    }
+  }
+`;

@@ -28,7 +28,7 @@ const Upload = (props: PropsWithChildren<IUpload>) => {
     }
   };
   const uploadFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(e.target.files);
+    //console.log(e.target.files);
     const files = e.target.files;
     if (files && files.length > 0) {
       if (multiple) {

@@ -15,10 +15,10 @@ const Favorite = (props: IFavorite) => {
   };
   return (
     <div
-      className={classNames("text-favorite hover:text-text-color", className)}
+      className={classNames("text-favorite hover:text-themeColor", className)}
       onClick={handleClick}
     >
-      {isFavorite ? <HiStar size={20} /> : <HiOutlineStar size={20} />}
+      {isFavorite ? <HiStar size={22} className="text-themeColor" /> : <HiOutlineStar size={22} />}
     </div>
   );
 };

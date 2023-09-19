@@ -30,4 +30,10 @@ export default {
     startegie: "STRATEGIE(S)",
     excution: "EXECUTION(S)",
   },
+  aside: {
+    overview: "Overview",
+    proposals: "Proposals",
+    treasury: "Treasury",
+    settings: "Settings",
+  },
 };

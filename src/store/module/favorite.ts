@@ -1,13 +1,13 @@
 import {createSlice} from "@reduxjs/toolkit";
-interface IFavorite {
-  id: number;
+export interface IFavorite {
+  id: string;
   avatar: string;
 }
 interface IInit {
   list: IFavorite[];
 }
 const initialState: IInit = {
-  list: JSON.parse(localStorage.getItem("favorite") || "[]"),
+  list: JSON.parse(localStorage.getItem("favoriteList") || "[]"),
 };
 export const FavoriteSlice = createSlice({
   name: "favorite",
@@ -16,13 +16,13 @@ export const FavoriteSlice = createSlice({
     addFavorite: (state, {payload}: {payload: IFavorite}) => {
       const newList = [...state.list];
       newList.unshift(payload);
-      localStorage.setItem("favorite", JSON.stringify(newList));
+      localStorage.setItem("favoriteList", JSON.stringify(newList));
       state.list = newList;
     },
     removeFavorite: (state, {payload}: {payload: IFavorite}) => {
       const list = [...state.list];
       const newList = list.filter((item) => item.id !== payload.id);
-      localStorage.setItem("favorite", JSON.stringify(newList));
+      localStorage.setItem("favoriteList", JSON.stringify(newList));
       state.list = newList;
     },
   },

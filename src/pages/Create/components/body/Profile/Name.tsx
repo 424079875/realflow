@@ -8,12 +8,12 @@ const ProfileName = () => {
   const dispatch = useAppDispatch();
   const name = useAppSelector((state) => state.create.profile.name);
   const changeName = (e: React.FocusEvent<HTMLInputElement>) => {
-    console.log(e.target.value);
+    //console.log(e.target.value);
     dispatch(setProfileItem({name: e.target.value}));
   };
   return (
     <FormItem label="create.profile.name" isRequire>
-      <Input placeholder="Dao name" defaultValue={name} onBlurCapture={changeName} />
+      <Input placeholder="DAO name" defaultValue={name} onBlurCapture={changeName} />
     </FormItem>
   );
 };

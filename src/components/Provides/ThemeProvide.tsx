@@ -13,7 +13,7 @@ const ThemeProvide = ({children}: {children: ReactNode}) => {
   const [theme, setTheme] = useState<ITheme>(localTheme);
   const colorTheme = theme === "dark" ? "light" : "dark";
   useEffect(() => {
-    console.log("theme", theme);
+    //console.log("theme", theme);
     const root = window.document.documentElement;
     root.classList.remove(colorTheme);
     root.classList.add(theme);
@@ -21,7 +21,7 @@ const ThemeProvide = ({children}: {children: ReactNode}) => {
   }, [theme, colorTheme]);
 
   const changeTheme = (value: ITheme) => {
-    console.log("set theme");
+    //console.log("set theme");
     setTheme(value);
     themeRef.current = value;
   };

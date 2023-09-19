@@ -13,3 +13,8 @@ export interface IDraftItem {
   execution: IExecution[];
   title: "123123123123123123123123123123";
 }
+
+export interface IAddress {
+  address: string;
+  label: string;
+}

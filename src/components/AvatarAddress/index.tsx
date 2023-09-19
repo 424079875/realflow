@@ -30,7 +30,7 @@ const AvatarAddress = (props: PropsWithChildren<IAvatarAddress>) => {
     navigate(openUrl);
   };
   return (
-    <div className=" flex items-center gap-2" onClick={onClick}>
+    <div className=" flex items-center gap-2 cursor-pointer" onClick={onClick}>
       <Avatar width={24} height={24} image={avatar} rounded={rounded} />
       <span className="block text-heading pt-1 text-base">{formateAddress(address)}</span>
       {children ? (

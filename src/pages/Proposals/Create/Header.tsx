@@ -1,4 +1,5 @@
 import BackButton from "@/components/Button/BackButton";
+import Loading from "@/components/library/Loading";
 import DraftModal, {IDarftModalRef} from "@/feature/Modal/DraftModal";
 import classNames from "classnames";
 import {useRef} from "react";
@@ -6,15 +7,17 @@ import {useTranslation} from "react-i18next";
 import {HiOutlineCollection, HiOutlinePaperAirplane} from "react-icons/hi";
 interface IHeader {
   publish?: boolean;
+  isLoading?: boolean;
   onSelectDarft?: () => void;
   onPublish?: () => void;
 }
 const Header = (props: IHeader) => {
-  const {publish = false, onPublish} = props;
+  const {publish = false, isLoading = false, onPublish} = props;
   const draftModal = useRef<IDarftModalRef>(null);
   const {t} = useTranslation();
   const handlePublish = () => {
     if (!publish) return;
+    if (isLoading) return;
     onPublish && onPublish();
   };
   return (
@@ -40,7 +43,7 @@ const Header = (props: IHeader) => {
           >
             <span className="hidden mr-2 md:inline-block">{t("proposals.create.publish")}</span>
             <span className=" rotate-90">
-              <HiOutlinePaperAirplane size={20} />
+              {isLoading ? <Loading /> : <HiOutlinePaperAirplane size={20} />}
             </span>
           </div>
         </div>

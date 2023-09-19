@@ -1,29 +1,41 @@
 import {Popover, Transition} from "@headlessui/react";
-import {Fragment, useState} from "react";
+import {Fragment, useEffect, useState} from "react";
 import FilterItem, {IFilteItem} from "./FilterItem";
-const languageList: IFilteItem[] = [
+import {IStatus} from "@/type/proposals";
+const statusList: IFilteItem[] = [
   {
     label: "dao.proposals.status.any",
-    value: "any",
+    value: "Any",
   },
   {
     label: "dao.proposals.status.pending",
-    value: "pending",
+    value: "Pending",
   },
   {
     label: "dao.proposals.status.active",
-    value: "active",
+    value: "Active",
   },
   {
     label: "dao.proposals.status.close",
-    value: "close",
+    value: "Closed",
   },
 ];
 
-export default function Filter() {
-  const [currentStatus, setCurrentStatus] = useState<IFilteItem>({label: "Any", value: "any"});
+interface IFilter {
+  status: IStatus;
+  changeStatua: (status: IStatus) => void;
+}
+export default function Filter({status, changeStatua}: IFilter) {
+  const [currentStatus, setCurrentStatus] = useState<IFilteItem>(statusList[0]);
+  useEffect(() => {
+    console.log("Filter", status);
+
+    const item = statusList.find((item) => item.value === status);
+    setCurrentStatus(item || statusList[0]);
+  }, [status]);
   const changeStatus = (item: IFilteItem) => {
     setCurrentStatus(item);
+    changeStatua(item.value);
   };
   return (
     <div className="w-full max-w-fit">
@@ -46,7 +58,7 @@ export default function Filter() {
             >
               <Popover.Panel className="absolute left-1/2 z-[30] mt-1 w-screen max-w-[100px] -translate-x-1/2 transform">
                 <div className="relative grid gap-2 bg-global-bg border lg:grid-cols-1 p-2 rounded-lg">
-                  {languageList.map((item) => (
+                  {statusList.map((item) => (
                     <Popover.Button
                       className=" text-sm cursor-pointer rounded-md text-center p-1.5 hover:bg-hover-bg"
                       onClick={() => changeStatus(item)}

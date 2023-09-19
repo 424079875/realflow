@@ -2,13 +2,14 @@ import {useTranslation} from "react-i18next";
 import ToolTip from "../library/ToolTip";
 import Button from "../library/Button";
 import {HiOutlineArrowSmUp} from "react-icons/hi";
-import {useNavigate} from "react-router-dom";
+import {useNavigate, useParams} from "react-router-dom";
 
 const SendButton = () => {
+  const params = useParams();
   const navigate = useNavigate();
   const {t} = useTranslation();
   const createProposal = () => {
-    navigate("/");
+    navigate(`/${params.id}/create`);
   };
   return (
     <ToolTip anchor=".send_token" content={t("common.sendToken")}>

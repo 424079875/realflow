@@ -1,3 +1,4 @@
+import {IStatus} from "@/type/proposals";
 import classNames from "classnames";
 import {useMemo} from "react";
 import {useTranslation} from "react-i18next";
@@ -6,15 +7,14 @@ export interface IFilteItem {
   label: string;
   value: IStatus;
 }
-export type IStatus = "any" | "pending" | "active" | "close";
 
 const FilterItem = ({label, value}: IFilteItem) => {
   const {t} = useTranslation();
   const colorClassName = useMemo(() => {
-    if (value === "any") return "bg-blue-500";
-    if (value === "pending") return "bg-orange-500";
-    if (value === "active") return "bg-green-500";
-    if (value === "close") return "bg-red-500";
+    if (value === "Any") return "bg-blue-500";
+    if (value === "Pending") return "bg-orange-500";
+    if (value === "Active") return "bg-green-500";
+    if (value === "Closed") return "bg-red-500";
   }, [value]);
   return (
     <div className="flex items-center gap-2 text-text-color">

@@ -1,0 +1,83 @@
+import {IGraphGovernorProposal, IGraphGovernoreItem, IProposalsStatus} from "@/type/graph";
+import {apollo} from "../index";
+import {
+  PERPOSALS_ALL_ANY_QUERY,
+  PERPOSALS_ALL_CLOSE_QUERY,
+  PERPOSALS_ALL_QUERY,
+  PERPOSALS_FIRST_THREE_CLOSE_QUERY,
+  PERPOSALS_FIRST_THREE_QUERY,
+  PERPOSALS_DETAIL_QUERY,
+} from "./queries";
+
+export const getStatusFirstThreeProposals = async (gov: string, status: IProposalsStatus) => {
+  try {
+    const {data} = await apollo.query({
+      query: PERPOSALS_FIRST_THREE_QUERY,
+      variables: {gov, status},
+    });
+    return (data?.governorProposals as IGraphGovernoreItem[]) || [];
+  } catch (err) {
+    return [] as IGraphGovernoreItem[];
+  }
+};
+
+export const getStatusCloseFirstThreeProposals = async (gov: string) => {
+  try {
+    const {data} = await apollo.query({
+      query: PERPOSALS_FIRST_THREE_CLOSE_QUERY,
+      variables: {gov},
+    });
+    return (data?.governorProposals as IGraphGovernoreItem[]) || [];
+  } catch (err) {
+    return [] as IGraphGovernoreItem[];
+  }
+};
+
+export const getStatusCloseAllProposals = async (gov: string) => {
+  try {
+    const {data} = await apollo.query({
+      query: PERPOSALS_ALL_CLOSE_QUERY,
+      variables: {gov},
+    });
+    return (data?.governorProposals as IGraphGovernoreItem[]) || [];
+  } catch (err) {
+    return [] as IGraphGovernoreItem[];
+  }
+};
+
+export const getStatusAllProposals = async (gov: string, status: IProposalsStatus) => {
+  try {
+    const {data} = await apollo.query({
+      query: PERPOSALS_ALL_QUERY,
+      variables: {gov, status},
+    });
+    return (data?.governorProposals as IGraphGovernoreItem[]) || [];
+  } catch (err) {
+    return [] as IGraphGovernoreItem[];
+  }
+};
+export const getStatusAllAnyProposals = async (gov: string) => {
+  try {
+    const {data} = await apollo.query({
+      query: PERPOSALS_ALL_ANY_QUERY,
+      variables: {gov},
+    });
+    return (data?.governorProposals as IGraphGovernoreItem[]) || [];
+  } catch (err) {
+    return [] as IGraphGovernoreItem[];
+  }
+};
+
+export const getProposalaDetail = async (proposalsId: string) => {
+  try {
+    const {data} = await apollo.query({
+      query: PERPOSALS_DETAIL_QUERY,
+      variables: {
+        id: proposalsId,
+      },
+    });
+    return (data?.governorProposal as IGraphGovernorProposal) || {};
+  } catch (err) {
+    return {} as IGraphGovernorProposal;
+  }
+};

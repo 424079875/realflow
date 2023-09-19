@@ -1,16 +1,44 @@
 import StatusBar from "@/components/StatusBar";
 import VoteCount from "./VoteCount";
-
-const Aside = () => {
+import useVote from "../hook/useVote";
+import CostVote from "./CostVote";
+import {IProposalsDetail} from "@/type/proposals";
+import {useMemo} from "react";
+import {formatEther} from "viem";
+import {multicallResult} from "@/web3/methods/multicallStatusAndResult";
+interface IAside {
+  detail: IProposalsDetail;
+  loading: boolean;
+  voteStatus: multicallResult;
+}
+const Aside = (props: IAside) => {
+  const {detail, voteStatus} = props;
+  const {voteLoading, voteCount, symbol} = useVote();
+  const agreeVotes = useMemo(() => {
+    return parseFloat(
+      detail?.agreeVotes ? formatEther(detail?.agreeVotes as unknown as bigint) : "0",
+    );
+  }, [detail]);
+  const againstVotes = useMemo(() => {
+    return parseFloat(
+      detail?.againstVotes ? formatEther(detail?.againstVotes as unknown as bigint) : "0",
+    );
+  }, [detail]);
+  const abstainVotes = useMemo(() => {
+    return parseFloat(
+      detail?.abstainVotes ? formatEther(detail?.abstainVotes as unknown as bigint) : "0",
+    );
+  }, [detail]);
   return (
-    <div className="static md:fixed md:top-[72px] md:right-0 w-full md:h-screen md:max-w-[340px] p-4 md:border-l">
-      <VoteCount count={"10"} symbol={"YAS"} status={0} />
+    <div className="static md:fixed md:top-[72px] md:right-0 w-full md:h-screen md:max-w-[340px] p-6 md:border-l">
+      <VoteCount count={voteCount} symbol={symbol} loading={voteLoading} />
+      <CostVote state={voteStatus} />
       <StatusBar
-        agreeCount={10}
-        disagreeCount={0}
-        abstainCount={10}
-        vote={1000}
-        voteSymbal={"YAS"}
+        agreeCount={agreeVotes}
+        disagreeCount={againstVotes}
+        abstainCount={abstainVotes}
+        // vote={formatNumber(agreeVotes,"symbol")}
+        voteSymbal={symbol}
       />
     </div>
   );

@@ -4,9 +4,9 @@ interface IUploadIPFS {
   PinSize: number;
   Timestamp: string;
 }
+const key = import.meta.env.VITE_PINATA_API_KEY;
+const secretKey = import.meta.env.VITE_PINATA_API_SECRET;
 export const uploadIPFS: (file: File) => Promise<string> = async (file: File) => {
-  const key = import.meta.env.VITE_PINATA_API_KEY;
-  const secretKey = import.meta.env.VITE_PINATA_API_SECRET;
   const formData = new FormData();
   formData.append("file", file);
   try {
@@ -21,10 +21,32 @@ export const uploadIPFS: (file: File) => Promise<string> = async (file: File) =>
         },
       },
     );
-    console.log(res.data);
-    return `https://ipfs.io/ipfs/${res.data.IpfsHash}`;
+    //console.log(res.data);
+    return `https://indigo-expensive-parrot-833.mypinata.cloud/ipfs/${res.data.IpfsHash}`;
   } catch (error) {
-    console.log(error);
+    //console.log(error);
+    return "";
+  }
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const uploadJSONToIPFS = async (obj: any) => {
+  try {
+    const res = await axios.post<IUploadIPFS>(
+      "https://api.pinata.cloud/pinning/pinJSONToIPFS",
+      JSON.stringify(obj),
+      {
+        headers: {
+          "Content-type": "application/json",
+          pinata_api_key: key,
+          pinata_secret_api_key: secretKey,
+        },
+      },
+    );
+    //console.log(res.data);
+    return `https://indigo-expensive-parrot-833.mypinata.cloud/ipfs/${res.data.IpfsHash}`;
+  } catch (error) {
+    //console.log(error);
     return "";
   }
 };
