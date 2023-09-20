@@ -17,13 +17,13 @@ const Settings = () => {
             value={overview?.currentStrategy?.votingDelay || "0"}
             label={"create.voting.delay"}
           />
-          <VotingItem
+          {/* <VotingItem
             value={overview?.currentStrategy?.votingPeriod || "0"}
             label={"create.voting.minDuration"}
-          />
+          /> */}
           <VotingItem
             value={overview?.currentStrategy?.votingPeriod || "0"}
-            label={"create.voting.maxDuration"}
+            label={"dao.setting.duration"}
           />
           <VotingItem
             value={

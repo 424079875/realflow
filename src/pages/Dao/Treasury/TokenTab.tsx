@@ -38,7 +38,8 @@ const TokenTab = ({timelockAddress}: {timelockAddress: string}) => {
       const newList = list.map((item) => {
         return {
           ...item,
-          balance: formatEther(item.balance as unknown as bigint),
+          balance:
+            item.type === "ERC-20" ? formatEther(item.balance as unknown as bigint) : item.balance,
         };
       });
       setTokenList(newList);
@@ -50,9 +51,16 @@ const TokenTab = ({timelockAddress}: {timelockAddress: string}) => {
   const erc20List = useMemo(() => {
     return tokenList.filter((item) => item.type === "ERC-20");
   }, [tokenList]);
+  const erc721List = useMemo(() => {
+    return tokenList.filter((item) => item.type === "ERC-1155" || item.type === "ERC-721");
+  }, [tokenList]);
   const currentMode = useMemo(() => {
-    return currentTab === "tokens" ? <Erc20List list={erc20List} /> : <Erc721List list={[]} />;
-  }, [currentTab, erc20List]);
+    return currentTab === "tokens" ? (
+      <Erc20List list={erc20List} />
+    ) : (
+      <Erc721List list={erc721List} />
+    );
+  }, [currentTab, erc20List, erc721List]);
   const changeTab = (value: string) => {
     //console.log("value", value);
     setCurrentTab(value);

@@ -29,6 +29,7 @@ export default {
     validation: "PROPOSAL VALIDATION",
     startegie: "STRATEGIE(S)",
     excution: "EXECUTION(S)",
+    duration: "Voting duration in blocks",
   },
   aside: {
     overview: "Overview",

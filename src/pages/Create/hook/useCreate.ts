@@ -1,6 +1,12 @@
 import useEnvFactoryAddress from "@/Hook/common/useEnvFactoryAddress";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
-import {resetAll, resetCreating, setCreating, setisCreateding} from "@/store/module/create";
+import {
+  resetAll,
+  resetCreating,
+  setCreating,
+  setIsError,
+  setisCreateding,
+} from "@/store/module/create";
 import {ICreatingStepItem} from "@/type/store/create";
 import {FactotyAbi} from "@/utils/constants/assets";
 import {formateFutureTimeTimeStamp} from "@/utils/formate/formateTime";
@@ -16,6 +22,7 @@ import {useNavigate} from "react-router-dom";
 import errorMessage from "@/web3/methods/formateError";
 import {Message} from "@/utils/toast";
 import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
+const strategyAddress = import.meta.env.VITE_STRATEGY_ADDRESS;
 const useCreate = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
@@ -39,7 +46,7 @@ const useCreate = () => {
     );
     return {
       strategyReference_: strategies.tokenAddress,
-      strategy_: "0x201dB9594e02719b3CD4567ce651BDCa4d063B09",
+      strategy_: strategyAddress,
       votingPeriod_: voting.maxDuration,
       votingDelay_: voting.delay,
       proposalThreshold_: parseEther(proposal.toString()),
@@ -82,6 +89,7 @@ const useCreate = () => {
       //console.log("index", index);
       newStep[index].state = 3;
       dispatch(setCreating(newStep));
+      dispatch(setIsError(true));
       setTimeout(() => {
         dispatch(setisCreateding(false));
         dispatch(resetCreating());
@@ -104,18 +112,20 @@ const useCreate = () => {
     const needGovCost = await getCreateGovCost();
     //console.log("needGovCost", needGovCost);
     //get approve balance
-    const approveBalance = await readContract({
-      address: payAddress as `0x${string}`,
-      abi: erc20ABI,
-      functionName: "allowance",
-      args: [address as `0x${string}`, contractAddress],
-    });
-    const allowBalance = formatEther(approveBalance);
-    //console.log("allowBalance", allowBalance);
-    const isNeedApprive = parseFloat(allowBalance) < parseFloat(needGovCost);
     let hash = "";
-    if (isNeedApprive) {
-      hash = await approve(needGovCost);
+    if (payAddress !== "0x0000000000000000000000000000000000000000") {
+      const approveBalance = await readContract({
+        address: payAddress as `0x${string}`,
+        abi: erc20ABI,
+        functionName: "allowance",
+        args: [address as `0x${string}`, contractAddress],
+      });
+      const allowBalance = formatEther(approveBalance);
+      //console.log("allowBalance", allowBalance);
+      const isNeedApprive = parseFloat(allowBalance) < parseFloat(needGovCost);
+      if (isNeedApprive) {
+        hash = await approve(needGovCost);
+      }
     }
     const newStep = JSON.parse(JSON.stringify(creatingStepRef.current));
     //console.log(newStep);

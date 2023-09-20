@@ -39,6 +39,7 @@ export default {
     createProposalsSuccess: "create proposals successfully!",
     notVote: "You do not have enough voting power to create proposal in this space.",
     payTokenNotEnough: "Platform token balance is not enough",
+    vTokenNotEnough: "DAO token balance is not enough",
   },
   detail: {
     seeMore: "See more",

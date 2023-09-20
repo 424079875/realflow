@@ -20,6 +20,7 @@ interface ICreateInit {
   creatingStep: ICreatingStepItem[];
   currentCreatingStep: number;
   isCreading: boolean;
+  isError: boolean;
 }
 const initialState: ICreateInit = {
   currentStep: 0,
@@ -34,6 +35,7 @@ const initialState: ICreateInit = {
   controller: "",
   creatingStep: creatingStepDefaultValue,
   currentCreatingStep: 0,
+  isError: false,
 };
 export const CreateSlice = createSlice({
   name: "create",
@@ -86,6 +88,9 @@ export const CreateSlice = createSlice({
     setCurrentCreatingStep: (state, {payload}: {payload: number}) => {
       state.currentCreatingStep = payload;
     },
+    setIsError: (state, {payload}: {payload: boolean}) => {
+      state.isError = payload;
+    },
     resetAll: () => initialState,
     resetCreating: (state) => {
       state.creatingStep = creatingStepDefaultValue;
@@ -106,6 +111,7 @@ export const {
   setCreating,
   setCurrentCreatingStep,
   resetCreating,
+  setIsError,
   resetAll,
 } = CreateSlice.actions;
 export default CreateSlice.reducer;

@@ -7,8 +7,10 @@ import useOverview from "../hook/useOverview";
 import {IExplore} from "@/type/explore";
 import ActiveProposals from "./ActiveProposals";
 import CloseProposals from "./CloseProposals";
+import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
 const Overview = () => {
   const {overview, loading} = useOverview();
+  const {payAddress} = usePayTokenAddress2();
   const [daoInfo, setDaoInfo] = useState<IExplore>({} as IExplore);
   useEffect(() => {
     if (!loading && overview) {
@@ -16,6 +18,9 @@ const Overview = () => {
       setDaoInfo(overview);
     }
   }, [loading, overview]);
+  useEffect(() => {
+    console.log("payAddress", payAddress);
+  }, [payAddress]);
   if (loading) {
     return (
       <div className="w-full p-6">

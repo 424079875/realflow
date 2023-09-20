@@ -7,7 +7,6 @@ import {erc20ABI, useAccount} from "wagmi";
 import methodToCallData from "@/web3/methods/methodToCallData";
 import useEnvFactoryAddress from "@/Hook/common/useEnvFactoryAddress";
 import {checkApprove} from "@/web3/methods/checkApprove";
-// import usePayTokenAddress from "@/Hook/common/usePayTokenAddress";
 import {readContract, fetchBalance} from "@wagmi/core";
 import {FactotyAbi, GovernorAbi} from "@/utils/constants/assets";
 import writeContractUtil from "@/web3/writeContract";
@@ -16,7 +15,6 @@ import {Message} from "@/utils/toast";
 import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCreat";
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
-import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
 const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
   const navigate = useNavigate();
   const {t} = useTranslation();
@@ -24,7 +22,6 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
   // const proposalsContractAddress = "0x07414b903200E69B746e67D5E7eAD59cE660Ae6e";
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const factoryAddress = useEnvFactoryAddress();
-  const {payAddress: payToken} = usePayTokenAddress2();
   const envChainInfo = useEnvChain();
   const content = useAppSelector((state) => state.proposals.content);
   const title = useAppSelector((state) => state.proposals.title);
@@ -69,7 +66,17 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       if (item.type === "contract") {
         const info = item.info as IContractCall;
         const inputValues = info.inputValues.map((item) => {
-          return item.type === "address" ? item.value : parseEther(item.value);
+          if (item.type === "uint256") {
+            return parseEther(item.value as string);
+          }
+          if (item.type === "uint256[]") {
+            const list = item.value as string[];
+            return list.map((valueItem) => parseEther(valueItem));
+          }
+          if (Array.isArray(item.value)) {
+            return item.value.map((valueItem) => valueItem);
+          }
+          return item.value;
         });
         targets.push(info.contractAddress);
         values.push("0");
@@ -103,7 +110,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       //check payToken balance
       const balance = await fetchBalance({
         address: address as unknown as `0x${string}`,
-        token: payToken as `0x${string}`,
+        token: vtokenAddress as `0x${string}`,
       });
       const balanceNumber = balance.formatted;
       // return;
@@ -114,7 +121,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       // check is have enough token
       if (parseFloat(balanceNumber) < parseFloat(approveCount)) {
         setIsLoading(false);
-        return Message.error(t("proposals.create.payTokenNotEnough"));
+        return Message.error(t("proposals.create.vTokenNotEnough"));
       }
       //step2 check approve
       //console.log("start check approve ");
@@ -146,7 +153,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
     }
     setIsLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contractData, factoryAddress, payToken, address]);
+  }, [contractData, factoryAddress, vtokenAddress, address]);
   return {
     isLoading,
     createProposals,

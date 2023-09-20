@@ -18,7 +18,7 @@ export interface IValueInput {
   label: string;
   type: string;
   methodName: string;
-  value: string;
+  value: string | string[] | boolean[] | number[];
 }
 export interface IContractCall {
   id: string;
