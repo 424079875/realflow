@@ -99,24 +99,27 @@ const useCreate = () => {
     return needGovCost;
   };
   const checkApprove = async () => {
-    //console.log("start check approve");
-    // get need pay token  count
-    const needGovCost = await getCreateGovCost();
-    //console.log("needGovCost", needGovCost);
-    //get approve balance
-    const approveBalance = await readContract({
-      address: payAddress as `0x${string}`,
-      abi: erc20ABI,
-      functionName: "allowance",
-      args: [address as `0x${string}`, contractAddress],
-    });
-    const allowBalance = formatEther(approveBalance);
-    //console.log("allowBalance", allowBalance);
-    const isNeedApprive = parseFloat(allowBalance) < parseFloat(needGovCost);
     let hash = "";
-    if (isNeedApprive) {
-      hash = await approve(needGovCost);
+    if (payAddress != "0x0000000000000000000000000000000000000000") {
+      //console.log("start check approve");
+      // get need pay token  count
+      const needGovCost = await getCreateGovCost();
+      //console.log("needGovCost", needGovCost);
+      //get approve balance
+      const approveBalance = await readContract({
+        address: payAddress as `0x${string}`,
+        abi: erc20ABI,
+        functionName: "allowance",
+        args: [address as `0x${string}`, contractAddress],
+      });
+      const allowBalance = formatEther(approveBalance);
+      //console.log("allowBalance", allowBalance);
+      const isNeedApprive = parseFloat(allowBalance) < parseFloat(needGovCost);
+      if (isNeedApprive) {
+        hash = await approve(needGovCost);
+      }
     }
+
     const newStep = JSON.parse(JSON.stringify(creatingStepRef.current));
     //console.log(newStep);
     newStep[0].state = 2;
