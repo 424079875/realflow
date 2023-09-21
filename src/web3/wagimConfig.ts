@@ -9,7 +9,7 @@ export const {chains, publicClient} = configureChains(
 );
 const {connectors} = getDefaultWallets({
   appName: "Snappoll",
-  projectId: "78d35262e2fd1f21476f35b7dde244b8",
+  projectId: "78d35262e2fd1f21476f35b7dde244b8", // TODO - relavant projectId in cloud.walletconnect.com
   chains,
 });
 export const wagmiConfig = createConfig({

@@ -39,7 +39,7 @@ const useCreate = () => {
     );
     return {
       strategyReference_: strategies.tokenAddress,
-      strategy_: "0x201dB9594e02719b3CD4567ce651BDCa4d063B09",
+      strategy_: "0x8630E2C9B329a66b78A88654AecAC7797258346F", // TODO - BalanceOfStrategy contract address
       votingPeriod_: voting.maxDuration,
       votingDelay_: voting.delay,
       proposalThreshold_: parseEther(proposal.toString()),
