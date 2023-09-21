@@ -1,6 +1,12 @@
 import useEnvFactoryAddress from "@/Hook/common/useEnvFactoryAddress";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
-import {resetAll, resetCreating, setCreating, setisCreateding} from "@/store/module/create";
+import {
+  resetAll,
+  resetCreating,
+  setCreating,
+  setIsError,
+  setisCreateding,
+} from "@/store/module/create";
 import {ICreatingStepItem} from "@/type/store/create";
 import {FactotyAbi} from "@/utils/constants/assets";
 import {formateFutureTimeTimeStamp} from "@/utils/formate/formateTime";
@@ -16,6 +22,7 @@ import {useNavigate} from "react-router-dom";
 import errorMessage from "@/web3/methods/formateError";
 import {Message} from "@/utils/toast";
 import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
+const strategyAddress = import.meta.env.VITE_STRATEGY_ADDRESS;
 const useCreate = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
@@ -39,7 +46,7 @@ const useCreate = () => {
     );
     return {
       strategyReference_: strategies.tokenAddress,
-      strategy_: "0x8630E2C9B329a66b78A88654AecAC7797258346F", // TODO - BalanceOfStrategy contract address
+      strategy_: strategyAddress, // TODO - BalanceOfStrategy contract address
       votingPeriod_: voting.maxDuration,
       votingDelay_: voting.delay,
       proposalThreshold_: parseEther(proposal.toString()),
@@ -82,6 +89,7 @@ const useCreate = () => {
       //console.log("index", index);
       newStep[index].state = 3;
       dispatch(setCreating(newStep));
+      dispatch(setIsError(true));
       setTimeout(() => {
         dispatch(setisCreateding(false));
         dispatch(resetCreating());
@@ -99,13 +107,13 @@ const useCreate = () => {
     return needGovCost;
   };
   const checkApprove = async () => {
+    //console.log("start check approve");
+    // get need pay token  count
+    const needGovCost = await getCreateGovCost();
+    //console.log("needGovCost", needGovCost);
+    //get approve balance
     let hash = "";
-    if (payAddress != "0x0000000000000000000000000000000000000000") {
-      //console.log("start check approve");
-      // get need pay token  count
-      const needGovCost = await getCreateGovCost();
-      //console.log("needGovCost", needGovCost);
-      //get approve balance
+    if (payAddress !== "0x0000000000000000000000000000000000000000") {
       const approveBalance = await readContract({
         address: payAddress as `0x${string}`,
         abi: erc20ABI,
@@ -119,7 +127,6 @@ const useCreate = () => {
         hash = await approve(needGovCost);
       }
     }
-
     const newStep = JSON.parse(JSON.stringify(creatingStepRef.current));
     //console.log(newStep);
     newStep[0].state = 2;

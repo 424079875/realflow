@@ -63,7 +63,7 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
       const list = valueInputs.map((item) => {
         return {
           label: `${item.name} (${item.type})`,
-          type: item.type === "address" ? "address" : "text",
+          type: item.type,
           value: "",
           methodName: item.name,
         };
@@ -143,6 +143,7 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
   };
   const changeInputValue = (value: string, item: IValueInput) => {
     const itemTemp = JSON.parse(JSON.stringify(item));
+    console.log("itemTemp", itemTemp);
     itemTemp.value = value;
     const newList = JSON.parse(JSON.stringify(inputValues)) as IValueInput[];
     const selectItem = newList.find((inputs) => inputs.methodName === item.methodName);
@@ -183,21 +184,25 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
               />
             </FormItem>
 
-            {inputList.map((item) => {
+            {inputList.map((item, index) => {
               if (item.type === "address") {
                 return (
                   <AddressInput
-                    key={item.methodName}
-                    defaultValue={inputValues.find((input) => input.label === item.label)?.value}
+                    key={item.label + index}
+                    defaultValue={
+                      inputValues.find((input) => input.label === item.label)?.value as string
+                    }
                     onChange={(address: string) => changeInputValue(address, item)}
                     label={item.label}
                   />
                 );
               }
               return (
-                <FormItem label={item.label} key={item.methodName}>
+                <FormItem label={item.label} key={item.label + index}>
                   <Input
-                    defaultValue={inputValues.find((input) => input.label === item.label)?.value}
+                    defaultValue={
+                      inputValues.find((input) => input.label === item.label)?.value as string
+                    }
                     onBlurCapture={(e: React.FocusEvent<HTMLInputElement>) =>
                       changeInputValue(e.target.value, item)
                     }

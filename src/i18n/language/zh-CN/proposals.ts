@@ -39,6 +39,7 @@ export default {
     createProposalsSuccess: "创建提案成功!",
     notVote: "你没有足够的投票权来创建提案",
     payTokenNotEnough: "平台币余额不足",
+    vTokenNotEnough: "DAO治理代币不足",
   },
   detail: {
     seeMore: "查看更多",

@@ -22,6 +22,7 @@ import {
 import ContractCallModal, {IContractCallModalRef} from "@/feature/Modal/ContractCallModal";
 import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCreat";
 import {IIExploreItem} from "@/type/graph";
+import SendNftModal, {ISendNftModalRef} from "@/feature/Modal/SendNftModal";
 
 const Excution = ({overview}: {overview: IIExploreItem}) => {
   //console.log("Excution -->overview", overview);
@@ -30,6 +31,7 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
   const dispatch = useAppDispatch();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const sendTokenRef = useRef<ISendTokenModalRef>(null);
+  const sendNftRef = useRef<ISendNftModalRef>(null);
   const contractCallModalRef = useRef<IContractCallModalRef>(null);
   const transtionList = useAppSelector((state) => state.proposals.transtionList);
   const openExcution = () => {
@@ -38,6 +40,10 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
   const openSendTokenModal = () => {
     dispatch(resetSendToken());
     sendTokenRef.current?.open();
+  };
+  const openSendNftModal = () => {
+    dispatch(resetSendToken());
+    sendNftRef.current?.open();
   };
   const confirmSendToken = (item: ISendToken) => {
     console.log(item);
@@ -109,7 +115,7 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
               className="border-b !rounded-none !mt-0"
               icon={<HiOutlinePhotograph size={20} />}
               lab={"proposals.create.sendNft"}
-              onClick={openSendTokenModal}
+              onClick={openSendNftModal}
             />
             <ExcutionItem
               showBorder={false}
@@ -149,6 +155,8 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
             timeLockAddress={overview.timelock.id}
             confirmSendToken={confirmSendToken}
           />
+          {/* sendNftModal */}
+          <SendNftModal ref={sendNftRef} timeLockAddress={overview.timelock.id} />
           {/* contrac call modal */}
           <ContractCallModal ref={contractCallModalRef} />
         </div>

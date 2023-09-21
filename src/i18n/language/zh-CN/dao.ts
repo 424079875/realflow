@@ -29,6 +29,7 @@ export default {
     validation: "提案验证",
     startegie: "策略",
     excution: "执行",
+    duration: "投票期区块数",
   },
   aside: {
     overview: "概述",

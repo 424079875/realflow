@@ -1,8 +1,10 @@
 import Avatar from "@/components/library/Avatar";
-import IToken from "@/type/dao/token";
 import {getAddressAvatar} from "@/utils/getAvatar";
-
-const Erc721TokenItem = (props: IToken) => {
+interface IErc721 {
+  contractAddress: string;
+  name: string;
+}
+const Erc721TokenItem = (props: IErc721) => {
   const {contractAddress, name} = props;
   return (
     <div className="flex flex-col">

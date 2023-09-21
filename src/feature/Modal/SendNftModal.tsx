@@ -1,0 +1,148 @@
+import AddressInput from "@/components/Input/AddressInput";
+import Modal, {IModalRef} from "@/components/library/Modal";
+import {
+  PropsWithChildren,
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import {useTranslation} from "react-i18next";
+import getTokenList from "@/web3/methods/getTokenList";
+import {IListItem} from "./ListItem";
+import checkAddress from "@/utils/checkAddress";
+import Button from "@/components/library/Button";
+import {Message} from "@/utils/toast";
+import {useAppDispatch, useAppSelector} from "@/store/hook";
+import {setSendTokeItem, setTranstionList} from "@/store/module/proposals";
+import {ITranstionItem} from "@/type/store/proposals/proposalsCreat";
+import NftSelect from "../NftSelect";
+import {ResultItem} from "@/type/dao/token";
+import {getAddressAvatar} from "@/utils/getAvatar";
+export interface ISendNft {
+  recipient: string;
+  amout: string;
+  defaultToken: string;
+  symboal: string;
+  id: string;
+}
+export interface ISendNftModalRef {
+  open: () => void;
+  close: () => void;
+}
+interface ISendNftModal {
+  timeLockAddress: string;
+  confirmSendToken?: (item: ISendNft) => void;
+}
+const SendNftModal = forwardRef<ISendNftModalRef, PropsWithChildren<ISendNftModal>>(
+  (props, ref) => {
+    const dispatch = useAppDispatch();
+    const {timeLockAddress, confirmSendToken} = props;
+    const {t} = useTranslation();
+    const modelRef = useRef<IModalRef>(null);
+    const amout = useAppSelector((state) => state.proposals.sendToken.amout);
+    const defaultToken = useAppSelector((state) => state.proposals.sendToken.defaultToken);
+    const recipient = useAppSelector((state) => state.proposals.sendToken.recipient);
+    const defaultId = useAppSelector((state) => state.proposals.sendToken.id);
+    const transtionList = useAppSelector((state) => state.proposals.transtionList);
+
+    const [tokenList, setTokenList] = useState<IListItem[]>([]);
+    const [recipientError, setRecipientError] = useState<{error: boolean; errorMsg: string}>({
+      error: false,
+      errorMsg: "common.notAddress",
+    });
+    useEffect(() => {
+      const getTokens = async () => {
+        const list = (await getTokenList(timeLockAddress)) as ResultItem[];
+        //console.log("list", list);
+        const nftList = list
+          ?.filter((item) => item.type !== "ERC-20")
+          .map((item) => {
+            return {
+              avatar: getAddressAvatar(item.contractAddress),
+              label: item.name,
+              desc: item.name,
+              value: item.contractAddress,
+              balance: item.balance,
+            };
+          });
+        setTokenList(nftList);
+      };
+      if (timeLockAddress) {
+        getTokens();
+      }
+    }, [timeLockAddress]);
+    const defaultSelectTokenInfo = useMemo(() => {
+      return tokenList.find((item) => item.value === defaultToken);
+    }, [tokenList, defaultToken]);
+    const changeSelectToken = (value: IListItem) => {
+      //console.log(value);
+      dispatch(setSendTokeItem({defaultToken: value.value}));
+    };
+    const changeRecipient = (address: string) => {
+      const isAddress = checkAddress(address);
+      setRecipientError({...recipientError, error: !isAddress});
+      isAddress && dispatch(setSendTokeItem({recipient: address}));
+    };
+    const confirmSend = () => {
+      if (parseFloat(amout) > 0 && recipient && defaultToken) {
+        const id = defaultId
+          ? defaultId
+          : recipient + defaultSelectTokenInfo?.label + amout + "token";
+        const info = {
+          recipient,
+          amout,
+          defaultToken,
+          symboal: defaultSelectTokenInfo?.label || "",
+          id: id,
+        };
+        //console.log("info", info);
+        const transtionTemp = JSON.parse(JSON.stringify(transtionList)) as ITranstionItem[];
+        const selectItemIndex = transtionTemp.findIndex((token) => token.id === id);
+        //console.log("selectItemIndex", selectItemIndex);
+        if (selectItemIndex !== -1) {
+          transtionTemp[selectItemIndex].info = info;
+          //console.log("transtionTemp", transtionTemp);
+          dispatch(setTranstionList(transtionTemp));
+        } else {
+          dispatch(setTranstionList([...transtionList, {id: id, type: "token", info: info}]));
+        }
+        confirmSendToken && confirmSendToken(info);
+        modelRef.current?.refsetOpen(false);
+        return;
+      }
+      if (parseFloat(amout) <= 0) {
+        return Message.error(t("common.numberMoreThanZero"));
+      }
+      return Message.error(t("create.reuqire"));
+    };
+    useImperativeHandle(ref, () => ({
+      open: () => modelRef.current?.refsetOpen(true),
+      close: () => modelRef.current?.refsetOpen(false),
+    }));
+    return (
+      <Modal ref={modelRef} title={t("proposals.create.sendNft")}>
+        <div className="p-6">
+          <AddressInput
+            error={recipientError.error}
+            errorMsg={recipientError.errorMsg}
+            defaultValue={recipient}
+            label={t("proposals.create.recipient")}
+            modalTitle={t("proposals.create.sendNft")}
+            onChange={changeRecipient}
+          />
+          <NftSelect list={[]} defaultSelectAddress={defaultToken} onSelect={changeSelectToken} />
+          <div className="h-[46px]">
+            <Button className="w-full" onClick={confirmSend}>
+              {t("common.confirm")}
+            </Button>
+          </div>
+        </div>
+      </Modal>
+    );
+  },
+);
+
+export default SendNftModal;
