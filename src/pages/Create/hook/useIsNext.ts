@@ -40,6 +40,10 @@ const useIsNext = () => {
     const isAllZero = currentHour === 0 && currentDay === 0 && currentMin === 0;
     //console.log("isAllZero", isAllZero);
     if (env === "prod") {
+      console.log("1", isAllZero);
+      if (currentDay < 2 || currentDay > 30) {
+        return false;
+      }
       if (!execution.quorum || parseInt(execution.quorum) < 1000 || isAllZero) return false;
       return true;
     }

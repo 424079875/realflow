@@ -50,8 +50,9 @@ export default {
     label: "Voting",
     delay: "Voting delay in blocks",
     minDuration: "Min. voting duration in blocks",
-    maxDuration: "Max. voting duration in blocks",
+    maxDuration: "voting duration in blocks",
     time: "about {{time}}",
+    range: "Must be greater than {{minDuration}} and less than {{maxDuration}}",
   },
   controller: {
     title: "Controller",

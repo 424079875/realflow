@@ -6,15 +6,16 @@ interface IChainInfo {
   chainId: number;
   icon: string;
   symbol: string;
+  weth: string;
+  scan: string;
 }
 const useEnvChainList = () => {
   const env = useEnv();
   return useMemo(() => {
-    const chanList: IChainInfo[] = [];
+    const chanList: IChainInfo[] = [chainInfo["123456"]];
     if (env === "prod") {
       chanList.push(chainInfo["20201022"]);
     }
-    chanList.push(chainInfo["123456"]);
     return chanList;
   }, [env]);
 };

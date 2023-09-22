@@ -2,7 +2,9 @@ import {useEffect, useState} from "react";
 import {readContract} from "@wagmi/core";
 import useEnvFactoryAddress from "./useEnvFactoryAddress";
 import {FactotyAbi} from "@/utils/constants/assets";
+import useEnvChainId from "./useEnvChainId";
 const usePayTokenAddress2 = () => {
+  const envChainId = useEnvChainId();
   const [payAddress, setPayAddress] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
   const factoryAddress = useEnvFactoryAddress();
@@ -12,13 +14,14 @@ const usePayTokenAddress2 = () => {
       const payAddress = (await readContract({
         address: factoryAddress as `0x${string}`,
         abi: FactotyAbi,
+        chainId: envChainId,
         functionName: "token",
       })) as string;
       setPayAddress(payAddress);
       setLoading(false);
     };
     getContract();
-  }, [factoryAddress]);
+  }, [factoryAddress, envChainId]);
   return {
     payAddress,
     loading,

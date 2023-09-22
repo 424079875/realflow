@@ -22,11 +22,13 @@ import {useNavigate} from "react-router-dom";
 import errorMessage from "@/web3/methods/formateError";
 import {Message} from "@/utils/toast";
 import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
+import useEnvChainId from "@/Hook/common/useEnvChainId";
 const strategyAddress = import.meta.env.VITE_STRATEGY_ADDRESS;
 const useCreate = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const {address} = useAccount();
+  const envChainId = useEnvChainId();
   const contractAddress = useEnvFactoryAddress();
   // const payAddress = usePayTokenAddress();
   const {payAddress} = usePayTokenAddress2();
@@ -101,6 +103,7 @@ const useCreate = () => {
     const res = (await readContract({
       address: contractAddress,
       abi: FactotyAbi,
+      chainId: envChainId,
       functionName: "createGovCost",
     })) as bigint;
     const needGovCost = formatEther(res);
@@ -117,6 +120,7 @@ const useCreate = () => {
       const approveBalance = await readContract({
         address: payAddress as `0x${string}`,
         abi: erc20ABI,
+        chainId: envChainId,
         functionName: "allowance",
         args: [address as `0x${string}`, contractAddress],
       });
