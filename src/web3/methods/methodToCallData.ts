@@ -9,10 +9,10 @@ const methodToCallData = (abi: any, functionName: string, args: any) => {
       functionName: functionName,
       args: args,
     });
-    //console.log(data);
+    console.log(data);
     return data;
   } catch (err) {
-    //console.log("err", err);
+    console.log("err", err);
   }
   return "";
 };

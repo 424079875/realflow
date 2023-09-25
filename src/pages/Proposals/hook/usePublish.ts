@@ -3,7 +3,7 @@ import {useAppSelector} from "@/store/hook";
 import {uploadJSONToIPFS} from "@/utils/upload-ipfs";
 import {useCallback, useMemo, useState} from "react";
 import {formatEther, parseEther} from "viem";
-import {erc20ABI, useAccount} from "wagmi";
+import {erc20ABI, useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import methodToCallData from "@/web3/methods/methodToCallData";
 import useEnvFactoryAddress from "@/Hook/common/useEnvFactoryAddress";
 import {checkApprove} from "@/web3/methods/checkApprove";
@@ -15,10 +15,14 @@ import {Message} from "@/utils/toast";
 import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCreat";
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
+import useEnvChainId from "@/Hook/common/useEnvChainId";
 const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
   const navigate = useNavigate();
   const {t} = useTranslation();
   const {address} = useAccount();
+  const envChainId = useEnvChainId();
+  const {chain} = useNetwork();
+  const {switchNetwork} = useSwitchNetwork();
   // const proposalsContractAddress = "0x07414b903200E69B746e67D5E7eAD59cE660Ae6e";
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const factoryAddress = useEnvFactoryAddress();
@@ -98,6 +102,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
     const res = (await readContract({
       address: factoryAddress,
       abi: FactotyAbi,
+      chainId: envChainId,
       functionName: "proposeCost",
     })) as bigint;
     const needCount = formatEther(res);
@@ -105,6 +110,9 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
   };
   const createProposals = useCallback(async () => {
     try {
+      if (chain?.id !== envChainId) {
+        return switchNetwork && switchNetwork(envChainId);
+      }
       setIsLoading(true);
       //console.log("data", contractData);
       //check payToken balance
@@ -132,6 +140,14 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       //console.log("ipfs", description);
       //step4 start send transtion
       //console.log("start write contract ");
+      const calldata = methodToCallData(GovernorAbi, "propose", [
+        contractData.targets,
+        contractData.values,
+        contractData.signatures,
+        contractData.calldatas,
+        description,
+      ]);
+      console.log("calldata", calldata);
       const receipt = await writeContractUtil({
         contractAddress: govnenorAddress,
         abi: GovernorAbi,

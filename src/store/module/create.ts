@@ -21,6 +21,8 @@ interface ICreateInit {
   currentCreatingStep: number;
   isCreading: boolean;
   isError: boolean;
+  minDuration: number;
+  maxDuration: number;
 }
 const initialState: ICreateInit = {
   currentStep: 0,
@@ -36,6 +38,8 @@ const initialState: ICreateInit = {
   creatingStep: creatingStepDefaultValue,
   currentCreatingStep: 0,
   isError: false,
+  minDuration: 5760,
+  maxDuration: 80640,
 };
 export const CreateSlice = createSlice({
   name: "create",
@@ -73,6 +77,7 @@ export const CreateSlice = createSlice({
     setExecutionItem: (state, {payload}: {payload: Partial<IExecution>}) => {
       state.execution = {...state.execution, ...payload};
     },
+
     // step6
     setVotingItem: (state, {payload}: {payload: Partial<IVotings>}) => {
       state.voting = {...state.voting, ...payload};
@@ -90,6 +95,12 @@ export const CreateSlice = createSlice({
     },
     setIsError: (state, {payload}: {payload: boolean}) => {
       state.isError = payload;
+    },
+    setMinDuration: (state, {payload}: {payload: number}) => {
+      state.minDuration = payload;
+    },
+    setMaxDuration: (state, {payload}: {payload: number}) => {
+      state.maxDuration = payload;
     },
     resetAll: () => initialState,
     resetCreating: (state) => {
@@ -111,6 +122,8 @@ export const {
   setCreating,
   setCurrentCreatingStep,
   resetCreating,
+  setMinDuration,
+  setMaxDuration,
   setIsError,
   resetAll,
 } = CreateSlice.actions;

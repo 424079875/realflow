@@ -9,11 +9,15 @@ import {useMemo} from "react";
 import usePublish from "../hook/usePublish";
 import useVote from "../hook/useVote";
 import {useTranslation} from "react-i18next";
-import {useAccount} from "wagmi";
+import {useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import {useConnectModal} from "@rainbow-me/rainbowkit";
+import useEnvChainId from "@/Hook/common/useEnvChainId";
 
 const CreateProposals = () => {
   const {isDisconnected} = useAccount();
+  const {chain} = useNetwork();
+  const envChain = useEnvChainId();
+  const {switchNetwork} = useSwitchNetwork();
   const {openConnectModal} = useConnectModal();
   const {t} = useTranslation();
   const {isCreate, voteLoading, overview} = useVote();
@@ -42,6 +46,9 @@ const CreateProposals = () => {
   const onPublish = () => {
     if (isDisconnected) {
       return openConnectModal && openConnectModal();
+    }
+    if (chain?.id !== envChain) {
+      return switchNetwork && switchNetwork(envChain);
     }
     createProposals();
   };

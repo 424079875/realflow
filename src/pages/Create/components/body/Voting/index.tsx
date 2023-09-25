@@ -12,7 +12,10 @@ type IType = keyof IVotings;
 type ICheckObj = Record<IType, boolean>;
 const Voting = () => {
   const dispatch = useAppDispatch();
+  const minDuration = useAppSelector((state) => state.create.minDuration);
+  const maxDuration = useAppSelector((state) => state.create.maxDuration);
   const {t} = useTranslation();
+  const [isRangeError, setIsRangeError] = useState<boolean>(false);
   const [errors, setErrors] = useState<ICheckObj>({
     delay: false,
     maxDuration: false,
@@ -20,18 +23,29 @@ const Voting = () => {
   });
   const votings = useAppSelector((state) => state.create.voting);
   const errorMessage = t("common.vaildNumber");
+  const rangeErrorMessage = t("create.voting.range", {
+    minDuration: minDuration,
+    maxDuration: maxDuration,
+  });
   const isErros = useMemo(() => {
     //console.log(errors);
     //console.log(errors.delay && errors.maxDuration && errors.minDuration);
-    return !errors.delay && !errors.maxDuration && !errors.minDuration;
-  }, [errors]);
+    return !errors.delay && !errors.minDuration && !isRangeError;
+  }, [errors, isRangeError]);
 
   const changeValue = (type: IType, e: React.FocusEvent<HTMLInputElement>) => {
     //console.log(type, e.target.value);
     const value = e.target.value;
     const isNumber = checkNumber(value);
     setErrors({...errors, [type]: !isNumber});
-    isNumber && dispatch(setVotingItem({[type]: e.target.value}));
+    if (isNumber) {
+      dispatch(setVotingItem({[type]: e.target.value}));
+      if (type === "maxDuration") {
+        const valueInter = parseInt(value);
+        setErrors({...errors, [type]: valueInter > maxDuration || valueInter < minDuration});
+        setIsRangeError(valueInter > maxDuration || valueInter < minDuration);
+      }
+    }
   };
   return (
     <div>
@@ -50,7 +64,7 @@ const Voting = () => {
           })}
         </div>
       )}
-      <FormItem
+      {/* <FormItem
         className={errors["minDuration"] || !votings.minDuration ? "" : "!mb-0"}
         error={errors["minDuration"]}
         label={t("create.voting.minDuration")}
@@ -67,12 +81,12 @@ const Voting = () => {
             time: convertSeconds(parseInt(votings.minDuration) * 5),
           })}
         </div>
-      )}
+      )} */}
       <FormItem
         className={errors["maxDuration"] || !votings.maxDuration ? "" : "!mb-0"}
         error={errors["maxDuration"]}
         label={t("create.voting.maxDuration")}
-        errorMsg={errorMessage}
+        errorMsg={isRangeError ? rangeErrorMessage : errorMessage}
       >
         <Input
           defaultValue={votings.maxDuration}

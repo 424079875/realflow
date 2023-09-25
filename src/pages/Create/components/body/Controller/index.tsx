@@ -6,10 +6,14 @@ import checkAddress from "@/utils/checkAddress";
 import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import FormButton from "../../Form/FormButton";
-import {useAccount} from "wagmi";
+import {useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import useCreate from "@/pages/Create/hook/useCreate";
+import useEnvChainId from "@/Hook/common/useEnvChainId";
 
 const Controller = () => {
+  const {chain} = useNetwork();
+  const {switchNetwork} = useSwitchNetwork();
+  const envChainId = useEnvChainId();
   const dispatch = useAppDispatch();
   const {address} = useAccount();
   const {createGov} = useCreate();
@@ -30,6 +34,9 @@ const Controller = () => {
   };
   const createDao = () => {
     //console.log("create");
+    if (chain?.id !== envChainId) {
+      return switchNetwork && switchNetwork(envChainId);
+    }
     dispatch(setisCreateding(true));
     createGov();
     //upload info to ipfs;

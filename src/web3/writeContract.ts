@@ -21,7 +21,7 @@ const writeContractUtil = async ({
     functionName: functionName,
     args: args,
   });
-  //console.log(request);
+  console.log(request);
   const {hash} = await writeContract(request);
   const receipt = await waitForTransaction({hash});
   //console.log("receipt", receipt);

@@ -49,8 +49,9 @@ export default {
     label: "投票",
     delay: "公示期区块数",
     minDuration: "最小投票期区块数",
-    maxDuration: "最大投票期区块数",
+    maxDuration: "投票期区块数",
     time: "大约为 {{time}}",
+    range: "必须大于{{minDuration}}且小于{{maxDuration}}",
   },
   controller: {
     title: "控制器",

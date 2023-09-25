@@ -2,9 +2,8 @@ import {configureChains, createConfig} from "wagmi";
 import {getDefaultWallets} from "@rainbow-me/rainbowkit";
 import {publicProvider} from "wagmi/providers/public";
 import {pegoChain, pegoTestnetChain} from "./pegoChainInfo";
-const env = import.meta.env.VITE_ENV;
 export const {chains, publicClient} = configureChains(
-  [env === "prod" ? pegoChain : pegoTestnetChain],
+  [pegoChain, pegoTestnetChain],
   [publicProvider()],
 );
 const {connectors} = getDefaultWallets({

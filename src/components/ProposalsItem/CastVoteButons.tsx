@@ -3,13 +3,21 @@ import {HiOutlineCheck, HiOutlineMinusSm, HiOutlineX} from "react-icons/hi";
 import useCastVote from "./useCastVote";
 import {useState} from "react";
 import {Message} from "@/utils/toast";
+import {useNetwork, useSwitchNetwork} from "wagmi";
+import useEnvChainId from "@/Hook/common/useEnvChainId";
 
 const CastVoteButons = ({proposalsId}: {proposalsId: string}) => {
+  const {chain} = useNetwork();
+  const envChain = useEnvChainId();
+  const {switchNetwork} = useSwitchNetwork();
   const {voteLoading, castVote, loading} = useCastVote();
   const [loadingIndex, setLoadingIndex] = useState<number>(0);
   const cast = async (index: number, type: 0 | 1 | 2) => {
     if (voteLoading) return Message.error("checking vote");
     setLoadingIndex(index);
+    if (chain?.id !== envChain) {
+      return switchNetwork && switchNetwork(envChain);
+    }
     await castVote(proposalsId.split("|")[0], type);
     setLoadingIndex(0);
   };

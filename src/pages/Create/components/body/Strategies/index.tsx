@@ -53,10 +53,12 @@ const Strategies = () => {
   };
   const checkAddressIsVote = async (address: string) => {
     try {
-      await checkIsVote(address);
+      console.log("start check is vote");
+
+      await checkIsVote(address, network as IChain);
       setShowNotSupport(false);
     } catch (err) {
-      //console.log("err", err);
+      console.log("err", err);
       setError(true);
       setShowNotSupport(true);
     }

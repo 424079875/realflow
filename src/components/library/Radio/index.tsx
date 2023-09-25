@@ -37,7 +37,7 @@ const Radio = (props: IChainRadio) => {
   }, [selected, changeRadio]);
   return (
     <RadioGroup value={selected} onChange={handleChange}>
-      <div className="flex gap-4">
+      <div className="flex flex-col gap-4">
         {list?.map((plan) => {
           const isSelect = plan.label === selected?.label;
           const borderStyle = isSelect ? "border-border-link" : "";
