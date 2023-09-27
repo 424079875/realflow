@@ -16,6 +16,7 @@ export interface IIExploreItem {
   };
   timelock: {
     id: string;
+    delay: string;
   };
 }
 

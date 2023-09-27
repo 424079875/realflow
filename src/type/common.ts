@@ -18,3 +18,13 @@ export interface IAddress {
   address: string;
   label: string;
 }
+
+export interface IChainInfo {
+  name: string;
+  chainId: number;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  icon: any;
+  symbol: string;
+  weth: string;
+  scan: string;
+}

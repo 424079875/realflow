@@ -29,6 +29,8 @@ export default {
     validation: "提案验证",
     startegie: "策略",
     excution: "执行",
+    gracrPeriod: "最大等待执行期",
+    timeLockDelay: "时间锁延迟",
     duration: "投票期区块数",
   },
   aside: {

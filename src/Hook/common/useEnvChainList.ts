@@ -1,14 +1,20 @@
-import {useMemo} from "react";
+import {useEffect, useMemo} from "react";
 import useEnv from "./useEnv";
 import {chainInfo} from "@/utils/constants/global";
+import {useAppDispatch} from "@/store/hook";
+import {setNetwork} from "@/store/module/create";
 const useEnvChainList = () => {
   const env = useEnv();
-  return useMemo(() => {
-    if (env === "prod") {
-      [chainInfo["20201022"]];
-    }
-    return [chainInfo["123456"]];
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    dispatch(setNetwork(env === "prod" ? 20201022 : 123456));
+  }, [env, dispatch]);
+  const envChainList = useMemo(() => {
+    return env === "prod" ? chainInfo["20201022"] : chainInfo["123456"];
   }, [env]);
+  return {
+    envChainList: [envChainList],
+  };
 };
 
 export default useEnvChainList;

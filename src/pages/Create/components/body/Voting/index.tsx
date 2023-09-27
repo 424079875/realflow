@@ -10,10 +10,10 @@ import FormButton from "../../Form/FormButton";
 import {convertSeconds} from "@/utils/formate/formateTime";
 type IType = keyof IVotings;
 type ICheckObj = Record<IType, boolean>;
+const minDuration = import.meta.env.VITE_MIN_DURATION;
+const maxDuration = import.meta.env.VITE_MAX_DURATION;
 const Voting = () => {
   const dispatch = useAppDispatch();
-  const minDuration = useAppSelector((state) => state.create.minDuration);
-  const maxDuration = useAppSelector((state) => state.create.maxDuration);
   const {t} = useTranslation();
   const [isRangeError, setIsRangeError] = useState<boolean>(false);
   const [errors, setErrors] = useState<ICheckObj>({
@@ -42,6 +42,8 @@ const Voting = () => {
       dispatch(setVotingItem({[type]: e.target.value}));
       if (type === "maxDuration") {
         const valueInter = parseInt(value);
+        console.log("maxDuration", maxDuration);
+        console.log("minDuration", minDuration);
         setErrors({...errors, [type]: valueInter > maxDuration || valueInter < minDuration});
         setIsRangeError(valueInter > maxDuration || valueInter < minDuration);
       }

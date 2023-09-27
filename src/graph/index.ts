@@ -2,10 +2,11 @@ import {IExploreParams, IIExploreItem, IProjectsItem} from "@/type/graph";
 import {ApolloClient, InMemoryCache} from "@apollo/client/core";
 import {EXPOLRE_QUERY, GOVERNOR_OVWEVIEW, MY_SAPCE_QUERY} from "./queries";
 //
+const baseUrl = import.meta.env.VITE_GRAPH_BASE_URL;
 export const apollo = new ApolloClient({
   // uri: "https://gql.pegotest.net/subgraphs/name/hotpot",
   // uri: "http://3.1.204.85:8000/subgraphs/name/snappoll/graphql",
-  uri: "https://graph-snappoll.pegotest.net/subgraphs/name/snappoll",
+  uri: baseUrl,
   cache: new InMemoryCache({
     addTypename: false,
   }),

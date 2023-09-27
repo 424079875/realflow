@@ -29,6 +29,8 @@ export default {
     validation: "PROPOSAL VALIDATION",
     startegie: "STRATEGIE(S)",
     excution: "EXECUTION(S)",
+    gracrPeriod: "GRACR PERIOD",
+    timeLockDelay: "TIME LOCK DELAY",
     duration: "Voting duration in blocks",
   },
   aside: {

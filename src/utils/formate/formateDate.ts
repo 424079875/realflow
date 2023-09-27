@@ -25,3 +25,20 @@ export const formattedTimeDiff = (time: string) => {
   }
   return formattedTimeDiff;
 };
+
+export const formatSeconds = (inputSeconds: string) => {
+  let seconds = parseInt(inputSeconds, 10);
+  const days = Math.floor(seconds / (24 * 3600));
+  seconds %= 24 * 3600;
+
+  const hours = Math.floor(seconds / 3600);
+  seconds %= 3600;
+
+  const minutes = Math.floor(seconds / 60);
+
+  return {
+    days,
+    hours,
+    minutes,
+  };
+};
