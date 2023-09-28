@@ -10,7 +10,7 @@ export default {
   tokens: "TOKENS",
   nfts: "NFTS",
   empty: "这里没有提案。",
-  transaction: "Ethereum交易",
+  transaction: "Pego交易",
   voting: "投票权",
   openZeppelin: "OpenZeppelin 投票",
   timelock: "时间锁",

@@ -48,7 +48,9 @@ const Settings = () => {
   }, [overview?.currentStrategy?.votingDelay]);
 
   const gracrPeriod = useMemo(() => {
-    return `14 ${t("create.execution.days")} 0 ${t("create.execution.hours")} 0 ${t(
+    return `${import.meta.env.VITE_GRACE_DAY} ${t("create.execution.days")} ${
+      import.meta.env.VITE_GRACE_HOUR
+    } ${t("create.execution.hours")} ${import.meta.env.VITE_GRACE_MINUTE} ${t(
       "create.execution.min",
     )}`;
   }, [t]);
