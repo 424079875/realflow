@@ -64,17 +64,6 @@ VITE_MAX_DURATION= # TODO - Follow MAX_VOTING_PERIOD of 'Governor.sol'
 },
 ```
 
-- Go to `src/graph/index.ts`, provide graph url
-
-```
-export const apollo = new ApolloClient({
-  uri: "<GRAPH_URL>", // TODO - graph url
-  cache: new InMemoryCache({
-    addTypename: false,
-  }),
-});
-```
-
 - Go to `src/web3/wagimConfig.ts`, provide a projectId from cloud.walletconnect.com
 
 ```
