@@ -2,7 +2,6 @@ import useTheme from "@/Hook/common/useTheme";
 import {LeftBg, LeftBgDark, Logo, RightBg, RightBgDark} from "@/utils/constants/assets";
 import {useMemo} from "react";
 import {useTranslation} from "react-i18next";
-import HomeTips2 from "./components/Tips/Tips2";
 import Started2 from "./components/Started/Started2";
 import LearMore2 from "./components/LearMore/LeadrMore2";
 import Join2 from "./components/Join/Jion2";
@@ -24,7 +23,7 @@ const Home2 = () => {
           <span className="block text-center mono text-[28px] sm:text-44 pt-9 sm:max-w-[660px] text-text-color">
             {t("home.title")}
           </span>
-          <HomeTips2 />
+          {/* <HomeTips2 /> */}
           <Started2 />
         </div>
         <div className="flex flex-col sm:flex-row items-center gap-6 pt-12">

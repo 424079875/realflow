@@ -6,25 +6,64 @@ import {getAddressAvatar} from "@/utils/getAvatar";
 import useDaoBaseInfo from "../hook/useDaoBaseInfo";
 import {formatEther} from "viem";
 import useEnvScanBaseUrl from "@/Hook/common/useEnvScanBaseUrl";
+import {formatSeconds} from "@/utils/formate/formateDate";
+import {useMemo} from "react";
+import {useTranslation} from "react-i18next";
+import {convertSeconds} from "@/utils/formate/formateTime";
+import {addThousandSeparator} from "@/utils/formate/formateNumber";
 const Settings = () => {
+  const {t} = useTranslation();
   const baseUrl = useEnvScanBaseUrl();
   const {overview} = useDaoBaseInfo();
+  const formatI18n = (second: string) => {
+    const {days, minutes, hours} = formatSeconds(second || "0");
+    return `${days} ${t("create.execution.days")} ${hours} ${t(
+      "create.execution.hours",
+    )} ${minutes} ${t("create.execution.min")}`;
+  };
+  const formatBlock = (block: string) => {
+    const aboutText = t("create.voting.time", {
+      time: convertSeconds(parseInt(block || "0") * 5),
+    });
+    return (
+      <>
+        {addThousandSeparator(block || "0") || "0"}
+        <span className=" text-sm font-normal text-secourd-text-color"> {aboutText}</span>
+      </>
+    );
+  };
+  const timeLockDelay = useMemo(() => {
+    return formatI18n(overview?.timelock?.delay);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t, overview?.timelock?.delay]);
+
+  const delay = useMemo(() => {
+    return formatBlock(overview?.currentStrategy?.votingDelay);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [overview?.currentStrategy?.votingDelay]);
+
+  const votingPeriod = useMemo(() => {
+    return formatBlock(overview?.currentStrategy?.votingPeriod);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [overview?.currentStrategy?.votingDelay]);
+
+  const gracrPeriod = useMemo(() => {
+    return `14 ${t("create.execution.days")} 0 ${t("create.execution.hours")} 0 ${t(
+      "create.execution.min",
+    )}`;
+  }, [t]);
   return (
     <div>
       <Tab tab="dao.setting.voting" sticky={false}>
         <div className="px-6 py-4">
-          <VotingItem
-            value={overview?.currentStrategy?.votingDelay || "0"}
-            label={"create.voting.delay"}
-          />
+          <VotingItem isReactNote value={delay} label={"create.voting.delay"} />
           {/* <VotingItem
             value={overview?.currentStrategy?.votingPeriod || "0"}
             label={"create.voting.minDuration"}
           /> */}
-          <VotingItem
-            value={overview?.currentStrategy?.votingPeriod || "0"}
-            label={"dao.setting.duration"}
-          />
+          <VotingItem isReactNote value={votingPeriod} label={"dao.setting.duration"} />
+          <VotingItem isReactNote value={timeLockDelay} label={"dao.setting.timeLockDelay"} />
+          <VotingItem value={gracrPeriod} label={"dao.setting.gracrPeriod"} />
           <VotingItem
             value={
               overview?.currentStrategy?.proposalThreshold

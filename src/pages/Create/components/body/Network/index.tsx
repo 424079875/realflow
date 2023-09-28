@@ -6,7 +6,7 @@ import {setNetwork} from "@/store/module/create";
 const Network = () => {
   const dispatch = useAppDispatch();
   const chainId = useAppSelector((state) => state.create.network);
-  const envChainList = useEnvChainList();
+  const {envChainList} = useEnvChainList();
   //console.log("envChainList", envChainList);
   const chainRadioList = envChainList.map((item) => {
     return {
@@ -16,6 +16,7 @@ const Network = () => {
       disable: false,
     };
   });
+  // console.log("chainRadioList", chainRadioList);
   const changeChain = (value: IChainRadioItem) => {
     console.log(value);
     dispatch(setNetwork(parseInt(value.value)));

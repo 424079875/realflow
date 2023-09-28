@@ -5,6 +5,7 @@ import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
 import {formatEther} from "viem";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
 import useEnvChainId from "@/Hook/common/useEnvChainId";
+import {IChain} from "@/type/common";
 
 const useVote = () => {
   const envChainId = useEnvChainId();
@@ -29,7 +30,7 @@ const useVote = () => {
       //console.log("tokenAddress", tokenAddress);
       const vote = await getPastVotes(tokenAddress, address as `0x${string}`);
       //get vote Name
-      const res = await getTokenInfo(tokenAddress, envChainId);
+      const res = await getTokenInfo(tokenAddress, envChainId as IChain);
       setSymbol(res.symbol);
       //console.log("vote", vote);
       setVoteCount(vote);

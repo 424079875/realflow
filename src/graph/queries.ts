@@ -45,6 +45,7 @@ export const GOVERNOR_OVWEVIEW = gql`
       }
       timelock {
         id
+        delay
       }
     }
   }

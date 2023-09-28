@@ -4,6 +4,7 @@ import {useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import getPastVotes from "@/web3/methods/proposals/getPastVotes";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
 import useEnvChainId from "@/Hook/common/useEnvChainId";
+import {IChain} from "@/type/common";
 
 const useGetVote = () => {
   const {chain} = useNetwork();
@@ -34,7 +35,7 @@ const useGetVote = () => {
       const vote = await getPastVotes(tokenAddress, address as `0x${string}`);
       //console.log("vote", vote);
       //get vote Name
-      const res = await getTokenInfo(tokenAddress, envChainId);
+      const res = await getTokenInfo(tokenAddress, envChainId as IChain);
       setSymbol(res.symbol);
       setVoteCount(vote);
       setVoteLoading(false);

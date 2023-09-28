@@ -15,6 +15,7 @@ import useEnvChainId from "@/Hook/common/useEnvChainId";
 import getMetadataInfo from "@/utils/getMetadataInfo";
 import {IProposalsMetadata} from "@/type/metadata";
 import {multicallStatusAndResult} from "@/web3/methods/multicallStatusAndResult";
+import {IChain} from "@/type/common";
 
 const useProposals = () => {
   const envChainId = useEnvChainId();
@@ -140,7 +141,7 @@ const useProposals = () => {
       const vote = await getPastVotes(tokenAddress, address as `0x${string}`);
       //console.log("vote", vote);
       //get vote Name
-      const res = await getTokenInfo(tokenAddress, envChainId);
+      const res = await getTokenInfo(tokenAddress, envChainId as IChain);
       setSymbol(res.symbol);
       setVoteCount(vote);
       setVoteLoading(false);
