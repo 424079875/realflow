@@ -31,6 +31,9 @@ VITE_PAY_MAINNET_TONE = "" # NOT IN USED
 VITE_SCAN_TESTNET_BASE_URL = "" # TODO - Testnet blockchain explorer api base url
 VITE_SCAN_BASE_URL = "" # TODO - Mainnet blockchain explorer api base url
 VITE_STRATEGY_ADDRESS = "" # TODO - 'BalanceOfStrategy.sol' contract address
+VITE_GRAPH_BASE_URL="" # TODO - Graph url
+VITE_MIN_DURATION= # TODO - Follow MIN_VOTING_PERIOD of 'Governor.sol'
+VITE_MIN_DURATION= # TODO - Follow VITE_MAX_DURATION of 'Governor.sol'
 ```
 
 - Go to file `src/utils/constants/global.ts`, under `chainInfo` search for related chain and provide value accordingly.
