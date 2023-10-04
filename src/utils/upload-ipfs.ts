@@ -4,6 +4,7 @@ interface IUploadIPFS {
   PinSize: number;
   Timestamp: string;
 }
+const reqUrl = import.meta.env.VITE_PINATA_URL;
 const key = import.meta.env.VITE_PINATA_API_KEY;
 const secretKey = import.meta.env.VITE_PINATA_API_SECRET;
 export const uploadIPFS: (file: File) => Promise<string> = async (file: File) => {
@@ -21,8 +22,8 @@ export const uploadIPFS: (file: File) => Promise<string> = async (file: File) =>
         },
       },
     );
-    //console.log(res.data);
-    return `https://indigo-expensive-parrot-833.mypinata.cloud/ipfs/${res.data.IpfsHash}`;
+    // console.log(res.data);
+    return `${reqUrl}${res.data.IpfsHash}`;
   } catch (error) {
     //console.log(error);
     return "";
@@ -43,8 +44,8 @@ export const uploadJSONToIPFS = async (obj: any) => {
         },
       },
     );
-    //console.log(res.data);
-    return `https://indigo-expensive-parrot-833.mypinata.cloud/ipfs/${res.data.IpfsHash}`;
+    // console.log(res.data);
+    return `${reqUrl}${res.data.IpfsHash}`;
   } catch (error) {
     //console.log(error);
     return "";
