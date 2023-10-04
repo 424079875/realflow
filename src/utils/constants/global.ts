@@ -35,7 +35,7 @@ export const chainInfo = {
     weth: "0x94274b1Ed6E1BDe55fa631f502Aa18512Aa3007b", // TODO - Wrapped PG (WPG) contract address
     scan: "https://scan.pegotest.net",
     rpc: "https://rpc.pegotest.net",
-    multicall: "0xB90380Df735A668c7b74e1591c824A7AF05d615A", // TODO - 'Multicall3.sol' contract address
+    multicall: "0x2C7632BA14797EfB1eA52b827930620257D95F67", // TODO - 'Multicall3.sol' contract address
   },
 };
 
