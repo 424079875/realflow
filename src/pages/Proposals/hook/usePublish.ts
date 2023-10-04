@@ -7,8 +7,8 @@ import {erc20ABI, useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import methodToCallData from "@/web3/methods/methodToCallData";
 import useEnvFactoryAddress from "@/Hook/common/useEnvFactoryAddress";
 import {checkApprove} from "@/web3/methods/checkApprove";
-import {readContract, fetchBalance} from "@wagmi/core";
-import {FactotyAbi, GovernorAbi} from "@/utils/constants/assets";
+import {fetchBalance} from "@wagmi/core";
+import {GovernorAbi} from "@/utils/constants/assets";
 import writeContractUtil from "@/web3/writeContract";
 import errorMessage from "@/web3/methods/formateError";
 import {Message} from "@/utils/toast";
@@ -16,7 +16,9 @@ import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCr
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
 import useEnvChainId from "@/Hook/common/useEnvChainId";
+import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
 const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
+  const {overview} = useDaoBaseInfo();
   const navigate = useNavigate();
   const {t} = useTranslation();
   const {address} = useAccount();
@@ -97,16 +99,21 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       signatures,
     };
   }, [transtionList, envChainInfo.weth]);
-  const getProposeCost = async () => {
-    //get proposeCost count
-    const res = (await readContract({
-      address: factoryAddress,
-      abi: FactotyAbi,
-      chainId: envChainId,
-      functionName: "proposeCost",
-    })) as bigint;
-    const needCount = formatEther(res);
-    return needCount;
+  // const getProposeCost = async () => {
+  //   //get proposeCost count
+  //   const res = (await readContract({
+  //     address: factoryAddress,
+  //     abi: FactotyAbi,
+  //     chainId: envChainId,
+  //     functionName: "proposeCost",
+  //   })) as bigint;
+  //   const needCount = formatEther(res);
+  //   return needCount;
+  // };
+  const getProposeCost2 = async () => {
+    return overview.currentStrategy.proposalThreshold
+      ? formatEther(BigInt(overview.currentStrategy.proposalThreshold))
+      : "0";
   };
   const createProposals = useCallback(async () => {
     try {
@@ -124,7 +131,8 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       // return;
       //step1 get need paytoken amout
       //console.log("start get proposals count ");
-      const approveCount = await getProposeCost();
+      // const approveCount = await getProposeCost();
+      const approveCount = await getProposeCost2();
       //console.log("approveCount", approveCount);
       // check is have enough token
       if (parseFloat(balanceNumber) < parseFloat(approveCount)) {
