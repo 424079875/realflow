@@ -21,6 +21,7 @@ For project deployment, execute `npm run build` and a folder name `dist` will be
 
 ```
 VITE_ENV="" # TODO - 'dev' for testnet, 'prod' for mainnet
+VITE_PINATA_URL="" # TODO - gateway of Pinata account
 VITE_PINATA_API_KEY="" # TODO - get it from https://www.pinata.cloud/
 VITE_PINATA_API_SECRET="" # TODO - get it from https://www.pinata.cloud/
 VITE_IFRAMELY_API_KEY = "" # TODO - get it from https://iframely.com/
@@ -34,6 +35,9 @@ VITE_STRATEGY_ADDRESS = "" # TODO - 'BalanceOfStrategy.sol' contract address
 VITE_GRAPH_BASE_URL="" # TODO - Graph url
 VITE_MIN_DURATION= # TODO - Follow MIN_VOTING_PERIOD of 'Governor.sol'
 VITE_MAX_DURATION= # TODO - Follow MAX_VOTING_PERIOD of 'Governor.sol'
+VITE_GRACE_DAY= # TODO - Follow GRACE_PERIOD of 'Timelock.sol'
+VITE_GRACE_HOUR= # TODO - Follow GRACE_PERIOD of 'Timelock.sol'
+VITE_GRACE_MINUTE= # TODO - Follow GRACE_PERIOD of 'Timelock.sol'
 ```
 
 - Go to file `src/utils/constants/global.ts`, under `chainInfo` search for related chain and provide value accordingly.
