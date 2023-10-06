@@ -1,0 +1,143 @@
+import Button from "@/components/library/Button";
+import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
+import {useAppDispatch} from "@/store/hook";
+import {setIsReloadDetail} from "@/store/module/proposals";
+import {GovernorAbi} from "@/utils/constants/assets";
+import errorMessage from "@/web3/methods/formateError";
+import {multicallResult} from "@/web3/methods/multicallStatusAndResult";
+import writeContractUtil from "@/web3/writeContract";
+import dayjs from "dayjs";
+import {useMemo, useState} from "react";
+import {useTranslation} from "react-i18next";
+import {useAccount} from "wagmi";
+const Active = ({
+  voteStatus,
+  owner,
+  eta,
+  proposalsId,
+}: {
+  voteStatus: multicallResult;
+  owner: string;
+  eta: string;
+  proposalsId: string;
+}) => {
+  const dispatch = useAppDispatch();
+  const {address} = useAccount();
+  const {t} = useTranslation();
+  const {overview} = useDaoBaseInfo();
+  const [loading, setLoading] = useState<{
+    queue: boolean;
+    execution: boolean;
+    cancel: boolean;
+  }>({
+    queue: false,
+    execution: false,
+    cancel: false,
+  });
+  console.log("voteStatus", voteStatus);
+  const isShowQueue = useMemo(() => {
+    const currentTimeStamp = dayjs().valueOf();
+    const isExecution = voteStatus?.state === 5 && parseInt(eta || "0") > currentTimeStamp;
+    if ((!isExecution && [4, 5].includes(voteStatus?.state)) || voteStatus?.state === 4) {
+      return true;
+    }
+    return false;
+  }, [voteStatus?.state, eta]);
+
+  const isShowExecution = useMemo(() => {
+    const currentTimeStamp = dayjs().valueOf();
+    return voteStatus?.state === 5 && parseInt(eta || "0") > currentTimeStamp;
+  }, [voteStatus?.state, eta]);
+
+  const confirmCancel = async () => {
+    try {
+      setLoading({...loading, cancel: true});
+      await writeContractUtil({
+        contractAddress: overview?.id,
+        abi: GovernorAbi,
+        functionName: "cancel",
+        args: [proposalsId.split("|")[0]],
+      });
+      setLoading({...loading, cancel: false});
+      dispatch(setIsReloadDetail(true));
+    } catch (err) {
+      setLoading({...loading, cancel: false});
+      errorMessage(err);
+    }
+  };
+
+  const confirmExecution = async () => {
+    try {
+      setLoading({...loading, execution: true});
+      await writeContractUtil({
+        contractAddress: overview?.id,
+        abi: GovernorAbi,
+        functionName: "execute",
+        args: [proposalsId.split("|")[0]],
+      });
+      setLoading({...loading, cancel: false});
+      dispatch(setIsReloadDetail(true));
+    } catch (err) {
+      setLoading({...loading, cancel: false});
+      errorMessage(err);
+    }
+  };
+
+  const confirmQueue = async () => {
+    try {
+      setLoading({...loading, queue: true});
+      await writeContractUtil({
+        contractAddress: overview?.id,
+        abi: GovernorAbi,
+        functionName: "queue",
+        args: [proposalsId.split("|")[0]],
+      });
+      setLoading({...loading, queue: false});
+      dispatch(setIsReloadDetail(true));
+    } catch (err) {
+      setLoading({...loading, queue: false});
+      errorMessage(err);
+    }
+  };
+
+  if (
+    owner !== address?.toLocaleLowerCase() ||
+    voteStatus?.state === 7 ||
+    voteStatus?.state === 2
+  ) {
+    return null;
+  }
+  return (
+    <div className="pt-8">
+      <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.active")}</h2>
+      <div className="flex gap-3">
+        {isShowExecution && (
+          <Button
+            loading={loading.execution}
+            className="h-auto py-2 px-4"
+            onClick={confirmExecution}
+          >
+            {t("proposals.detail.execution")}
+          </Button>
+        )}
+        {isShowQueue && (
+          <Button loading={loading.queue} className="h-auto py-2 px-4" onClick={confirmQueue}>
+            {t("proposals.detail.queue")}
+          </Button>
+        )}
+        {voteStatus?.state !== 7 ||
+          (voteStatus?.state !== 2 && (
+            <Button
+              loading={loading.cancel}
+              className="h-auto py-2 px-4 border-error !text-error"
+              onClick={confirmCancel}
+            >
+              {t("proposals.detail.cancel")}
+            </Button>
+          ))}
+      </div>
+    </div>
+  );
+};
+
+export default Active;

@@ -44,5 +44,9 @@ export default {
   detail: {
     seeMore: "See more",
     votes: "votes",
+    active: "ACTIVE",
+    excution: "Excution",
+    cancel: "Cancel",
+    queue: "Queue",
   },
 };

@@ -1,4 +1,5 @@
 import {getProposalaDetail} from "@/graph/proposals/api";
+import {useAppSelector} from "@/store/hook";
 import {IProposalsDetail} from "@/type/proposals";
 import getMetadataInfo from "@/utils/getMetadataInfo";
 import {multicallStatusAndResult} from "@/web3/methods/multicallStatusAndResult";
@@ -9,6 +10,7 @@ import {useAccount} from "wagmi";
 const useDetail = () => {
   const params = useParams();
   const {address} = useAccount();
+  const isReloadDetail = useAppSelector((state) => state.proposals.isReloadDetail);
   const [loading, setLoading] = useState<boolean>(false);
   const [detail, setDetail] = useState<IProposalsDetail>({} as IProposalsDetail);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -19,7 +21,7 @@ const useDetail = () => {
       getProposalsDetail();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params]);
+  }, [params, isReloadDetail]);
   const getProposalsDetail = async () => {
     console.log("params.proposalsId", params.proposalsId);
     if (!params.proposalsId || !params.id) return;

@@ -1,12 +1,16 @@
-import useEnv from "@/Hook/common/useEnv";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
 import {setExecutionItem} from "@/store/module/create";
 import {IExecution} from "@/type/store/create";
+import {calculateTotalSeconds} from "@/utils/formate/formateNumber";
+import {convertSeconds} from "@/utils/formate/formateTime";
 import {useCallback, useEffect, useState} from "react";
+import {useTranslation} from "react-i18next";
 type IType = "timeDay" | "timeHours" | "timeMin";
 type ITimeObject = Omit<IExecution, "quorum">;
+const minSecond = import.meta.env.VITE_MIN_TIMELOCK_SECOND;
+const maxSecond = import.meta.env.VITE_MAX_TIMELOCK_SECOND;
 function useTimeLock() {
-  const env = useEnv();
+  const {t} = useTranslation();
   const [error, setError] = useState<boolean>(false);
   const [isCalcError, setIsCalcError] = useState<boolean>(false);
   const [isFirstCheck, setIsFirstCheck] = useState<boolean>(true);
@@ -17,6 +21,9 @@ function useTimeLock() {
   const dispatch = useAppDispatch();
   useEffect(() => {
     console.log("useEffect", timeDay);
+    console.log("minSecond", minSecond);
+    console.log("maxSecond", maxSecond);
+
     if (!isFirstCheck) {
       !isCalcError && checkTime();
     }
@@ -43,15 +50,30 @@ function useTimeLock() {
       timeObject = clacHourse(timeObject);
     }
     console.log("timeObject", timeObject);
-    if (parseInt(timeObject.timeDay) < 2 && env !== "dev") {
+    const totalSecond = calculateTotalSeconds(
+      timeObject.timeDay,
+      timeObject.timeHours,
+      timeObject.timeMin,
+    );
+    console.log("totalSecond", totalSecond);
+    if (totalSecond < minSecond) {
       console.log("<2");
       setError(true);
-      setErrorMsg("common.timeDelyMin");
+
+      setErrorMsg(
+        t("common.timeDelyMin", {
+          minTime: convertSeconds(minSecond),
+        }),
+      );
       isCalc = false;
     }
-    if (parseInt(timeObject.timeDay) > 30 && env !== "dev") {
+    if (totalSecond > maxSecond) {
       setError(true);
-      setErrorMsg("common.timeDelyMax");
+      setErrorMsg(
+        t("common.timeDelyMax", {
+          maxTime: convertSeconds(maxSecond),
+        }),
+      );
       isCalc = false;
     }
     dispatch(setExecutionItem({...timeObject}));
