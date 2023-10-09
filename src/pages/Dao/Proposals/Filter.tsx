@@ -35,6 +35,7 @@ export default function Filter({status, changeStatua}: IFilter) {
   }, [status]);
   const changeStatus = (item: IFilteItem) => {
     setCurrentStatus(item);
+    console.log("item.value", item.value);
     changeStatua(item.value);
   };
   return (

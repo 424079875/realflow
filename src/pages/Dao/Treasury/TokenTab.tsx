@@ -10,10 +10,10 @@ const tabList = [
     name: "dao.tokens",
     value: "tokens",
   },
-  {
-    name: "dao.nfts",
-    value: "nfts",
-  },
+  // {
+  //   name: "dao.nfts",
+  //   value: "nfts",
+  // },
 ];
 /*
 [
