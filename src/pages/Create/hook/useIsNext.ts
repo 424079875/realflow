@@ -1,12 +1,14 @@
 import {useAppSelector} from "@/store/hook";
 import {useMemo} from "react";
 import useTimeLock from "./useTimeLock";
-import useEnv from "@/Hook/common/useEnv";
 import checkNumber from "@/utils/checkNumber";
 import checkAddress from "@/utils/checkAddress";
-
+import {calculateTotalSeconds} from "@/utils/formate/formateNumber";
+const minThreshold = import.meta.env.VITE_MIN_THRESHOLD;
+const minQuorum = import.meta.env.VITE_MIN_QUORUM;
+const minSecond = import.meta.env.VITE_MIN_TIMELOCK_SECOND;
+const maxSecond = import.meta.env.VITE_MAX_TIMELOCK_SECOND;
 const useIsNext = () => {
-  const env = useEnv();
   const profile = useAppSelector((state) => state.create.profile);
   const strategies = useAppSelector((state) => state.create.strategies);
   const proposal = useAppSelector((state) => state.create.proposal);
@@ -30,26 +32,20 @@ const useIsNext = () => {
     return false;
   }, [strategies]);
   const proposalIsNext = useMemo(() => {
-    if (env === "prod") {
-      return proposal >= 100 ? true : false;
-    }
-    return proposal > 0 ? true : false;
-  }, [proposal, env]);
+    return proposal >= minThreshold ? true : false;
+  }, [proposal]);
   const executionIsNext = useMemo(() => {
     const {currentDay, currentHour, currentMin} = parseTime();
+    const totalSecond = calculateTotalSeconds(currentDay, currentHour, currentMin);
     const isAllZero = currentHour === 0 && currentDay === 0 && currentMin === 0;
     //console.log("isAllZero", isAllZero);
-    if (env === "prod") {
-      console.log("1", isAllZero);
-      if (currentDay < 2 || currentDay > 30) {
-        return false;
-      }
-      if (!execution.quorum || parseInt(execution.quorum) < 1000 || isAllZero) return false;
-      return true;
+    console.log("1", isAllZero);
+    if (totalSecond < minSecond || currentDay > maxSecond) {
+      return false;
     }
-    if (!execution.quorum || !checkNumber(execution.quorum) || isAllZero) return false;
+    if (!execution.quorum || parseInt(execution.quorum) < minQuorum || isAllZero) return false;
     return true;
-  }, [execution, parseTime, env]);
+  }, [execution, parseTime]);
   return {
     profileIsNext,
     strategiesIsNext,

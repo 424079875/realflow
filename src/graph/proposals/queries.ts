@@ -121,6 +121,7 @@ export const PERPOSALS_DETAIL_QUERY = gql`
       id
       description
       status
+      eta
       agreeVotes
       againstVotes
       abstainVotes

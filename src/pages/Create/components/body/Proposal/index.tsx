@@ -6,16 +6,16 @@ import {useTranslation} from "react-i18next";
 import FormButton from "../../Form/FormButton";
 import useIsNext from "@/pages/Create/hook/useIsNext";
 import checkNumber from "@/utils/checkNumber";
-import {useState} from "react";
-import useEnv from "@/Hook/common/useEnv";
+import {useRef, useState} from "react";
+const minThreshold = import.meta.env.VITE_MIN_THRESHOLD;
 
 const Proposal = () => {
   const dispatch = useAppDispatch();
   const {t} = useTranslation();
-  const env = useEnv();
   const {proposalIsNext} = useIsNext();
   const [error, setError] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string>("");
+  const minMessage = useRef<boolean>(false);
   const proposal = useAppSelector((state) => state.create.proposal);
   const changeProposal = (e: React.FocusEvent<HTMLInputElement>) => {
     let errorTemp = false;
@@ -28,9 +28,14 @@ const Proposal = () => {
       errorTemp = !isNumber;
       errorMsgTemp = "common.vaildNumber";
     }
-    if (valueInt < 100 && env === "prod") {
+    if (valueInt < minThreshold) {
       errorTemp = true;
-      errorMsgTemp = "common.thresholdMin";
+      minMessage.current = true;
+      errorMsgTemp = t("common.thresholdMin", {
+        minThreshold: minThreshold,
+      });
+    } else {
+      minMessage.current = false;
     }
     setError(errorTemp);
     setErrorMsg(errorMsgTemp);
@@ -38,7 +43,13 @@ const Proposal = () => {
   };
   return (
     <div>
-      <FormItem label={t("create.proposal.threshold")} isRequire error={error} errorMsg={errorMsg}>
+      <FormItem
+        label={t("create.proposal.threshold")}
+        isRequire
+        isTranslation={minMessage.current}
+        error={error}
+        errorMsg={errorMsg}
+      >
         <Input
           defaultValue={proposal === 0 ? "" : proposal.toString()}
           placeholder="1"

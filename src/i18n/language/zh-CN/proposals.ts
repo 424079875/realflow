@@ -44,5 +44,9 @@ export default {
   detail: {
     seeMore: "查看更多",
     votes: "票",
+    active: "操作",
+    excution: "执行",
+    cancel: "取消",
+    queue: "序列",
   },
 };

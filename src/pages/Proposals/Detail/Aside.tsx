@@ -6,6 +6,7 @@ import {IProposalsDetail} from "@/type/proposals";
 import {useMemo} from "react";
 import {formatEther} from "viem";
 import {multicallResult} from "@/web3/methods/multicallStatusAndResult";
+import Active from "./Active";
 interface IAside {
   detail: IProposalsDetail;
   loading: boolean;
@@ -33,6 +34,12 @@ const Aside = (props: IAside) => {
     <div className="static md:fixed md:top-[72px] md:right-0 w-full md:h-screen md:max-w-[340px] p-6 md:border-l">
       <VoteCount count={voteCount} symbol={symbol} loading={voteLoading} />
       <CostVote state={voteStatus} />
+      <Active
+        voteStatus={voteStatus}
+        owner={detail?.proposer?.id}
+        eta={detail?.eta}
+        proposalsId={detail.id}
+      />
       <StatusBar
         agreeCount={agreeVotes}
         disagreeCount={againstVotes}

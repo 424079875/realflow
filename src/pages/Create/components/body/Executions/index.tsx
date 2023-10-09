@@ -8,10 +8,9 @@ import FormButton from "../../Form/FormButton";
 import useIsNext from "@/pages/Create/hook/useIsNext";
 import {useState} from "react";
 import checkNumber from "@/utils/checkNumber";
-import useEnv from "@/Hook/common/useEnv";
+const minQuorum = import.meta.env.VITE_MIN_QUORUM;
 
 const Executions = () => {
-  const env = useEnv();
   const dispatch = useAppDispatch();
   const {executionIsNext} = useIsNext();
   const {t} = useTranslation();
@@ -29,9 +28,11 @@ const Executions = () => {
       errorTemp = !isNumber;
       errorMsgTemp = "common.vaildNumber";
     }
-    if (valueInt < 1000 && env === "prod") {
+    if (valueInt < minQuorum) {
       errorTemp = true;
-      errorMsgTemp = "common.quorumMin";
+      errorMsgTemp = t("common.quorumMin", {
+        minQuorum: minQuorum,
+      });
     }
     setError(errorTemp);
     setErrorMsg(errorMsgTemp);

@@ -12,6 +12,7 @@ interface IInit {
   sendToken: ISendTokenStore;
   contractCall: IContractCall;
   transtionList: ITranstionItem[];
+  isReloadDetail: boolean;
 }
 const init: IInit = {
   title: "",
@@ -20,6 +21,7 @@ const init: IInit = {
   sendToken: defaultSendToken,
   contractCall: defaultContractCall,
   transtionList: [],
+  isReloadDetail: false,
 };
 export const proposalsSlice = createSlice({
   name: "proposals",
@@ -50,6 +52,9 @@ export const proposalsSlice = createSlice({
     setTranstionList: (state, {payload}: {payload: ITranstionItem[]}) => {
       state.transtionList = payload;
     },
+    setIsReloadDetail: (state, {payload}: {payload: boolean}) => {
+      state.isReloadDetail = payload;
+    },
     resetSendToken: (state) => {
       state.sendToken = defaultSendToken;
     },
@@ -66,6 +71,7 @@ export const {
   setSendTokeItem,
   setTranstionList,
   setContractCallItem,
+  setIsReloadDetail,
   resetSendToken,
   resetContractCall,
 } = proposalsSlice.actions;

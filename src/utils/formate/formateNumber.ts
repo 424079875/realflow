@@ -56,3 +56,29 @@ export const reductionCurrencyPrice = (price: number | string) => {
 export const formateTwoDecimal = (price: number | string) => {
   return parseFloat(price.toString()).toFixed(2);
 };
+
+export const calculateTotalSeconds = (
+  timeDay: string | number,
+  timeHours: string | number,
+  timeMin: string | number,
+): number => {
+  const numericTimeDay = timeDay === "" ? 0 : +timeDay;
+  const numericTimeHours = timeHours === "" ? 0 : +timeHours;
+  const numericTimeMin = timeMin === "" ? 0 : +timeMin;
+
+  if (isNaN(numericTimeDay) || isNaN(numericTimeHours) || isNaN(numericTimeMin)) {
+    return 0;
+  }
+
+  const secondsPerMinute = 60;
+  const minutesPerHour = 60;
+  const hoursPerDay = 24;
+
+  const secondsInMinutes = numericTimeMin * secondsPerMinute;
+  const secondsInHours = numericTimeHours * minutesPerHour * secondsPerMinute;
+  const secondsInDays = numericTimeDay * hoursPerDay * minutesPerHour * secondsPerMinute;
+
+  const totalSeconds = secondsInMinutes + secondsInHours + secondsInDays;
+
+  return totalSeconds;
+};

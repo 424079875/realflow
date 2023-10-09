@@ -5,6 +5,7 @@ interface IFormItem {
   label: string;
   isRequire?: boolean;
   className?: string;
+  isTranslation?: boolean;
   error?: boolean;
   errorMsg?: string;
 }
@@ -13,6 +14,7 @@ const FormItem = (props: PropsWithChildren<IFormItem>) => {
   const {
     label,
     isRequire = false,
+    isTranslation = true,
     error = false,
     className = "",
     errorMsg = "create.vaildaMsg.stringError",
@@ -29,7 +31,9 @@ const FormItem = (props: PropsWithChildren<IFormItem>) => {
         <span>{`${t(label)} ${isRequire ? "*" : ""}`}</span>
         {children}
       </div>
-      {error && <span className="block pt-1 text-error">{t(errorMsg)}</span>}
+      {error && (
+        <span className="block pt-1 text-error">{isTranslation ? t(errorMsg) : errorMsg}</span>
+      )}
     </div>
   );
 };

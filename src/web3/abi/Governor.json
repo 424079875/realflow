@@ -6,18 +6,46 @@
         "name": "strategyReference_",
         "type": "address"
       },
-      {"internalType": "address", "name": "strategy_", "type": "address"},
-      {"internalType": "uint256", "name": "votingPeriod_", "type": "uint256"},
-      {"internalType": "uint256", "name": "votingDelay_", "type": "uint256"},
+      {
+        "internalType": "address",
+        "name": "strategy_",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "votingPeriod_",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "votingDelay_",
+        "type": "uint256"
+      },
       {
         "internalType": "uint256",
         "name": "proposalThreshold_",
         "type": "uint256"
       },
-      {"internalType": "uint256", "name": "quorumVotes", "type": "uint256"},
-      {"internalType": "uint256", "name": "timelockDelay", "type": "uint256"},
-      {"internalType": "address", "name": "_hook", "type": "address"},
-      {"internalType": "string", "name": "_metadata", "type": "string"}
+      {
+        "internalType": "uint256",
+        "name": "quorumVotes",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "timelockDelay",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "_hook",
+        "type": "address"
+      },
+      {
+        "internalType": "string",
+        "name": "_metadata",
+        "type": "string"
+      }
     ],
     "stateMutability": "nonpayable",
     "type": "constructor"
@@ -331,28 +359,52 @@
   {
     "inputs": [],
     "name": "BALLOT_TYPEHASH",
-    "outputs": [{"internalType": "bytes32", "name": "", "type": "bytes32"}],
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "DOMAIN_TYPEHASH",
-    "outputs": [{"internalType": "bytes32", "name": "", "type": "bytes32"}],
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "MAX_VOTING_PERIOD",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "MIN_VOTING_PERIOD",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
@@ -378,8 +430,16 @@
   },
   {
     "inputs": [
-      {"internalType": "address", "name": "account", "type": "address"},
-      {"internalType": "uint256", "name": "expiration", "type": "uint256"}
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "expiration",
+        "type": "uint256"
+      }
     ],
     "name": "_setWhitelistAccountExpiration",
     "outputs": [],
@@ -387,7 +447,13 @@
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "address", "name": "account", "type": "address"}],
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
     "name": "_setWhitelistGuardian",
     "outputs": [],
     "stateMutability": "nonpayable",
@@ -396,12 +462,24 @@
   {
     "inputs": [],
     "name": "admin",
-    "outputs": [{"internalType": "address", "name": "", "type": "address"}],
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "uint256", "name": "proposalId", "type": "uint256"}],
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      }
+    ],
     "name": "cancel",
     "outputs": [],
     "stateMutability": "nonpayable",
@@ -409,8 +487,16 @@
   },
   {
     "inputs": [
-      {"internalType": "uint256", "name": "proposalId", "type": "uint256"},
-      {"internalType": "uint8", "name": "support", "type": "uint8"}
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint8",
+        "name": "support",
+        "type": "uint8"
+      }
     ],
     "name": "castVote",
     "outputs": [],
@@ -419,11 +505,31 @@
   },
   {
     "inputs": [
-      {"internalType": "uint256", "name": "proposalId", "type": "uint256"},
-      {"internalType": "uint8", "name": "support", "type": "uint8"},
-      {"internalType": "uint8", "name": "v", "type": "uint8"},
-      {"internalType": "bytes32", "name": "r", "type": "bytes32"},
-      {"internalType": "bytes32", "name": "s", "type": "bytes32"}
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint8",
+        "name": "support",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint8",
+        "name": "v",
+        "type": "uint8"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "r",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "s",
+        "type": "bytes32"
+      }
     ],
     "name": "castVoteBySig",
     "outputs": [],
@@ -432,9 +538,21 @@
   },
   {
     "inputs": [
-      {"internalType": "uint256", "name": "proposalId", "type": "uint256"},
-      {"internalType": "uint8", "name": "support", "type": "uint8"},
-      {"internalType": "string", "name": "reason", "type": "string"}
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint8",
+        "name": "support",
+        "type": "uint8"
+      },
+      {
+        "internalType": "string",
+        "name": "reason",
+        "type": "string"
+      }
     ],
     "name": "castVoteWithReason",
     "outputs": [],
@@ -442,36 +560,84 @@
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "uint256", "name": "proposalId", "type": "uint256"}],
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      }
+    ],
     "name": "execute",
     "outputs": [],
     "stateMutability": "payable",
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "uint256", "name": "proposalId", "type": "uint256"}],
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      }
+    ],
     "name": "getActions",
     "outputs": [
-      {"internalType": "address[]", "name": "targets", "type": "address[]"},
-      {"internalType": "uint256[]", "name": "values", "type": "uint256[]"},
-      {"internalType": "string[]", "name": "signatures", "type": "string[]"},
-      {"internalType": "bytes[]", "name": "calldatas", "type": "bytes[]"}
+      {
+        "internalType": "address[]",
+        "name": "targets",
+        "type": "address[]"
+      },
+      {
+        "internalType": "uint256[]",
+        "name": "values",
+        "type": "uint256[]"
+      },
+      {
+        "internalType": "string[]",
+        "name": "signatures",
+        "type": "string[]"
+      },
+      {
+        "internalType": "bytes[]",
+        "name": "calldatas",
+        "type": "bytes[]"
+      }
     ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [
-      {"internalType": "uint256", "name": "proposalId", "type": "uint256"},
-      {"internalType": "address", "name": "voter", "type": "address"}
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "voter",
+        "type": "address"
+      }
     ],
     "name": "getReceipt",
     "outputs": [
       {
         "components": [
-          {"internalType": "bool", "name": "hasVoted", "type": "bool"},
-          {"internalType": "uint8", "name": "support", "type": "uint8"},
-          {"internalType": "uint256", "name": "votes", "type": "uint256"}
+          {
+            "internalType": "bool",
+            "name": "hasVoted",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint8",
+            "name": "support",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "votes",
+            "type": "uint256"
+          }
         ],
         "internalType": "struct GovernorBravoDelegateStorageV1.Receipt",
         "name": "",
@@ -497,74 +663,184 @@
   {
     "inputs": [],
     "name": "implementation",
-    "outputs": [{"internalType": "address", "name": "", "type": "address"}],
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "address", "name": "account", "type": "address"}],
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
     "name": "isWhitelisted",
-    "outputs": [{"internalType": "bool", "name": "", "type": "bool"}],
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "address", "name": "", "type": "address"}],
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
     "name": "latestProposalIds",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "metadata",
-    "outputs": [{"internalType": "string", "name": "", "type": "string"}],
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "name",
-    "outputs": [{"internalType": "string", "name": "", "type": "string"}],
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "pendingAdmin",
-    "outputs": [{"internalType": "address", "name": "", "type": "address"}],
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "proposalCount",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "proposalMaxOperations",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
     "name": "proposals",
     "outputs": [
-      {"internalType": "uint256", "name": "id", "type": "uint256"},
-      {"internalType": "address", "name": "proposer", "type": "address"},
-      {"internalType": "uint256", "name": "eta", "type": "uint256"},
-      {"internalType": "uint256", "name": "startBlock", "type": "uint256"},
-      {"internalType": "uint256", "name": "endBlock", "type": "uint256"},
-      {"internalType": "uint256", "name": "forVotes", "type": "uint256"},
-      {"internalType": "uint256", "name": "againstVotes", "type": "uint256"},
-      {"internalType": "uint256", "name": "abstainVotes", "type": "uint256"},
-      {"internalType": "bool", "name": "canceled", "type": "bool"},
-      {"internalType": "bool", "name": "executed", "type": "bool"},
-      {"internalType": "string", "name": "description", "type": "string"},
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "proposer",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "eta",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "startBlock",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "endBlock",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "forVotes",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "againstVotes",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "abstainVotes",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bool",
+        "name": "canceled",
+        "type": "bool"
+      },
+      {
+        "internalType": "bool",
+        "name": "executed",
+        "type": "bool"
+      },
+      {
+        "internalType": "string",
+        "name": "description",
+        "type": "string"
+      },
       {
         "components": [
           {
@@ -587,7 +863,11 @@
             "name": "quorumVotes",
             "type": "uint256"
           },
-          {"internalType": "address", "name": "addr", "type": "address"},
+          {
+            "internalType": "address",
+            "name": "addr",
+            "type": "address"
+          },
           {
             "internalType": "address",
             "name": "referenceAddr",
@@ -604,26 +884,77 @@
   },
   {
     "inputs": [
-      {"internalType": "address[]", "name": "targets", "type": "address[]"},
-      {"internalType": "uint256[]", "name": "values", "type": "uint256[]"},
-      {"internalType": "string[]", "name": "signatures", "type": "string[]"},
-      {"internalType": "bytes[]", "name": "calldatas", "type": "bytes[]"},
-      {"internalType": "string", "name": "description", "type": "string"}
+      {
+        "internalType": "address[]",
+        "name": "targets",
+        "type": "address[]"
+      },
+      {
+        "internalType": "uint256[]",
+        "name": "values",
+        "type": "uint256[]"
+      },
+      {
+        "internalType": "string[]",
+        "name": "signatures",
+        "type": "string[]"
+      },
+      {
+        "internalType": "bytes[]",
+        "name": "calldatas",
+        "type": "bytes[]"
+      },
+      {
+        "internalType": "string",
+        "name": "description",
+        "type": "string"
+      }
     ],
     "name": "propose",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
     "stateMutability": "nonpayable",
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "uint256", "name": "proposalId", "type": "uint256"}],
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      }
+    ],
     "name": "queue",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "address", "name": "newHook", "type": "address"}],
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      }
+    ],
+    "name": "execute",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "newHook",
+        "type": "address"
+      }
+    ],
     "name": "setHook",
     "outputs": [],
     "stateMutability": "nonpayable",
@@ -653,7 +984,11 @@
             "name": "quorumVotes",
             "type": "uint256"
           },
-          {"internalType": "address", "name": "addr", "type": "address"},
+          {
+            "internalType": "address",
+            "name": "addr",
+            "type": "address"
+          },
           {
             "internalType": "address",
             "name": "referenceAddr",
@@ -671,7 +1006,13 @@
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "uint256", "name": "proposalId", "type": "uint256"}],
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "proposalId",
+        "type": "uint256"
+      }
+    ],
     "name": "state",
     "outputs": [
       {
@@ -687,16 +1028,36 @@
     "inputs": [],
     "name": "strategy",
     "outputs": [
-      {"internalType": "uint256", "name": "votingPeriod", "type": "uint256"},
-      {"internalType": "uint256", "name": "votingDelay", "type": "uint256"},
+      {
+        "internalType": "uint256",
+        "name": "votingPeriod",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "votingDelay",
+        "type": "uint256"
+      },
       {
         "internalType": "uint256",
         "name": "proposalThreshold",
         "type": "uint256"
       },
-      {"internalType": "uint256", "name": "quorumVotes", "type": "uint256"},
-      {"internalType": "address", "name": "addr", "type": "address"},
-      {"internalType": "address", "name": "referenceAddr", "type": "address"}
+      {
+        "internalType": "uint256",
+        "name": "quorumVotes",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "addr",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "referenceAddr",
+        "type": "address"
+      }
     ],
     "stateMutability": "view",
     "type": "function"
@@ -715,16 +1076,34 @@
     "type": "function"
   },
   {
-    "inputs": [{"internalType": "address", "name": "", "type": "address"}],
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
     "name": "whitelistAccountExpirations",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "whitelistGuardian",
-    "outputs": [{"internalType": "address", "name": "", "type": "address"}],
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   }
