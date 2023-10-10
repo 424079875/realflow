@@ -62,7 +62,11 @@ const Voting = () => {
       {!errors["delay"] && votings.delay && (
         <div className="pb-4 pt-1 text-sm">
           {t("create.voting.time", {
-            time: convertSeconds(parseInt(votings.delay) * 5),
+            time: (() => {
+              const r = convertSeconds(parseInt(votings.delay) * 5);
+              const result = `${r.value} ${t("common." + r.unit)}`;
+              return result;
+            })(),
           })}
         </div>
       )}
@@ -98,7 +102,11 @@ const Voting = () => {
       {!errors["maxDuration"] && votings.maxDuration && (
         <div className="pb-4 pt-1 text-sm">
           {t("create.voting.time", {
-            time: convertSeconds(parseInt(votings.maxDuration) * 5),
+            time: (() => {
+              const r = convertSeconds(parseInt(votings.maxDuration) * 5);
+              const result = `${r.value} ${t("common." + r.unit)}`;
+              return result;
+            })(),
           })}
         </div>
       )}

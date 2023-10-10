@@ -2,6 +2,7 @@ import {Popover, Transition} from "@headlessui/react";
 import {Fragment, useEffect, useState} from "react";
 import FilterItem, {IFilteItem} from "./FilterItem";
 import {IStatus} from "@/type/proposals";
+import {useTranslation} from "react-i18next";
 const statusList: IFilteItem[] = [
   {
     label: "dao.proposals.status.any",
@@ -26,6 +27,7 @@ interface IFilter {
   changeStatua: (status: IStatus) => void;
 }
 export default function Filter({status, changeStatua}: IFilter) {
+  const {t} = useTranslation();
   const [currentStatus, setCurrentStatus] = useState<IFilteItem>(statusList[0]);
   useEffect(() => {
     console.log("Filter", status);
@@ -43,6 +45,7 @@ export default function Filter({status, changeStatua}: IFilter) {
       <Popover className="relative">
         {() => (
           <>
+            <span className="btnDescription">{t("dao.proposals.statusDescription")}</span>
             <Popover.Button className="outline-none">
               <div className="flex items-center justify-center border rounded-full px-4 py-1.5">
                 <FilterItem label={currentStatus.label} value={currentStatus.value} />
@@ -57,7 +60,7 @@ export default function Filter({status, changeStatua}: IFilter) {
               leaveFrom="opacity-100 translate-y-0"
               leaveTo="opacity-0 translate-y-1"
             >
-              <Popover.Panel className="absolute left-1/2 z-[30] mt-1 w-screen max-w-[100px] -translate-x-1/2 transform">
+              <Popover.Panel className="absolute left-1/2 z-[30] mt-1 w-screen max-w-[120px] -translate-x-1/2 transform">
                 <div className="relative grid gap-2 bg-global-bg border lg:grid-cols-1 p-2 rounded-lg">
                   {statusList.map((item) => (
                     <Popover.Button

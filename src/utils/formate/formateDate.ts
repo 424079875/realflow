@@ -13,15 +13,15 @@ export const formattedTimeDiff = (time: string) => {
   const diffMinutes = currentTime.diff(givenTime, "minute");
   const diffHours = currentTime.diff(givenTime, "hour");
   const diffDays = currentTime.diff(givenTime, "day");
-  let formattedTimeDiff;
+  let formattedTimeDiff: {value: string; unit: string};
   if (diffMinutes < 60) {
-    formattedTimeDiff = `${diffMinutes}m ago`;
+    formattedTimeDiff = {value: `${diffMinutes}`, unit: "minute"};
   } else if (diffHours < 24) {
-    formattedTimeDiff = `${diffHours}h ago`;
+    formattedTimeDiff = {value: `${diffHours}`, unit: "hour"};
   } else if (diffDays < 30) {
-    formattedTimeDiff = `${diffDays}d ago`;
+    formattedTimeDiff = {value: `${diffDays}`, unit: "day"};
   } else {
-    formattedTimeDiff = givenTime.format("MMMM D[th]");
+    formattedTimeDiff = {value: givenTime.format("MMMM D[th]"), unit: ""};
   }
   return formattedTimeDiff;
 };

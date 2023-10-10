@@ -14,4 +14,9 @@ export default {
   confirm: "确定",
   notSupportToken: "令牌没有继承OpenZeplin的投票",
   noToken: "这里没有代币",
+  timeAgo: "前",
+  second: "秒",
+  minute: "分钟",
+  hour: "小时",
+  day: "天",
 };

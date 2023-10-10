@@ -14,9 +14,11 @@ export default {
   voting: "Voting power",
   openZeppelin: "OpenZeppelin Votes",
   timelock: "Timelock",
+  vote: "votes",
   proposals: {
+    statusDescription: "Proposal Status",
     status: {
-      any: "Any",
+      any: "All",
       active: "Active",
       close: "Closed",
       pending: "Pending",
@@ -31,7 +33,10 @@ export default {
     excution: "EXECUTION(S)",
     gracrPeriod: "GRACE PERIOD",
     timeLockDelay: "TIME LOCK DELAY",
-    duration: "Voting duration in blocks",
+    duration: "VOTING DURATION IN BLOCKS",
+    delay: "VOTING DELAY IN BLOCKS",
+    proposalThreshold: "PROPOSAL THRESHOLD",
+    quorum: "QUORUM",
   },
   aside: {
     overview: "Overview",

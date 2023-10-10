@@ -36,6 +36,10 @@ const ProposalsDetail = () => {
   const totalVote = useMemo(() => {
     return agreeVotes + againstVotes + abstainVotes;
   }, [agreeVotes, againstVotes, abstainVotes]);
+  const createTs = (() => {
+    const r = formattedTimeDiff(timeStampToDate(detail?.createTimestamp || ""));
+    return `${r.value} ${t("common." + r.unit)}`;
+  })();
   if (loading) {
     return (
       <div className="w-full p-6">
@@ -50,7 +54,7 @@ const ProposalsDetail = () => {
           className="border-b pb-4"
           avatar={getAddressAvatar(detail?.proposer?.id || "")}
           label={formateAddress(detail?.proposer?.id || "")}
-          desc={formattedTimeDiff(timeStampToDate(detail?.createTimestamp || ""))}
+          desc={`${createTs}${t("common.timeAgo")}`}
           value={detail?.proposer?.id || ""}
         />
         <div className="px-4 mx-auto pt-5 pb-4 max-w-[630px]">
@@ -69,7 +73,10 @@ const ProposalsDetail = () => {
             <span className="pr-1">{formatNumber(totalVote, "symbol")}</span>
             <span>{t("proposals.detail.votes")}</span>
             <span className="px-1">·</span>
-            <span>{formattedTimeDiff(timeStampToDate(detail?.createTimestamp || ""))}</span>
+            <span>
+              {createTs}
+              {t("common.timeAgo")}
+            </span>
           </div>
         </div>
       </div>

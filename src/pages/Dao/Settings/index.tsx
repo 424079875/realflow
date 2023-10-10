@@ -23,12 +23,15 @@ const Settings = () => {
   };
   const formatBlock = (block: string) => {
     const aboutText = t("create.voting.time", {
-      time: convertSeconds(parseInt(block || "0") * 5),
+      time: (() => {
+        const r = convertSeconds(parseInt(block || "0") * 5);
+        return `${r.value} ${t("common." + r.unit)}`;
+      })(),
     });
     return (
       <>
         {addThousandSeparator(block || "0") || "0"}
-        <span className=" text-sm font-normal text-secourd-text-color"> {aboutText}</span>
+        <span className=" text-sm font-normal text-secourd-text-color"> ({aboutText})</span>
       </>
     );
   };
@@ -58,7 +61,7 @@ const Settings = () => {
     <div>
       <Tab tab="dao.setting.voting" sticky={false}>
         <div className="px-6 py-4">
-          <VotingItem isReactNote value={delay} label={"create.voting.delay"} />
+          <VotingItem isReactNote value={delay} label={"dao.setting.delay"} />
           {/* <VotingItem
             value={overview?.currentStrategy?.votingPeriod || "0"}
             label={"create.voting.minDuration"}
@@ -72,7 +75,7 @@ const Settings = () => {
                 ? formatEther(overview?.currentStrategy?.proposalThreshold as unknown as bigint)
                 : "0"
             }
-            label={"create.proposal.threshold"}
+            label={"dao.setting.proposalThreshold"}
           />
         </div>
       </Tab>
