@@ -42,7 +42,7 @@ const Active = ({
 
   const isShowExecution = useMemo(() => {
     const currentTimeStamp = dayjs().valueOf();
-    return voteStatus?.state === 5 && parseInt(eta || "0") > currentTimeStamp;
+    return voteStatus?.state === 5 && parseInt(eta || "0") < currentTimeStamp / 1000;
   }, [voteStatus?.state, eta]);
 
   const confirmCancel = async () => {
@@ -101,6 +101,15 @@ const Active = ({
   }
   return (
     <div className="pt-8">
+      {!isShowQueue && eta !== "0" && (
+        <>
+          <h2 className="pb-3 text-sm tracking-wider">ETA</h2>
+          <div className="flex gap-3">
+            <span>{timeStampToDate(eta)}</span>
+          </div>
+          <br></br>
+        </>
+      )}
       <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.active")}</h2>
       <div className="flex gap-3">
         {isShowExecution && (
@@ -109,21 +118,18 @@ const Active = ({
             className="h-auto py-2 px-4"
             onClick={confirmExecution}
           >
-            {t("proposals.detail.execution")}
+            {t("proposals.create.execution")}
           </Button>
         )}
-        {isShowQueue ? (
+        {isShowQueue && (
           <Button loading={loading.queue} className="h-auto py-2 px-4" onClick={confirmQueue}>
             {t("proposals.detail.queue")}
           </Button>
-        ) : (
-          //TODO: optimize style
-          eta !== "0" && <span>{timeStampToDate(eta)}</span>
         )}
 
         {voteStatus?.state !== 7 &&
           voteStatus?.state !== 2 &&
-          owner !== address?.toLocaleLowerCase() && (
+          owner === address?.toLocaleLowerCase() && (
             <Button
               loading={loading.cancel}
               className="h-auto py-2 px-4 border-error !text-error"
