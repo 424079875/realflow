@@ -8,7 +8,7 @@ import {useMemo} from "react";
 const ActiveProposals = () => {
   const params = useParams();
   const {t} = useTranslation();
-  const {proposalsList, proposalsLoading, voteCount, voteLoading} = useProposals();
+  const {proposalsList, proposalsLoading, voteCount, voteLoading} = useProposals(false);
   const actoveList = useMemo(() => {
     if (proposalsLoading) return [];
     return proposalsList?.filter((item) => parseInt(item.status) === 1).slice(0, 3) || [];

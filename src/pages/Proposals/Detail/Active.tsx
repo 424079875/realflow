@@ -34,7 +34,7 @@ const Active = ({
     execution: false,
     cancel: false,
   });
-  console.log("voteStatus", voteStatus);
+  console.log("Active-->voteStatus", voteStatus);
   const isShowQueue = useMemo(() => {
     const currentTimeStamp = dayjs().valueOf();
     const isExecution = voteStatus?.state === 5 && parseInt(eta || "0") > currentTimeStamp;
@@ -125,16 +125,16 @@ const Active = ({
             {t("proposals.detail.queue")}
           </Button>
         )}
-        {voteStatus?.state !== 7 ||
-          (voteStatus?.state !== 2 && (
-            <Button
-              loading={loading.cancel}
-              className="h-auto py-2 px-4 border-error !text-error"
-              onClick={confirmCancel}
-            >
-              {t("proposals.detail.cancel")}
-            </Button>
-          ))}
+
+        {voteStatus?.state !== 7 && voteStatus?.state !== 2 && (
+          <Button
+            loading={loading.cancel}
+            className="h-auto py-2 px-4 border-error !text-error"
+            onClick={confirmCancel}
+          >
+            {t("proposals.detail.cancel")}
+          </Button>
+        )}
       </div>
     </div>
   );

@@ -67,15 +67,17 @@ const SendTokenModal = forwardRef<ISendTokenModalRef, PropsWithChildren<ISendTok
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const list = (await getTokenList(timeLockAddress)) as unknown as any[];
         //console.log("list", list);
-        const tokens = list?.map((item) => {
-          return {
-            avatar: OtherTokenIcon,
-            label: item.symbol,
-            desc: item.name,
-            value: item.contractAddress,
-            balance: formatEther(item.balance),
-          };
-        });
+        const tokens = list
+          ?.filter((item) => item.type === "ERC-20")
+          ?.map((item) => {
+            return {
+              avatar: OtherTokenIcon,
+              label: item.symbol,
+              desc: item.name,
+              value: item.contractAddress,
+              balance: formatEther(item.balance),
+            };
+          });
         setTokenList([info, ...tokens]);
       };
       if (timeLockAddress) {

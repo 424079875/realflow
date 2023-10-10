@@ -14,6 +14,7 @@ interface IAside {
 }
 const Aside = (props: IAside) => {
   const {detail, voteStatus} = props;
+  console.log("voteStatus", voteStatus);
   const {voteLoading, voteCount, symbol} = useVote();
   const agreeVotes = useMemo(() => {
     return parseFloat(

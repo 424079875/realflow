@@ -17,7 +17,7 @@ import {IProposalsMetadata} from "@/type/metadata";
 import {multicallStatusAndResult} from "@/web3/methods/multicallStatusAndResult";
 import {IChain} from "@/type/common";
 
-const useProposals = () => {
+const useProposals = (isGetDelegatee: boolean = true) => {
   const envChainId = useEnvChainId();
   const {id} = useParams();
   const {address} = useAccount();
@@ -37,7 +37,7 @@ const useProposals = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
   useEffect(() => {
-    if (!loading && overview.id && address) {
+    if (!loading && overview.id && address && isGetDelegatee) {
       // get vote;
       getVotes();
     }

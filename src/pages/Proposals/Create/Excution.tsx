@@ -5,7 +5,6 @@ import {
   HiOutlineCheck,
   HiOutlineChip,
   HiOutlineCode,
-  HiOutlinePhotograph,
   HiOutlineShieldCheck,
 } from "react-icons/hi";
 import ExcutionItem from "./ExcutionItem";
@@ -41,10 +40,10 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
     dispatch(resetSendToken());
     sendTokenRef.current?.open();
   };
-  const openSendNftModal = () => {
-    dispatch(resetSendToken());
-    sendNftRef.current?.open();
-  };
+  // const openSendNftModal = () => {
+  //   dispatch(resetSendToken());
+  //   sendNftRef.current?.open();
+  // };
   const confirmSendToken = (item: ISendToken) => {
     console.log(item);
   };
@@ -110,13 +109,13 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
               lab={"proposals.create.sendToken"}
               onClick={openSendTokenModal}
             />
-            <ExcutionItem
+            {/* <ExcutionItem
               showBorder={false}
               className="border-b !rounded-none !mt-0"
               icon={<HiOutlinePhotograph size={20} />}
               lab={"proposals.create.sendNft"}
               onClick={openSendNftModal}
-            />
+            /> */}
             <ExcutionItem
               showBorder={false}
               className="!rounded-none !mt-0"
