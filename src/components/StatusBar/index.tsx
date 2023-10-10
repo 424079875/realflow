@@ -1,7 +1,8 @@
 import {formatNumber} from "@/utils/formate/formateNumber";
-import classNames from "classnames";
 import AgreeIcon from "./AgreeIcon";
 import {useTranslation} from "react-i18next";
+import DisagreeIcon from "./DisagreeIcon";
+import AbstainIcon from "./AbstainIcon";
 interface IStatusBar {
   agreeCount: number;
   disagreeCount: number;
@@ -27,7 +28,7 @@ const StatusBar = ({agreeCount, disagreeCount, abstainCount, voteSymbal}: IStatu
             {formatNumber(agreeCount.toString(), "symbol")} {voteSymbal}
           </span>
         </span>
-        <span>{agreePercentage}%</span>
+        <span>{agreePercentage.toFixed(2)}%</span>
       </div>
       <div className="w-full flex h-1.5">
         <span
@@ -37,21 +38,57 @@ const StatusBar = ({agreeCount, disagreeCount, abstainCount, voteSymbal}: IStatu
           style={{width: `${agreePercentage}%`}}
         />
         <span
-          className={classNames(
-            "bg-red-500 text-white text-center",
-            disagreePercentage === 100 && "rounded",
-            agreePercentage === 0 && "rounded-l-lg",
-            abstainPercentage === 0 && "rounded-r-lg",
-          )}
+          className={`bg-gray-300 text-white text-center ${
+            agreePercentage === 0 ? "rounded" : "rounded-r-lg"
+          }`}
+          style={{width: `${100 - agreePercentage}%`}}
+        />
+      </div>
+      <div className="flex items-center gap-2 my-3">
+        <span className="flex items-center gap-1">
+          <DisagreeIcon />
+          <span className="pl-1 text-text-color">
+            {formatNumber(disagreeCount.toString(), "symbol")} {voteSymbal}
+          </span>
+        </span>
+        <span>{disagreePercentage.toFixed(2)}%</span>
+      </div>
+
+      <div className="w-full flex h-1.5">
+        <span
+          className={`bg-red-500 text-white text-center ${
+            disagreePercentage === 100 ? "rounded" : "rounded-l-lg"
+          }`}
           style={{width: `${disagreePercentage}%`}}
         />
         <span
-          className={classNames(
-            "bg-gray-500 text-white text-center",
-            abstainPercentage === 100 && "rounded",
-            (agreePercentage > 0 || disagreePercentage > 0) && "rounded-r-lg",
-          )}
+          className={`bg-gray-300 text-white text-center ${
+            disagreePercentage === 0 ? "rounded" : "rounded-r-lg"
+          }`}
+          style={{width: `${100 - disagreePercentage}%`}}
+        />
+      </div>
+      <div className="flex items-center gap-2 my-3">
+        <span className="flex items-center gap-1">
+          <AbstainIcon />
+          <span className="pl-1 text-text-color">
+            {formatNumber(abstainCount.toString(), "symbol")} {voteSymbal}
+          </span>
+        </span>
+        <span>{abstainPercentage.toFixed(2)}%</span>
+      </div>
+      <div className="w-full flex h-1.5">
+        <span
+          className={`bg-gray-500 text-white text-center ${
+            abstainPercentage === 100 ? "rounded" : "rounded-l-lg"
+          }`}
           style={{width: `${abstainPercentage}%`}}
+        />
+        <span
+          className={`bg-gray-300 text-white text-center ${
+            abstainPercentage === 0 ? "rounded" : "rounded-r-lg"
+          }`}
+          style={{width: `${100 - abstainPercentage}%`}}
         />
       </div>
     </div>

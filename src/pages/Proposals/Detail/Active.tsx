@@ -3,6 +3,7 @@ import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
 import {useAppDispatch} from "@/store/hook";
 import {setIsReloadDetail} from "@/store/module/proposals";
 import {GovernorAbi} from "@/utils/constants/assets";
+import {timeStampToDate} from "@/utils/formate/formateTime";
 import errorMessage from "@/web3/methods/formateError";
 import {multicallResult} from "@/web3/methods/multicallStatusAndResult";
 import writeContractUtil from "@/web3/writeContract";
@@ -36,13 +37,8 @@ const Active = ({
   });
   console.log("Active-->voteStatus", voteStatus);
   const isShowQueue = useMemo(() => {
-    const currentTimeStamp = dayjs().valueOf();
-    const isExecution = voteStatus?.state === 5 && parseInt(eta || "0") > currentTimeStamp;
-    if ((!isExecution && [4, 5].includes(voteStatus?.state)) || voteStatus?.state === 4) {
-      return true;
-    }
-    return false;
-  }, [voteStatus?.state, eta]);
+    return voteStatus?.state === 4;
+  }, [voteStatus?.state]);
 
   const isShowExecution = useMemo(() => {
     const currentTimeStamp = dayjs().valueOf();
@@ -100,11 +96,7 @@ const Active = ({
     }
   };
 
-  if (
-    owner !== address?.toLocaleLowerCase() ||
-    voteStatus?.state === 7 ||
-    voteStatus?.state === 2
-  ) {
+  if (voteStatus?.state === 7 || voteStatus?.state === 2) {
     return null;
   }
   return (
@@ -120,21 +112,26 @@ const Active = ({
             {t("proposals.detail.execution")}
           </Button>
         )}
-        {isShowQueue && (
+        {isShowQueue ? (
           <Button loading={loading.queue} className="h-auto py-2 px-4" onClick={confirmQueue}>
             {t("proposals.detail.queue")}
           </Button>
+        ) : (
+          //TODO: optimize style
+          eta !== "0" && <span>{timeStampToDate(eta)}</span>
         )}
 
-        {voteStatus?.state !== 7 && voteStatus?.state !== 2 && (
-          <Button
-            loading={loading.cancel}
-            className="h-auto py-2 px-4 border-error !text-error"
-            onClick={confirmCancel}
-          >
-            {t("proposals.detail.cancel")}
-          </Button>
-        )}
+        {voteStatus?.state !== 7 &&
+          voteStatus?.state !== 2 &&
+          owner !== address?.toLocaleLowerCase() && (
+            <Button
+              loading={loading.cancel}
+              className="h-auto py-2 px-4 border-error !text-error"
+              onClick={confirmCancel}
+            >
+              {t("proposals.detail.cancel")}
+            </Button>
+          )}
       </div>
     </div>
   );
