@@ -53,7 +53,7 @@ const useProposals = (isGetDelegatee: boolean = true) => {
       const list = originProposalsList.filter((item) => parseInt(item.status) === 1);
       setProposalsList(list);
     } else if (status === "Closed") {
-      const list = originProposalsList.filter((item) => parseInt(item.status) > 2);
+      const list = originProposalsList.filter((item) => parseInt(item.status) >= 2);
       setProposalsList(list);
     }
   }, [status, originProposalsList]);

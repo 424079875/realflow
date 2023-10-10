@@ -11,7 +11,7 @@ const CloseProposals = () => {
   const {proposalsList, proposalsLoading} = useProposals(false);
   const closedList = useMemo(() => {
     if (proposalsLoading) return [];
-    return proposalsList.filter((item) => parseInt(item.status) > 2).slice(0, 3);
+    return proposalsList.filter((item) => parseInt(item.status) >= 2).slice(0, 3);
   }, [proposalsList, proposalsLoading]);
   const isEmpty = useMemo(() => closedList.length === 0, [closedList]);
   return (
