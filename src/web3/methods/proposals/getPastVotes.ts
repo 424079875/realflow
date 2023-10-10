@@ -4,6 +4,8 @@ import writeContractUtil from "@/web3/writeContract";
 import errorMessage from "../formateError";
 import {formatEther} from "viem";
 import fetchEnvChainId from "@/utils/method/fetchEnvChainId";
+
+let delegateCount = 0;
 const getPastVotes = async (voteTokenAddress: string, userAddress: string) => {
   // const voteTokenAddress = "0x71953E69CE6f3A41dfAc66D6e51F61BD6157bA2f";
   let vote = "0";
@@ -27,7 +29,12 @@ const getPastVotes = async (voteTokenAddress: string, userAddress: string) => {
       //console.log("balanceNumber", balanceNumber);
       if (balanceNumber === 0) return "0";
       // add delegatee
-      await writeDelegatee(voteTokenAddress, userAddress);
+      if (delegateCount == 0) {
+        delegateCount++;
+        await writeDelegatee(voteTokenAddress, userAddress);
+        delegateCount--;
+      }
+
       let whereCount = 6;
       while (whereCount > 0) {
         vote = await getVote(voteTokenAddress, userAddress, blockNumber);
