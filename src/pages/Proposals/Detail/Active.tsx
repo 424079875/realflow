@@ -111,7 +111,7 @@ const Active = ({
         </>
       )}
       <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.active")}</h2>
-      <div className="flex gap-3">
+      <div className="flex gap-3 gap-03">
         {isShowExecution && (
           <Button
             loading={loading.execution}

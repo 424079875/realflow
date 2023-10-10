@@ -77,6 +77,14 @@ const Settings = () => {
             }
             label={"dao.setting.proposalThreshold"}
           />
+          <VotingItem
+            value={
+              overview?.currentStrategy?.quorumVotes
+                ? formatEther(overview?.currentStrategy?.quorumVotes as unknown as bigint)
+                : "0"
+            }
+            label={"dao.setting.quorum"}
+          />
         </div>
       </Tab>
       <Tab tab="dao.setting.controller">

@@ -40,6 +40,7 @@ export const GOVERNOR_OVWEVIEW = gql`
         strategyReference
         strategyAddr
         proposalThreshold
+        quorumVotes
         votingDelay
         votingPeriod
       }
