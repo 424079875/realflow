@@ -5,9 +5,10 @@ interface IVoteCount {
   count: string;
   symbol: string;
   loading?: boolean;
+  blockNumber: string;
 }
 const VoteCount = (props: IVoteCount) => {
-  const {count, symbol, loading = false} = props;
+  const {count, symbol, loading = false, blockNumber} = props;
   const {t} = useTranslation();
   return (
     <div>
@@ -15,9 +16,15 @@ const VoteCount = (props: IVoteCount) => {
       {loading ? (
         <Loading />
       ) : (
-        <span className="text-text-color text-lg">
-          {addThousandSeparator(count)} {symbol}
-        </span>
+        <>
+          <span className="text-text-color text-lg">
+            {addThousandSeparator(count)} {symbol}
+          </span>
+          <br></br>
+          <span className="text-text-color-gray text-sm">
+            {t("proposals.snapshotAt")} {blockNumber}
+          </span>
+        </>
       )}
     </div>
   );

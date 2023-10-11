@@ -6,11 +6,13 @@ import {formatEther} from "viem";
 import fetchEnvChainId from "@/utils/method/fetchEnvChainId";
 
 let delegateCount = 0;
-const getPastVotes = async (voteTokenAddress: string, userAddress: string) => {
+const getPastVotes = async (voteTokenAddress: string, userAddress: string, blockNumber: string) => {
   // const voteTokenAddress = "0x71953E69CE6f3A41dfAc66D6e51F61BD6157bA2f";
   let vote = "0";
-  const blockNumberTemp = await fetchBlockNumber();
-  const blockNumber = (parseInt(blockNumberTemp.toString()) - 2).toString();
+  if (!blockNumber) {
+    const blockNumberTemp = await fetchBlockNumber();
+    blockNumber = (parseInt(blockNumberTemp.toString()) - 2).toString();
+  }
   try {
     // get votes
     vote = await getVote(voteTokenAddress, userAddress, blockNumber);

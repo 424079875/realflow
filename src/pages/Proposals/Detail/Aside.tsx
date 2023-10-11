@@ -14,8 +14,7 @@ interface IAside {
 }
 const Aside = (props: IAside) => {
   const {detail, voteStatus} = props;
-  console.log("voteStatus", voteStatus);
-  const {voteLoading, voteCount, symbol} = useVote();
+  const {voteLoading, voteCount, symbol} = useVote(detail.startBlock);
   const agreeVotes = useMemo(() => {
     return parseFloat(
       detail?.agreeVotes ? formatEther(detail?.agreeVotes as unknown as bigint) : "0",
@@ -33,8 +32,13 @@ const Aside = (props: IAside) => {
   }, [detail]);
   return (
     <div className="static md:fixed md:top-[72px] md:right-0 w-full md:h-screen md:max-w-[340px] p-6 md:border-l">
-      <VoteCount count={voteCount} symbol={symbol} loading={voteLoading} />
-      <CostVote state={voteStatus} />
+      <VoteCount
+        count={voteCount}
+        symbol={symbol}
+        loading={voteLoading}
+        blockNumber={detail.startBlock}
+      />
+      {voteCount !== "0" && <CostVote state={voteStatus} />}
       <Active
         voteStatus={voteStatus}
         owner={detail?.proposer?.id}

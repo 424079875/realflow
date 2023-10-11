@@ -128,6 +128,7 @@ export const PERPOSALS_DETAIL_QUERY = gql`
       quorumVotes
       createTimestamp
       strategyReference
+      startBlock
       calldatas
       targets
       values

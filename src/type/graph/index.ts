@@ -30,6 +30,7 @@ export interface IGraphGovernoreItem {
   quorumVotes: string;
   againstVotes: string;
   agreeVotes: string;
+  startBlock: string;
   eta: string;
   proposer: {
     id: string;
