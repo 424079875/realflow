@@ -4,6 +4,7 @@ export default {
   closeVote: "提案投票已结束",
   results: "结果",
   votePower: "你的投票权",
+  snapshotAt: "快照于区块:",
   voteSuccess: "投票成功",
   voteError: "投票失败",
   voted: "你已经投过票了",

@@ -20,7 +20,7 @@ const CreateProposals = () => {
   const {switchNetwork} = useSwitchNetwork();
   const {openConnectModal} = useConnectModal();
   const {t} = useTranslation();
-  const {isCreate, voteLoading, overview} = useVote();
+  const {isCreate, voteLoading, overview} = useVote("");
   const dispatch = useAppDispatch();
   const {isLoading, createProposals} = usePublish(
     overview.id,

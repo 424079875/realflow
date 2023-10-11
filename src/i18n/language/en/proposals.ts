@@ -4,6 +4,7 @@ export default {
   closeVote: "Proposal voting window has ended",
   results: "RESULTS",
   votePower: "YOUR VOTING POWER",
+  snapshotAt: "snapshot at block:",
   voteSuccess: "The vote was successful",
   voteError: "The vote was failed.",
   voted: "You already voted.",

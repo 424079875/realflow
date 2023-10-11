@@ -32,7 +32,7 @@ const useGetVote = () => {
       //console.log("overview", overview);
       const tokenAddress = overview.currentStrategy.strategyReference;
       //console.log("tokenAddress", tokenAddress);
-      const vote = await getPastVotes(tokenAddress, address as `0x${string}`);
+      const vote = await getPastVotes(tokenAddress, address as `0x${string}`, "");
       //console.log("vote", vote);
       //get vote Name
       const res = await getTokenInfo(tokenAddress, envChainId as IChain);
