@@ -49,5 +49,6 @@ export default {
     excution: "执行",
     cancel: "取消",
     queue: "序列",
+    eta: "锁定结束时间",
   },
 };

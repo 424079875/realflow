@@ -104,7 +104,7 @@ const Active = ({
       <div className="pt-8">
         {!isShowQueue && eta !== "0" && (
           <>
-            <h2 className="pb-3 text-sm tracking-wider">ETA</h2>
+            <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.eta")}</h2>
             <div className="flex gap-3">
               <span>{timeStampToDate(eta)}</span>
             </div>

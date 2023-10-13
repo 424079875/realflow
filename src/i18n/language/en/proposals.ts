@@ -45,9 +45,10 @@ export default {
   detail: {
     seeMore: "See more",
     votes: "votes",
-    active: "ACTIVE",
+    active: "ACTION ITEM",
     excution: "Excution",
     cancel: "Cancel",
     queue: "Queue",
+    eta: "TIME LOCK ENDING",
   },
 };
