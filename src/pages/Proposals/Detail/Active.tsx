@@ -100,7 +100,12 @@ const Active = ({
     return null;
   }
   return (
-    (isShowExecution || isShowQueue || eta !== "0") && (
+    (isShowExecution ||
+      isShowQueue ||
+      eta !== "0" ||
+      (voteStatus?.state !== 7 &&
+        voteStatus?.state !== 2 &&
+        owner === address?.toLocaleLowerCase())) && (
       <div className="pt-8">
         {!isShowQueue && eta !== "0" && (
           <>

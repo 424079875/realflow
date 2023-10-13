@@ -61,12 +61,25 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
       //console.log("change", functionName);
       const valueInputs = abiList.find((item) => item.method === functionName)?.inputs || [];
       const list = valueInputs.map((item) => {
-        return {
+        const p = {
           label: `${item.name} (${item.type})`,
           type: item.type,
           value: "",
           methodName: item.name,
         };
+        if (item.components) {
+          return item.components.map((i, index) => {
+            return {
+              label: `${i.name} (${i.type})`,
+              type: i.type,
+              value: "",
+              methodName: i.name,
+              parent: p,
+              index: index,
+            };
+          });
+        }
+        return p;
       });
       dispatch(
         setContractCallItem({
@@ -103,7 +116,6 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
   };
   const confirmContractCall = () => {
     //console.log("inputValues", inputValues);
-    //console.log("inputList", inputList);
     if (inputList.length !== inputValues.length) return Message.error(t("create.reuqire"));
     const transtionListTemp = JSON.parse(JSON.stringify(transtionList)) as ITranstionItem[];
     const id = trasntionId
@@ -142,14 +154,34 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
     modalRef.current?.refsetOpen(false);
   };
   const changeInputValue = (value: string, item: IValueInput) => {
-    const itemTemp = JSON.parse(JSON.stringify(item));
-    console.log("itemTemp", itemTemp);
-    itemTemp.value = value;
+    const itemTemp = JSON.parse(JSON.stringify(item.parent ?? item));
     const newList = JSON.parse(JSON.stringify(inputValues)) as IValueInput[];
-    const selectItem = newList.find((inputs) => inputs.methodName === item.methodName);
+    const selectItem = newList.find(
+      (inputs) => inputs.methodName === (item.parent ?? item).methodName,
+    );
     if (selectItem) {
-      selectItem.value = value;
+      if (selectItem.type == "tuple") {
+        const childItem = (selectItem.value as IValueInput[]).find(
+          (element) => element.methodName === item.methodName,
+        );
+        if (childItem) {
+          childItem.value = value;
+        } else {
+          const childTemp = JSON.parse(JSON.stringify(item));
+          childTemp.value = value;
+          (selectItem.value as IValueInput[]).push(childTemp);
+        }
+      } else {
+        selectItem.value = value;
+      }
     } else {
+      if (itemTemp.type == "tuple") {
+        const childTemp = JSON.parse(JSON.stringify(item));
+        childTemp.value = value;
+        itemTemp.value = [childTemp];
+      } else {
+        itemTemp.value = value;
+      }
       newList.push(itemTemp);
     }
     dispatch(
@@ -162,6 +194,43 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
     open: () => modalRef.current?.refsetOpen(true),
     close: () => modalRef.current?.refsetOpen(false),
   }));
+
+  const renderInput = (item: IValueInput, key: string) => {
+    const defaultValue = inputValues
+      .map((input) => {
+        if (input.label === item.label) return input;
+        if (input.label === item.parent?.label) {
+          return (input.value as IValueInput[])
+            .map((child) => {
+              if (child.label == item.label) return child;
+            })
+            .filter((x) => !!x)[0];
+        }
+      })
+      .filter((x) => !!x)[0];
+    console.log(defaultValue);
+    if (item.type === "address") {
+      return (
+        <AddressInput
+          key={key}
+          defaultValue={defaultValue?.value as string}
+          onChange={(address: string) => changeInputValue(address, item)}
+          label={item.label}
+        />
+      );
+    }
+    return (
+      <FormItem label={item.label} key={key}>
+        <Input
+          defaultValue={defaultValue?.value as string}
+          onBlurCapture={(e: React.FocusEvent<HTMLInputElement>) =>
+            changeInputValue(e.target.value, item)
+          }
+        />
+      </FormItem>
+    );
+  };
+
   return (
     <Modal title={t("proposals.create.contractCallModal")} ref={modalRef}>
       <div className="p-6">
@@ -185,30 +254,11 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
             </FormItem>
 
             {inputList.map((item, index) => {
-              if (item.type === "address") {
-                return (
-                  <AddressInput
-                    key={item.label + index}
-                    defaultValue={
-                      inputValues.find((input) => input.label === item.label)?.value as string
-                    }
-                    onChange={(address: string) => changeInputValue(address, item)}
-                    label={item.label}
-                  />
-                );
+              if (Array.isArray(item)) {
+                return item.map((i, j) => renderInput(i, i.label + index + j));
+              } else {
+                return renderInput(item, item.label + index);
               }
-              return (
-                <FormItem label={item.label} key={item.label + index}>
-                  <Input
-                    defaultValue={
-                      inputValues.find((input) => input.label === item.label)?.value as string
-                    }
-                    onBlurCapture={(e: React.FocusEvent<HTMLInputElement>) =>
-                      changeInputValue(e.target.value, item)
-                    }
-                  />
-                </FormItem>
-              );
             })}
           </div>
         )}
