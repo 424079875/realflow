@@ -18,7 +18,9 @@ export interface IValueInput {
   label: string;
   type: string;
   methodName: string;
-  value: string | string[] | boolean[] | number[];
+  value: string | string[] | boolean[] | number[] | IValueInput[];
+  parent?: IValueInput;
+  index?: number;
 }
 export interface IContractCall {
   id: string;
@@ -27,6 +29,6 @@ export interface IContractCall {
   originAbi: any;
   contractAddress: string;
   functionName: string;
-  inputList: IValueInput[];
+  inputList: (IValueInput | IValueInput[])[];
   inputValues: IValueInput[];
 }

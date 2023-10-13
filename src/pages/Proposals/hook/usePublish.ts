@@ -12,7 +12,7 @@ import {GovernorAbi} from "@/utils/constants/assets";
 import writeContractUtil from "@/web3/writeContract";
 import errorMessage from "@/web3/methods/formateError";
 import {Message} from "@/utils/toast";
-import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCreat";
+import {IContractCall, ISendTokenStore, IValueInput} from "@/type/store/proposals/proposalsCreat";
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
 import useEnvChainId from "@/Hook/common/useEnvChainId";
@@ -73,14 +73,17 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
         const info = item.info as IContractCall;
         const inputValues = info.inputValues.map((item) => {
           if (item.type === "uint256") {
-            return parseEther(item.value as string);
+            return item.value as string;
           }
           if (item.type === "uint256[]") {
             const list = item.value as string[];
-            return list.map((valueItem) => parseEther(valueItem));
+            return list.map((valueItem) => valueItem);
           }
-          if (Array.isArray(item.value)) {
-            return item.value.map((valueItem) => valueItem);
+          if (item.type === "tuple" && Array.isArray(item.value)) {
+            const values = JSON.parse(JSON.stringify(item.value)) as IValueInput[];
+            return values
+              .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
+              .map((valueItem) => (valueItem as IValueInput)?.value ?? valueItem);
           }
           return item.value;
         });
