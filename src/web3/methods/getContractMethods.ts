@@ -48,7 +48,7 @@ export const formatValue = (value: string, item: IValueInput, values: IValueInpu
   const newList = JSON.parse(
     JSON.stringify(
       values,
-      (key, value) => (typeof value === "bigint" ? value.toString() : value), // return everything else unchanged
+      (_key, value) => (typeof value === "bigint" ? value.toString() : value), // return everything else unchanged
     ),
   ) as IValueInput[];
   const selectItem = newList.find(

@@ -1,10 +1,16 @@
-import {HiOutlineCash, HiOutlineChevronDown, HiOutlineCode, HiOutlinePencil, HiOutlineTrash} from "react-icons/hi";
+import {
+  HiOutlineCash,
+  HiOutlineChevronDown,
+  HiOutlineCode,
+  HiOutlinePencil,
+  HiOutlineTrash,
+} from "react-icons/hi";
 import ExcutionItem from "../../pages/Proposals/Create/ExcutionItem";
 import formateAddress from "@/utils/formate/formateAddress";
 import {useTranslation} from "react-i18next";
 import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCreat";
 import classNames from "classnames";
-import { useState } from "react";
+import {useState} from "react";
 import TranstionItemMore from "./TranstionItemMore";
 export type ITranstionType = "token" | "nft" | "contract";
 export interface ITranstionItem {
@@ -13,7 +19,7 @@ export interface ITranstionItem {
   id: string;
 }
 export interface ITranstionItempProps extends ITranstionItem {
-  showType?:"create"|"detail"
+  showType?: "create" | "detail";
   showEdit?: boolean;
   className?: string;
   onEdit?: () => void;
@@ -21,12 +27,20 @@ export interface ITranstionItempProps extends ITranstionItem {
 }
 const TranstionItem = (props: ITranstionItempProps) => {
   const {t} = useTranslation();
-  const {type, info, showEdit = false, className = "",showType="create", onDelete, onEdit} = props;
-  const [showMore,setShowMore] = useState<boolean>(false);
+  const {
+    type,
+    info,
+    showEdit = false,
+    className = "",
+    showType = "create",
+    onDelete,
+    onEdit,
+  } = props;
+  const [showMore, setShowMore] = useState<boolean>(false);
   const changeShowMore = () => {
-    if(type !== "contract")return;
+    if (type !== "contract") return;
     setShowMore(!showMore);
-  }
+  };
   if (type === "token") {
     const infoTemp = info as ISendTokenStore;
     return (
@@ -106,12 +120,22 @@ const TranstionItem = (props: ITranstionItempProps) => {
               <HiOutlinePencil size={20} onClick={onEdit} />
               <HiOutlineTrash size={20} onClick={onDelete} />
             </div>
+          ) : (
+            <span
+              className={classNames(
+                "transition-all duration-150",
+                showMore ? "rotate-180" : "rotate-0",
+              )}
+            >
+              <HiOutlineChevronDown size={18} className="text-text-color" />
+            </span>
           )
-          :
-          <span className={classNames("transition-all duration-150",showMore ? 'rotate-180' : 'rotate-0')}><HiOutlineChevronDown size={18} className="text-text-color"/></span>
         }
         bottomChildren={
-          <TranstionItemMore showMore={showType === "create" ? true: showMore} infoTemp={infoTemp}/>
+          <TranstionItemMore
+            showMore={showType === "create" ? true : showMore}
+            infoTemp={infoTemp}
+          />
         }
       />
     </div>
