@@ -114,7 +114,7 @@ const Execution = (props: IExecution) => {
       <div className="flex flex-col gap-4">
         {executions?.map((item) => (
           <TranstionItem
-            className="!border !rounded-lg overflow-hidden"
+            showType="detail"
             showEdit={false}
             key={item.id}
             type={item.type}
