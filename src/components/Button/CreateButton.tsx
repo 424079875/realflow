@@ -1,12 +1,16 @@
 import Button from "@/components/library/Button";
 import ToolTip from "@/components/library/ToolTip";
+import {useAppDispatch} from "@/store/hook";
+import {setTranstionList} from "@/store/module/proposals";
 import {HiOutlinePencilAlt} from "react-icons/hi";
 import {useNavigate, useParams} from "react-router-dom";
 
 const CreateButton = () => {
   const navigate = useNavigate();
   const params = useParams();
+  const dispatch = useAppDispatch();
   const openCreateProposals = () => {
+    dispatch(setTranstionList([]));
     navigate(`/${params.id}/create`);
   };
   return (

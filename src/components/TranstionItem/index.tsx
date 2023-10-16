@@ -2,7 +2,7 @@ import {HiOutlineCash, HiOutlineCode, HiOutlinePencil, HiOutlineTrash} from "rea
 import ExcutionItem from "../../pages/Proposals/Create/ExcutionItem";
 import formateAddress from "@/utils/formate/formateAddress";
 import {useTranslation} from "react-i18next";
-import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCreat";
+import {IContractCall, ISendTokenStore, IValueInput} from "@/type/store/proposals/proposalsCreat";
 import classNames from "classnames";
 export type ITranstionType = "token" | "nft" | "contract";
 export interface ITranstionItem {
@@ -78,27 +78,53 @@ const TranstionItem = (props: ITranstionItempProps) => {
   // }
   const infoTemp = info as IContractCall;
   return (
-    <ExcutionItem
-      useTrasnlation={false}
-      showBorder={false}
-      className={classNames("!rounded-none !mt-0", className)}
-      icon={
-        <div>
-          <HiOutlineCode size={20} />
-        </div>
-      }
-      lab={t("proposals.create.sendContractCall", {
-        address: formateAddress(infoTemp.contractAddress),
-      })}
-      afterChildred={
-        showEdit && (
-          <div className=" flex items-center gap-2">
-            <HiOutlinePencil size={20} onClick={onEdit} />
-            <HiOutlineTrash size={20} onClick={onDelete} />
+    <>
+      <ExcutionItem
+        useTrasnlation={false}
+        showBorder={false}
+        className={classNames("!rounded-none !mt-0", className)}
+        icon={
+          <div>
+            <HiOutlineCode size={20} />
           </div>
-        )
-      }
-    />
+        }
+        lab={t("proposals.create.sendContractCall", {
+          address: formateAddress(infoTemp.contractAddress),
+        })}
+        afterChildred={
+          showEdit && (
+            <div className=" flex items-center gap-2">
+              <HiOutlinePencil size={20} onClick={onEdit} />
+              <HiOutlineTrash size={20} onClick={onDelete} />
+            </div>
+          )
+        }
+        bottomChildren={
+          <>
+            <div>{infoTemp.functionName}</div>
+            {infoTemp.inputValues.map((i) => {
+              if (!Array.isArray(i.value)) {
+                return (
+                  <>
+                    {i.label + ":" + i.value}
+                    <br></br>
+                  </>
+                );
+              } else {
+                return (i.value as IValueInput[]).map((ii) => {
+                  return (
+                    <>
+                      {ii.label + ":" + ii.value}
+                      <br></br>
+                    </>
+                  );
+                });
+              }
+            })}
+          </>
+        }
+      />
+    </>
   );
 };
 
