@@ -41,6 +41,7 @@ export default {
     notVote: "你没有足够的投票权来创建提案",
     payTokenNotEnough: "平台币余额不足",
     vTokenNotEnough: "DAO治理代币不足",
+    someCallDataFormatError: "部分数据编码失败",
   },
   detail: {
     seeMore: "查看更多",

@@ -123,6 +123,10 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       if (chain?.id !== envChainId) {
         return switchNetwork && switchNetwork(envChainId);
       }
+      const isSomeDataError = contractData.calldatas.some((item) => item === "");
+      if (isSomeDataError) {
+        return Message.error(t("proposals.create.someCallDataFormatError"));
+      }
       setIsLoading(true);
       //console.log("data", contractData);
       //check payToken balance
@@ -151,14 +155,6 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       //console.log("ipfs", description);
       //step4 start send transtion
       //console.log("start write contract ");
-      const calldata = methodToCallData(GovernorAbi, "propose", [
-        contractData.targets,
-        contractData.values,
-        contractData.signatures,
-        contractData.calldatas,
-        description,
-      ]);
-      console.log("calldata", calldata);
       const receipt = await writeContractUtil({
         contractAddress: govnenorAddress,
         abi: GovernorAbi,
