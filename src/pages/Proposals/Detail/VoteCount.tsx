@@ -13,7 +13,7 @@ const VoteCount = (props: IVoteCount) => {
   const {t} = useTranslation();
   const vote = useMemo(() => {
     const isInteger = Number.isInteger(count);
-    return isInteger ? count : Number(count).toFixed(2);
+    return isInteger ? count : Number(count).toFixed(0);
   }, [count]);
   return (
     <div>

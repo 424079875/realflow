@@ -13,7 +13,7 @@ const VoteButton = (props: IVoteButton) => {
   const {loading, voteCount, symbol} = props;
   const vote = useMemo(() => {
     const isInteger = Number.isInteger(voteCount);
-    return isInteger ? voteCount : Number(voteCount).toFixed(2);
+    return isInteger ? voteCount : Number(voteCount).toFixed(0);
   }, [voteCount]);
   if (loading) {
     return (
