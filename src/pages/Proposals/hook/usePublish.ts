@@ -129,7 +129,10 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       if (chain?.id !== envChainId) {
         return switchNetwork && switchNetwork(envChainId);
       }
-      const isSomeDataError = contractData.calldatas.some((item) => item === "");
+      const isSomeDataError = contractData.calldatas.some(
+        (item, i) =>
+          item === "" && (contractData.values[i] === "0" || contractData.values[i] === ""),
+      );
       if (isSomeDataError) {
         return Message.error(t("proposals.create.someCallDataFormatError"));
       }
