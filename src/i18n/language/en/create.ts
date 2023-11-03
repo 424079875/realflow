@@ -25,7 +25,7 @@ export default {
     title: "Authenticators",
     label: "Auths",
     desc: "Authenticators are customizable contracts that verify user identity for proposing and voting using different methods.",
-    hashTitle: "Ethereum transaction",
+    hashTitle: "Transaction Hash",
     hashDesc:
       "Will authenticate a user by checking if the caller address corresponds to the author or voter address.",
   },

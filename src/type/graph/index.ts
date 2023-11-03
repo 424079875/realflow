@@ -11,6 +11,7 @@ export interface IIExploreItem {
     strategyReference: string;
     strategyAddr: string;
     proposalThreshold: string;
+    quorumVotes: string;
     votingDelay: string;
     votingPeriod: string;
   };

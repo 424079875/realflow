@@ -100,53 +100,55 @@ const Active = ({
     return null;
   }
   return (
-    (isShowExecution ||
-      isShowQueue ||
-      eta !== "0" ||
-      (voteStatus?.state !== 7 &&
-        voteStatus?.state !== 2 &&
-        owner === address?.toLocaleLowerCase())) && (
-      <div className="pt-8">
-        {!isShowQueue && eta !== "0" && (
-          <>
-            <h2 className="pb-3 text-sm tracking-wider">ETA</h2>
-            <div className="flex gap-3">
-              <span>{timeStampToDate(eta)}</span>
-            </div>
-            <br></br>
-          </>
-        )}
-        <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.active")}</h2>
-        <div className="flex gap-3">
-          {isShowExecution && (
-            <Button
-              loading={loading.execution}
-              className="h-auto py-2 px-4"
-              onClick={confirmExecution}
-            >
-              {t("proposals.create.execution")}
-            </Button>
+    <>
+      {(isShowExecution ||
+        isShowQueue ||
+        eta !== "0" ||
+        (voteStatus?.state !== 7 &&
+          voteStatus?.state !== 2 &&
+          owner === address?.toLocaleLowerCase())) && (
+        <div className="pt-8">
+          {!isShowQueue && eta !== "0" && (
+            <>
+              <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.eta")}</h2>
+              <div className="flex gap-3">
+                <span>{timeStampToDate(eta)}</span>
+              </div>
+              <br></br>
+            </>
           )}
-          {isShowQueue && (
-            <Button loading={loading.queue} className="h-auto py-2 px-4" onClick={confirmQueue}>
-              {t("proposals.detail.queue")}
-            </Button>
-          )}
-
-          {voteStatus?.state !== 7 &&
-            voteStatus?.state !== 2 &&
-            owner === address?.toLocaleLowerCase() && (
+          <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.active")}</h2>
+          <div className="flex gap-3 gap-03">
+            {isShowExecution && (
               <Button
-                loading={loading.cancel}
-                className="h-auto py-2 px-4 border-error !text-error"
-                onClick={confirmCancel}
+                loading={loading.execution}
+                className="h-auto py-2 px-4"
+                onClick={confirmExecution}
               >
-                {t("proposals.detail.cancel")}
+                {t("proposals.create.execution")}
               </Button>
             )}
+            {isShowQueue && (
+              <Button loading={loading.queue} className="h-auto py-2 px-4" onClick={confirmQueue}>
+                {t("proposals.detail.queue")}
+              </Button>
+            )}
+
+            {voteStatus?.state !== 7 &&
+              voteStatus?.state !== 2 &&
+              owner === address?.toLocaleLowerCase() && (
+                <Button
+                  loading={loading.cancel}
+                  className="h-auto py-2 px-4 border-error !text-error"
+                  onClick={confirmCancel}
+                >
+                  {t("proposals.detail.cancel")}
+                </Button>
+              )}
+          </div>
         </div>
-      </div>
-    )
+      )}
+    </>
   );
 };
 

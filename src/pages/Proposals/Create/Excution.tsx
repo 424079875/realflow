@@ -129,6 +129,7 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
               {transtionList?.map((item, index) => {
                 return (
                   <TranstionItem
+                    showType="create"
                     showEdit
                     key={index}
                     {...item}

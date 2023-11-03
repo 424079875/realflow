@@ -41,13 +41,15 @@ export default {
     notVote: "You do not have enough voting power to create proposal in this space.",
     payTokenNotEnough: "Platform token balance is not enough",
     vTokenNotEnough: "DAO token balance is not enough",
+    someCallDataFormatError: "Partial data encoding failed",
   },
   detail: {
     seeMore: "See more",
     votes: "votes",
-    active: "ACTIVE",
+    active: "ACTION ITEM",
     excution: "Excution",
     cancel: "Cancel",
     queue: "Queue",
+    eta: "TIME LOCK ENDING",
   },
 };

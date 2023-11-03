@@ -22,20 +22,20 @@ export const chainInfo = {
     chainId: 20201022,
     icon: PegoIcon,
     symbol: "PG",
-    weth: "0x94274b1Ed6E1BDe55fa631f502Aa18512Aa3007b",
+    weth: "0x0cF4071940782b640d0b595Cb17bDf3E90869d70", // TODO - Wrapped PG (WPG) contract address
     scan: "https://scan.pego.network",
     rpc: "https://pegorpc.com",
-    multicall: "",
+    multicall: "", // TODO - 'Multicall3.sol' contract address
   },
   "123456": {
     name: "PEGO Testnet",
     chainId: 123456,
     icon: PegoIcon,
     symbol: "PG",
-    weth: "0x94274b1Ed6E1BDe55fa631f502Aa18512Aa3007b",
+    weth: "0x94274b1Ed6E1BDe55fa631f502Aa18512Aa3007b", // TODO - Wrapped PG (WPG) contract address
     scan: "https://scan.pegotest.net",
     rpc: "https://rpc.pegotest.net",
-    multicall: "0x1d5B295faa71eD5cfe68805D4FDDA4C2dD3c0EC3",
+    multicall: "0x8DC273F3BBC8F50c96c44B744499A94d91853878", // TODO - 'Multicall3.sol' contract address
   },
 };
 

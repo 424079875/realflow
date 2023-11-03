@@ -2,6 +2,7 @@ import {Link, useParams} from "react-router-dom";
 import AvatarAddress from "../AvatarAddress";
 import {formattedTimeDiff} from "@/utils/formate/formateDate";
 import CoastVoteButons from "./CastVoteButons";
+import {useTranslation} from "react-i18next";
 
 interface IProposalsItem {
   id: string;
@@ -12,8 +13,13 @@ interface IProposalsItem {
   isShowButton?: boolean;
 }
 const ProposalsItem = (props: IProposalsItem) => {
+  const {t} = useTranslation();
   const params = useParams();
   const {id, title, time, address, avatar, isShowButton = false} = props;
+  const createTs = (() => {
+    const r = formattedTimeDiff(time);
+    return `${r.value} ${t("common." + r.unit)}`;
+  })();
   return (
     <div className="border-b mx-6 py-3 flex">
       <div className="flex-auto">
@@ -26,7 +32,10 @@ const ProposalsItem = (props: IProposalsItem) => {
         <div className="flex items-center">
           <AvatarAddress avatar={avatar} address={address} rounded />
           <span className="text-base pt-1 mx-1"> · </span>
-          <span className="text-base pt-1">{formattedTimeDiff(time)}</span>
+          <span className="text-base pt-1">
+            {createTs}
+            {t("common.timeAgo")}
+          </span>
         </div>
       </div>
       {isShowButton && <CoastVoteButons proposalsId={id} />}

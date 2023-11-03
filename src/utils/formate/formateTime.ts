@@ -24,15 +24,15 @@ export const timeStampToDate = (timeStamp: string) => {
 
 export const convertSeconds = (seconds: number) => {
   if (seconds < 60) {
-    return `${seconds} second`;
+    return {value: `${seconds}`, unit: `second`};
   } else if (seconds < 3600) {
     const minutes = Math.floor(seconds / 60);
-    return `${minutes} minute`;
+    return {value: `${minutes}`, unit: `minute`};
   } else if (seconds < 86400) {
     const hours = Math.floor(seconds / 3600);
-    return `${hours} hour`;
+    return {value: `${hours}`, unit: `hour`};
   } else {
     const days = Math.floor(seconds / 86400);
-    return `${days} day`;
+    return {value: `${days}`, unit: `day`};
   }
 };

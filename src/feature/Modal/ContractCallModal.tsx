@@ -8,7 +8,7 @@ import {IContractCall, ITranstionItem, IValueInput} from "@/type/store/proposals
 import {useAppDispatch, useAppSelector} from "@/store/hook";
 import {setContractCallItem, setTranstionList} from "@/store/module/proposals";
 import {Message} from "@/utils/toast";
-import {getContractMethods} from "@/web3/methods/getContractMethods";
+import {formatInput, formatValue, getContractMethods} from "@/web3/methods/getContractMethods";
 import {forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 export interface IContractCallModalRef {
@@ -26,6 +26,7 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
   const modalRef = useRef<IModalRef>(null);
   const abiList = useAppSelector((state) => state.proposals.contractCall.abi);
   const functionName = useAppSelector((state) => state.proposals.contractCall.functionName);
+  console.log("function modal name", functionName);
   const inputList = useAppSelector((state) => state.proposals.contractCall.inputList);
   const inputValues = useAppSelector((state) => state.proposals.contractCall.inputValues);
   const contractAddress = useAppSelector((state) => state.proposals.contractCall.contractAddress);
@@ -45,7 +46,7 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
         setContractCallItem({
           abi: abi,
           originAbi,
-          functionName: abi[0]?.method,
+          functionName: functionName ?? abi[0]?.method,
         }),
       );
       setIsLoading(false);
@@ -54,33 +55,12 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
     if (contractAddress) {
       getAbiItem();
     }
-  }, [contractAddress, dispatch]);
+  }, [contractAddress, dispatch, functionName]);
   useEffect(() => {
     //console.log("change");
     const formateInputs = () => {
       //console.log("change", functionName);
-      const valueInputs = abiList.find((item) => item.method === functionName)?.inputs || [];
-      const list = valueInputs.map((item) => {
-        const p = {
-          label: `${item.name} (${item.type})`,
-          type: item.type,
-          value: "",
-          methodName: item.name,
-        };
-        if (item.components) {
-          return item.components.map((i, index) => {
-            return {
-              label: `${i.name} (${i.type})`,
-              type: i.type,
-              value: "",
-              methodName: i.name,
-              parent: p,
-              index: index,
-            };
-          });
-        }
-        return p;
-      });
+      const list = formatInput(abiList.find((item) => item.method === functionName)?.inputs || []);
       dispatch(
         setContractCallItem({
           inputList: list,
@@ -154,39 +134,9 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
     modalRef.current?.refsetOpen(false);
   };
   const changeInputValue = (value: string, item: IValueInput) => {
-    const itemTemp = JSON.parse(JSON.stringify(item.parent ?? item));
-    const newList = JSON.parse(JSON.stringify(inputValues)) as IValueInput[];
-    const selectItem = newList.find(
-      (inputs) => inputs.methodName === (item.parent ?? item).methodName,
-    );
-    if (selectItem) {
-      if (selectItem.type == "tuple") {
-        const childItem = (selectItem.value as IValueInput[]).find(
-          (element) => element.methodName === item.methodName,
-        );
-        if (childItem) {
-          childItem.value = value;
-        } else {
-          const childTemp = JSON.parse(JSON.stringify(item));
-          childTemp.value = value;
-          (selectItem.value as IValueInput[]).push(childTemp);
-        }
-      } else {
-        selectItem.value = value;
-      }
-    } else {
-      if (itemTemp.type == "tuple") {
-        const childTemp = JSON.parse(JSON.stringify(item));
-        childTemp.value = value;
-        itemTemp.value = [childTemp];
-      } else {
-        itemTemp.value = value;
-      }
-      newList.push(itemTemp);
-    }
     dispatch(
       setContractCallItem({
-        inputValues: newList,
+        inputValues: formatValue(value, item, inputValues),
       }),
     );
   };
@@ -208,7 +158,6 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
         }
       })
       .filter((x) => !!x)[0];
-    console.log(defaultValue);
     if (item.type === "address") {
       return (
         <AddressInput

@@ -17,13 +17,15 @@ import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
 import useEnvChainId from "@/Hook/common/useEnvChainId";
 import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
+import {useConnectModal} from "@rainbow-me/rainbowkit";
 const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
   const {overview} = useDaoBaseInfo();
   const navigate = useNavigate();
   const {t} = useTranslation();
-  const {address} = useAccount();
+  const {address, isConnected} = useAccount();
   const envChainId = useEnvChainId();
   const {chain} = useNetwork();
+  const {openConnectModal} = useConnectModal();
   const {switchNetwork} = useSwitchNetwork();
   // const proposalsContractAddress = "0x07414b903200E69B746e67D5E7eAD59cE660Ae6e";
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -120,8 +122,16 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
   };
   const createProposals = useCallback(async () => {
     try {
+      if (!isConnected) {
+        openConnectModal && openConnectModal();
+        return;
+      }
       if (chain?.id !== envChainId) {
         return switchNetwork && switchNetwork(envChainId);
+      }
+      const isSomeDataError = contractData.calldatas.some((item) => item === "");
+      if (isSomeDataError) {
+        return Message.error(t("proposals.create.someCallDataFormatError"));
       }
       setIsLoading(true);
       //console.log("data", contractData);
@@ -151,14 +161,6 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       //console.log("ipfs", description);
       //step4 start send transtion
       //console.log("start write contract ");
-      const calldata = methodToCallData(GovernorAbi, "propose", [
-        contractData.targets,
-        contractData.values,
-        contractData.signatures,
-        contractData.calldatas,
-        description,
-      ]);
-      console.log("calldata", calldata);
       const receipt = await writeContractUtil({
         contractAddress: govnenorAddress,
         abi: GovernorAbi,

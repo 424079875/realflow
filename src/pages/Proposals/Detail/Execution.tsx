@@ -2,9 +2,10 @@ import useEnvChain from "@/Hook/common/useEnvChain";
 import TranstionItem from "@/components/TranstionItem";
 import {ISendToken} from "@/feature/Modal/SendTokenModal";
 import {IChain} from "@/type/common";
-import {IContractCall, ITranstionItem} from "@/type/store/proposals/proposalsCreat";
+import {IContractCall, ITranstionItem, IValueInput} from "@/type/store/proposals/proposalsCreat";
 import callDataToErc20Method from "@/web3/methods/callDataToErc20Method";
 import callDataToMethod from "@/web3/methods/callDataToMethod";
+import {formatInput, formatValue} from "@/web3/methods/getContractMethods";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
 import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
@@ -31,7 +32,6 @@ const Execution = (props: IExecution) => {
     const list: ITranstionItem[] = [];
     for (let i = 0; i < values.length; i++) {
       if (values[i] !== "0") {
-        console.log("send pg", targets[i], values[i], calldatas[i]);
         //send PG
         const transtionInfo: ISendToken = {
           amout: formatEther(values[i] as unknown as bigint),
@@ -48,20 +48,33 @@ const Execution = (props: IExecution) => {
       } else {
         //send erc20 or contract call
         // get calldata info
-        const {functionName} = await callDataToMethod(calldatas[i], targets[i]);
-        console.log("functionName", functionName);
+        const {
+          functionName,
+          inputs: inputsList,
+          args,
+        } = await callDataToMethod(calldatas[i], targets[i]);
         if (functionName !== "transfer" && functionName) {
-          console.log("contract call data", targets[i], values[i], calldatas[i]);
+          const inputs = formatInput(inputsList);
 
           // contract call data
+          let inputValues: IValueInput[] = [];
+          inputs.forEach((item, i) => {
+            if (Array.isArray(item)) {
+              item.forEach((ii) => {
+                inputValues = formatValue(args[i][ii.methodName], ii, inputValues);
+              });
+            } else {
+              inputValues = formatValue(args[i], item, inputValues);
+            }
+          });
           const transtionInfo: IContractCall = {
             id: calldatas[i],
             abi: [],
             originAbi: [],
             contractAddress: targets[i],
             functionName: functionName,
-            inputList: [],
-            inputValues: [],
+            inputList: inputs,
+            inputValues: inputValues,
           };
           list.push({
             type: "contract",
@@ -101,7 +114,7 @@ const Execution = (props: IExecution) => {
       <div className="flex flex-col gap-4">
         {executions?.map((item) => (
           <TranstionItem
-            className="!border !rounded-lg overflow-hidden"
+            showType="detail"
             showEdit={false}
             key={item.id}
             type={item.type}
