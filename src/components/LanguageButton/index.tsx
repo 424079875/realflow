@@ -25,7 +25,7 @@ export default function LanguageButton() {
         {() => (
           <>
             <Popover.Button className="outline-none">
-              <div className="hidden sm:flex items-center justify-center w-[46px] h-[46px] border rounded-full">
+              <div className="flex items-center justify-center w-[46px] h-[46px] border rounded-full">
                 <HiOutlineGlobeAlt size={20} />
               </div>
             </Popover.Button>
