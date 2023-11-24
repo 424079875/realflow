@@ -60,19 +60,22 @@ function useTimeLock() {
       console.log("<2");
       setError(true);
 
+      const r = convertSeconds(minSecond);
       setErrorMsg(
         t("common.timeDelyMin", {
-          minTime: convertSeconds(minSecond),
-        }),
+          minTime: r.value,
+        }) + t("common." + r.unit),
       );
       isCalc = false;
     }
     if (totalSecond > maxSecond) {
       setError(true);
+
+      const r = convertSeconds(maxSecond);
       setErrorMsg(
         t("common.timeDelyMax", {
-          maxTime: convertSeconds(maxSecond),
-        }),
+          maxTime: r.value,
+        }) + t("common." + r.unit),
       );
       isCalc = false;
     }
