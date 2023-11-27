@@ -22,7 +22,7 @@ const CastVoteButons = ({proposalsId}: {proposalsId: string}) => {
     setLoadingIndex(0);
   };
   return (
-    <div className="hidden md:flex items-center flex-shrink-0 gap-2">
+    <div className="flex items-center flex-shrink-0 gap-2">
       <Button
         loading={loading && loadingIndex === 0}
         buttonType="circle"

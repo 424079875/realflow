@@ -11,7 +11,7 @@ const TranstionItemMore = ({showMore, infoTemp}: {showMore: boolean; infoTemp: I
     >
       <div
         className={classNames(
-          "transition-all overflow-hidden",
+          "transition-all overflow-auto",
           showMore ? " max-h-[500px] border-t" : "max-h-0",
         )}
       >
