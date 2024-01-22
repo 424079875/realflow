@@ -157,7 +157,10 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       }
       //step2 check approve
       //console.log("start check approve ");
-      await checkApprove(vtokenAddress, erc20ABI, approveCount, factoryAddress);
+      if (vtokenAddress.toLowerCase() === "0x0000000000000000000000000000000000001000")
+        console.log("Ignore checkApprove as VT is gov token")
+      else
+        await checkApprove(vtokenAddress, erc20ABI, approveCount, factoryAddress);
       //step3 upload to ipfs
       //console.log("start upload ipfs");
       const description = await uploadMatadata();
