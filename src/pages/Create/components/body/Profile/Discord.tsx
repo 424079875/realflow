@@ -13,7 +13,7 @@ const ProfileDiscord = () => {
   };
   return (
     <FormItem label="create.profile.discord">
-      <Input placeholder="eg. snappoll" defaultValue={discord} onBlurCapture={changeDiscord} />
+      <Input placeholder="eg. snapoll" defaultValue={discord} onBlurCapture={changeDiscord} />
     </FormItem>
   );
 };

@@ -31,7 +31,7 @@ const Header = ({showAside, asidePadding, changeAside}: IHeader) => {
         <div className="flex items-center gap-6">
           <HiBars3BottomLeft size={20} className="block lg:hidden" onClick={changeAside} />
           <a href="/" className=" text-xl" style={{letterSpacing: 2}}>
-            snappoll
+            snapoll
           </a>
         </div>
         <div className="flex items-center gap-2">
