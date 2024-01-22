@@ -4,7 +4,7 @@ import Button from "@/components/library/Button";
 const LearMore2 = () => {
   const {t} = useTranslation();
   const openDoc = () => {
-    window.location.href = "https://snapoll-wiki.gitbook.io/snapoll-academy/";
+    window.location.href = "/";
   };
   return (
     <div className="flex flex-col sm:flex-row items-center text-text-color gap-[14px]">
