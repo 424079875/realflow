@@ -14,7 +14,7 @@ export const {chains, publicClient} = configureChains(
   [pegoChain, pegoTestnetChain],
   [publicProvider()],
 );
-const projectId = "e35bd271f9c65379be77e3961f605da9";
+const projectId = "ff4de61f63230b6490dc1dbdfe2db063"; // TODO - relavant projectId in cloud.walletconnect.com
 
 const connectors = connectorsForWallets([
   {
