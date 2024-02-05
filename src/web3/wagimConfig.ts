@@ -1,16 +1,46 @@
 import {configureChains, createConfig} from "wagmi";
-import {getDefaultWallets} from "@rainbow-me/rainbowkit";
+import {connectorsForWallets} from "@rainbow-me/rainbowkit";
 import {publicProvider} from "wagmi/providers/public";
+import {
+  injectedWallet,
+  metaMaskWallet,
+  bitKeepWallet,
+  okxWallet,
+  walletConnectWallet,
+} from "@rainbow-me/rainbowkit/wallets";
+import {w3wallet} from "@components/CustomWallet/W3Wallet";
 import {pegoChain, pegoTestnetChain} from "./pegoChainInfo";
 export const {chains, publicClient} = configureChains(
   [pegoChain, pegoTestnetChain],
   [publicProvider()],
 );
-const {connectors} = getDefaultWallets({
-  appName: "Snappoll",
-  projectId: "ff4de61f63230b6490dc1dbdfe2db063", // TODO - relavant projectId in cloud.walletconnect.com
-  chains,
-});
+const projectId = "ff4de61f63230b6490dc1dbdfe2db063"; // TODO - relavant projectId in cloud.walletconnect.com
+
+const connectors = connectorsForWallets([
+  {
+    groupName: "Recommended",
+    wallets: [
+      injectedWallet({chains}),
+      w3wallet({
+        projectId,
+        chains,
+      }),
+      metaMaskWallet({
+        projectId,
+        chains,
+      }),
+      bitKeepWallet({
+        projectId,
+        chains,
+      }),
+      okxWallet({
+        projectId,
+        chains,
+      }),
+      walletConnectWallet({projectId, chains}),
+    ],
+  },
+]);
 export const wagmiConfig = createConfig({
   autoConnect: true,
   connectors,
