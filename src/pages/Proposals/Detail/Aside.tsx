@@ -39,18 +39,18 @@ const Aside = (props: IAside) => {
         blockNumber={detail.startBlock}
       />
       {voteCount !== "0" && <CostVote state={voteStatus} />}
-      <Active
-        voteStatus={voteStatus}
-        owner={detail?.proposer?.id}
-        eta={detail?.eta}
-        proposalsId={detail.id}
-      />
       <StatusBar
         agreeCount={agreeVotes}
         disagreeCount={againstVotes}
         abstainCount={abstainVotes}
         // vote={formatNumber(agreeVotes,"symbol")}
         voteSymbal={symbol}
+      />
+      <Active
+        voteStatus={voteStatus}
+        owner={detail?.proposer?.id}
+        eta={detail?.eta}
+        proposalsId={detail.id}
       />
     </div>
   );

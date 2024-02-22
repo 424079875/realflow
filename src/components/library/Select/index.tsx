@@ -39,7 +39,7 @@ const Select = (props: ISelectProps) => {
               className,
             )}
           >
-            <span className="block truncate">{selected?.name || "plseae select"}</span>
+            <span className="block truncate">{selected?.name || "Please select"}</span>
             <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center">
               <HiChevronDown className="h-5 w-5 text-navbarsIcon" aria-hidden="true" />
             </span>

@@ -13,7 +13,11 @@ const ProfileTwitter = () => {
   };
   return (
     <FormItem label="create.profile.twitter">
-      <Input placeholder="eg. @snapoll" defaultValue={twitter} onBlurCapture={changeTwitter} />
+      <Input
+        placeholder="eg. https://twitter.com/pegonetwork"
+        defaultValue={twitter}
+        onBlurCapture={changeTwitter}
+      />
     </FormItem>
   );
 };

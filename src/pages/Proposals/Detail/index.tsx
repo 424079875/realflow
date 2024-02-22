@@ -54,7 +54,7 @@ const ProposalsDetail = () => {
           className="border-b pb-4"
           avatar={getAddressAvatar(detail?.proposer?.id || "")}
           label={formateAddress(detail?.proposer?.id || "")}
-          desc={`${createTs}${t("common.timeAgo")}`}
+          desc={`${t("common.proposalCreated")} ${createTs}${t("common.timeAgo")}`}
           value={detail?.proposer?.id || ""}
         />
         <div className="px-4 mx-auto pt-5 pb-4 max-w-[630px]">
@@ -74,7 +74,7 @@ const ProposalsDetail = () => {
             <span>{t("proposals.detail.votes")}</span>
             <span className="px-1">·</span>
             <span>
-              {createTs}
+              {t("common.proposalCreated")} {createTs}
               {t("common.timeAgo")}
             </span>
           </div>

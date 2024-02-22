@@ -14,6 +14,7 @@ export default {
   confirm: "Confirm",
   notSupportToken: "Token not supported OpenZeplin Vote",
   noToken: "no tokens here",
+  proposalCreated: "Created",
   timeAgo: " ago",
   second: "seconds",
   minute: "minutes",

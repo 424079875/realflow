@@ -25,7 +25,7 @@ export default {
     },
   },
   setting: {
-    voting: "投票",
+    voting: "提案",
     controller: "控制器",
     auths: "验证器",
     validation: "提案验证",

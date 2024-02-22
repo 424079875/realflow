@@ -64,7 +64,9 @@ function useTimeLock() {
       setErrorMsg(
         t("common.timeDelyMin", {
           minTime: r.value,
-        }) + t("common." + r.unit),
+        }) +
+          " " +
+          t("common." + r.unit),
       );
       isCalc = false;
     }
@@ -75,7 +77,9 @@ function useTimeLock() {
       setErrorMsg(
         t("common.timeDelyMax", {
           maxTime: r.value,
-        }) + t("common." + r.unit),
+        }) +
+          " " +
+          t("common." + r.unit),
       );
       isCalc = false;
     }
