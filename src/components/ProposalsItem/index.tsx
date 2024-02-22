@@ -33,7 +33,7 @@ const ProposalsItem = (props: IProposalsItem) => {
           <AvatarAddress avatar={avatar} address={address} rounded />
           <span className="text-base pt-1 mx-1"> · </span>
           <span className="text-base pt-1">
-            {createTs}
+            {t("common.proposalCreated")} {createTs}
             {t("common.timeAgo")}
           </span>
         </div>
