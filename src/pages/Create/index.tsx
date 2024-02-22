@@ -6,7 +6,7 @@ import {useMemo} from "react";
 import Profile from "./components/body/Profile";
 import Network from "./components/body/Network";
 import Strategies from "./components/body/Strategies";
-import Auths from "./components/body/Auths";
+// import Auths from "./components/body/Auths";
 import Proposal from "./components/body/Proposal";
 import Executions from "./components/body/Executions";
 import Voting from "./components/body/Voting";
@@ -26,7 +26,7 @@ const stepList: IStep[] = [
     label: "create.strategies.label",
     desc: "create.strategies.desc",
   },
-  {title: "create.auths.title", label: "create.auths.label", desc: "create.auths.desc"},
+  // {title: "create.auths.title", label: "create.auths.label", desc: "create.auths.desc"},
   {title: "create.proposal.title", label: "create.proposal.label", desc: "create.proposal.desc"},
   {title: "create.execution.title", label: "create.execution.label", desc: "create.execution.desc"},
   {title: "create.voting.title", label: "create.voting.label"},
@@ -36,7 +36,7 @@ const stepCompoents = [
   <Profile />,
   <Network />,
   <Strategies />,
-  <Auths />,
+  // <Auths />,
   <Proposal />,
   <Executions />,
   <Voting />,
