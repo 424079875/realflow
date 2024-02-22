@@ -13,7 +13,11 @@ const ProfileTelegram = () => {
   };
   return (
     <FormItem label="create.profile.telegram">
-      <Input placeholder="eg. https://" defaultValue={telegram} onBlurCapture={changeGithub} />
+      <Input
+        placeholder="eg. https://t.me/pegoofficial"
+        defaultValue={telegram}
+        onBlurCapture={changeGithub}
+      />
     </FormItem>
   );
 };

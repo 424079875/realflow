@@ -125,7 +125,7 @@ const Active = ({
                 className="h-auto py-2 px-4"
                 onClick={confirmExecution}
               >
-                {t("proposals.create.execution")}
+                {t("proposals.create.execute")}
               </Button>
             )}
             {isShowQueue && (

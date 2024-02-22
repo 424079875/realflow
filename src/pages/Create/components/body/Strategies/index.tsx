@@ -109,7 +109,7 @@ const Strategies = () => {
         <Input defaultValue={decimals} placeholder="18" onBlurCapture={changeDecimals} />
       </FormItem>
       <FormItem label={t("create.strategies.symbol")}>
-        <Input defaultValue={symbol} placeholder="eg. SN" onBlurCapture={changeSymbol} />
+        <Input defaultValue={symbol} placeholder="" onBlurCapture={changeSymbol} />
       </FormItem>
       <FormButton isNext={isNext} />
     </div>

@@ -67,7 +67,7 @@ const CreateProposals = () => {
         <EditBox defaultValue={content} onChangeMarkdwon={changeMarkdown} />
         <FormItem className="pt-6" label={"proposals.create.discustion"}>
           <Input
-            placeholder="eg. https://discord.com"
+            placeholder="eg. https://t.me/pegoofficial"
             defaultValue={discustion}
             onBlurCapture={changeDiscustion}
           />

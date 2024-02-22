@@ -13,7 +13,11 @@ const ProfileWebsite = () => {
   };
   return (
     <FormItem label="create.profile.website">
-      <Input placeholder="eg. https://" defaultValue={website} onBlurCapture={changeWebsite} />
+      <Input
+        placeholder="eg. https://pego.network/"
+        defaultValue={website}
+        onBlurCapture={changeWebsite}
+      />
     </FormItem>
   );
 };

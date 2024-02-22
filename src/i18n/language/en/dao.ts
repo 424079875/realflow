@@ -25,7 +25,7 @@ export default {
     },
   },
   setting: {
-    voting: "VOTING",
+    voting: "PROPOSALS",
     controller: "CONTROLLER",
     auths: "AUTH(S)",
     validation: "PROPOSAL VALIDATION",
