@@ -17,15 +17,21 @@ const Started2 = () => {
   };
   return (
     <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 mt-10 sm:mt-16">
-      <Button className=" border-text-color" onClick={() => openPage("/explore")}>
+      <Button
+        className="w-32 h-14 border-transparent dark:!border-white bg-white dark:bg-transparent hover:!bg-primary-color hover:!border-none rounded-2xl text-base"
+        onClick={() => openPage("/explore")}
+      >
         {t("home.explore")}
       </Button>
       <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
         <img src={arrow} className=" rotate-90 sm:rotate-0" />
-        <div className=" flex-shrink-0">{t("home.start")}</div>
+        <div className=" flex-shrink-0 text-base">{t("home.start")}</div>
         <img className=" -rotate-90 sm:rotate-180" src={arrow} />
       </div>
-      <Button className=" border-text-color" onClick={() => openPage("/create")}>
+      <Button
+        className="w-32 h-14 border-transparent dark:!border-white shadow-orange-50 bg-white dark:bg-transparent hover:!bg-primary-color hover:!border-none rounded-2xl text-base"
+        onClick={() => openPage("/create")}
+      >
         {" "}
         {t("home.create")}
       </Button>

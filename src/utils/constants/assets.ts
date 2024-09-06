@@ -1,12 +1,20 @@
 import logo from "@/assets/logo.svg";
+import logoWhite from "@/assets/logo_white.svg";
 import gridDark from "@/assets/images/home/grid-dark.svg";
 import gridLight from "@/assets/images/home/grid-light.svg";
 import leftBgDark from "@/assets/images/home/left_bg_dark.svg";
 import rightBgDark from "@/assets/images/home/right_bg_dark.svg";
 import rightBg from "@/assets/images/home/right_bg.svg";
 import leftBg from "@/assets/images/home/left_bg.svg";
+import homeBg from "@/assets/images/home/home_bg.png";
+import homeBgDark from "@/assets/images/home/home_bg_dark.png";
 import arrow from "@/assets/images/home/arrow.svg";
 import arrowDark from "@/assets/images/home/arrow_dark.svg";
+
+import createStepActive from "@/assets/images/create/step_active.svg";
+import createStep from "@/assets/images/create/step.svg";
+import createUpload from "@/assets/images/create/upload_img.svg";
+import createUploadDark from "@/assets/images/create/upload_img_dark.svg";
 
 import ethereumIcon from "@/assets/images/chain/ethereum.svg";
 import pegoIcon from "@/assets/images/chain/pego.svg";
@@ -28,6 +36,7 @@ import cardBg1Dark from "@/assets/images/card/bg1_dark.svg";
 import cardBg2Dark from "@/assets/images/card/bg2_dark.svg";
 
 export const Logo = logo;
+export const LogoWhite = logoWhite;
 // home grid
 export const HomeDarkGrid = gridDark;
 export const HomeLightGrid = gridLight;
@@ -37,6 +46,15 @@ export const LeftBg = leftBg;
 export const RightBg = rightBg;
 export const ArrowDark = arrowDark;
 export const Arrow = arrow;
+export const HomeBg = homeBg;
+export const HomeBgDark = homeBgDark;
+
+//create
+export const CreateStepActive = createStepActive;
+export const CreateStep = createStep;
+export const CreateUpload = createUpload;
+export const CreateUploadDark = createUploadDark;
+
 // chain
 export const EthereumIcon = ethereumIcon;
 export const PegoIcon = pegoIcon;

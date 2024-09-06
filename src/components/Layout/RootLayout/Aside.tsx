@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import "./style.css";
-import {Logo} from "@/utils/constants/assets";
+import {LogoWhite} from "@/utils/constants/assets";
 import AsideFavoriteList from "./AsideFavoriteList";
 const Aside = ({showAside}: {showAside: boolean}) => {
   return (
@@ -10,9 +10,12 @@ const Aside = ({showAside}: {showAside: boolean}) => {
         showAside ? "w-[72px]" : "",
       )}
     >
-      <div className="w-full h-full border-r border-border-color">
-        <a href="/" className="inline-flex w-full h-[72px] justify-center items-center">
-          <img className="w-[32px] h-[32px]" src={Logo} alt="" />
+      <div className="w-full h-full border-r border-border-color bg-nav-bg">
+        <a
+          href="/"
+          className="inline-flex w-full h-[60px] justify-center items-center bg-primary-color"
+        >
+          <img className="w-[32px] h-[32px]" src={LogoWhite} alt="" />
         </a>
         <AsideFavoriteList />
       </div>

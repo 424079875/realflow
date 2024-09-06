@@ -14,7 +14,6 @@ const Profile = () => {
   const dispatch = useAppDispatch();
   const {profileIsNext} = useIsNext();
   const background = useAppSelector((state) => state.create.profile.background);
-  const avatar = useAppSelector((state) => state.create.profile.avatar);
   const uploadBgSuccess = (url: string) => {
     dispatch(setProfileItem({background: url}));
   };
@@ -25,16 +24,20 @@ const Profile = () => {
     <div className="w-full">
       <AvatartAndBackground
         background={background}
-        avatar={avatar}
+        avatar=""
         onAvatarSuccess={uploaAvatardSuccess}
         onBackgroundSuccess={uploadBgSuccess}
       />
-      <div className="w-full px-6">
-        <ProfileName />
-        <ProfileAbout />
+      <ProfileName />
+      <ProfileAbout />
+      <div className="flex">
         <ProfileWebsite />
+        <div className="w-4"></div>
         <ProfileTwitter />
+      </div>
+      <div className="flex">
         <ProfileDiscord />
+        <div className="w-4"></div>
         <ProfileTelegram />
       </div>
       <FormButton isNext={profileIsNext} />

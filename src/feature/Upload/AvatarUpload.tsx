@@ -17,7 +17,7 @@ const AvatarUpload = (props: IAvatarUpload) => {
     <div
       className={classNames(
         className,
-        "w-[88px] h-[88px] border-[4px] rounded-lg overflow-hidden border-bg-color shadow-sm",
+        "w-[72px] h-[72px] border-[1px] rounded-lg overflow-hidden border-white bg-white dark:bg-transparent shadow-sm",
       )}
     >
       <UploadBox prevent={prevent} imageUrl={image} onSuccess={onSuccess} />

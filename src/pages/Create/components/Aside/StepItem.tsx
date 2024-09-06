@@ -1,5 +1,6 @@
 import classNames from "classnames";
 import {useTranslation} from "react-i18next";
+import {CreateStepActive, CreateStep} from "@/utils/constants/assets";
 interface IStepItem {
   isSelect: boolean;
   value: string;
@@ -16,11 +17,16 @@ const StepItem = (props: IStepItem) => {
     <li
       onClick={click}
       className={classNames(
-        isSelect ? "bg-border-color" : "",
-        "px-3 py-1.5 block font-medium lg:w-full rounded text-left scroll-mr-3 first:ml-auto last:mr-auto whitespace-nowrap hover:bg-border-color cursor-pointer",
+        // isSelect ? "bg-border-color" : "",
+        "mt-14 flex items-center font-medium font text-[14px] lg:w-full rounded text-left scroll-mr-3 first:ml-auto last:mr-auto whitespace-nowrap hover:text-primary-color cursor-pointer relative z-10",
       )}
     >
-      {t(value)}
+      <img
+        src={isSelect ? CreateStepActive : CreateStep}
+        className="w-[29px] h-[29px] mr-1.5"
+        alt=""
+      />
+      <span>{t(value)}</span>
     </li>
   );
 };

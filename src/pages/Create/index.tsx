@@ -53,7 +53,7 @@ const Create = () => {
     return stepList[currentStep];
   }, [currentStep]);
   return (
-    <div className="sm:max-w-screen-sm md:max-w-screen-md sm:mx-auto px-6 py-8">
+    <div className="sm:max-w-screen-sm md:max-w-screen-md sm:mx-auto px-6">
       <div className="w-full flex gap-8">
         {isCreading ? (
           <Creading />

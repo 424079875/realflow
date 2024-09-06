@@ -2,10 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 :root {
-  --primary-color: #384aff;
-  --bg-color: white;
-  --text-color: #57606a;
-  --link-color: #111111;
+  --primary-color: #778bff;
+  --nav-color: white;
+  --bg-color: #f5f8ff;
+  --text-color: #1b1f33;
+  --link-color: #1b1f33;
   --content-color: rgba(17, 17, 17, 0.8);
   --heading-color: #111111;
   --border-color: #e5e5e6;
@@ -18,10 +19,11 @@
   /* --hover-bg: #f1f5f9; */
 }
 .dark {
-  --primary-color: #384aff;
-  --bg-color: #1c1b20;
-  --text-color: #a09fa5;
-  --link-color: #faf9fc;
+  --primary-color: #778bff;
+  --nav-color: #2a2d3e;
+  --bg-color: #212332;
+  --text-color: white;
+  --link-color: white;
   --content-color: rgba(250, 249, 252, 0.8);
   --heading-color: #faf9fc;
   --border-color: #333237;
@@ -85,7 +87,9 @@ h5 {
   font-size: 14px;
   font-weight: 500;
 }
-
+input {
+  background: transparent;
+}
 .mono {
   font-family:
     Space Mono,

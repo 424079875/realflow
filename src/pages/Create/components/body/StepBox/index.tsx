@@ -8,10 +8,13 @@ const StepBox = (props: PropsWithChildren<IStepBox>) => {
   const {t} = useTranslation();
   const {title, desc, children} = props;
   return (
-    <div className="w-full flex flex-col pt-12 lg:pt-0">
-      <div className="pb-6">
-        <h3 className=" font-semibold text-text-color text-lg">{t(title)}</h3>
-        {desc && <p className=" pt-2">{t(desc)}</p>}
+    <div className="w-full flex flex-col pt-12 lg:pt-5 ">
+      <div className="flex mb-6 ">
+        <div className="w-1 h-full bg-primary-color"></div>
+        <div className="px-3.5 py-4 bg-white dark:bg-[#262B47]">
+          <div className=" font-semibold text-text-color text-lg">{t(title)}</div>
+          {desc && <p className=" pt-2">{t(desc)}</p>}
+        </div>
       </div>
       <>{children}</>
     </div>

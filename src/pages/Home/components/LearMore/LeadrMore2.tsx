@@ -1,5 +1,4 @@
 import {useTranslation} from "react-i18next";
-import Button from "@/components/library/Button";
 
 const LearMore2 = () => {
   const {t} = useTranslation();
@@ -7,15 +6,14 @@ const LearMore2 = () => {
     window.location.href = "/";
   };
   return (
-    <div className="flex flex-col sm:flex-row items-center text-text-color gap-[14px]">
-      <span className=" text-sm">{t("home.learnMore")}</span>
-      <Button
+    <div className="h-full flex flex-col sm:flex-row items-center text-text-color gap-[14px]">
+      {/* <span className=" text-sm">{t("home.learnMore")}</span> */}
+      <div
         onClick={openDoc}
-        notPadding
-        className="text-xs sm:text-sm !h-[26px] border-text-color px-2"
+        className="text-base sm:text-sm cursor-pointer hover:text-primary-color"
       >
         {t("home.documentation")}
-      </Button>
+      </div>
     </div>
   );
 };

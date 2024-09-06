@@ -25,8 +25,8 @@ export default function LanguageButton() {
         {() => (
           <>
             <Popover.Button className="outline-none">
-              <div className="flex items-center justify-center w-[46px] h-[46px] border rounded-full">
-                <HiOutlineGlobeAlt size={20} />
+              <div className="flex items-center justify-center w-[36px] h-[36px] border rounded-lg hover:bg-primary-color hover:text-white dark:border-white/20">
+                <HiOutlineGlobeAlt size={14} />
               </div>
             </Popover.Button>
             <Transition

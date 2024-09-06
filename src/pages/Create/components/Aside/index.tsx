@@ -17,15 +17,18 @@ const CreateAside = (props: ICreateAside) => {
     }
   };
   return (
-    <ul className="flex fixed lg:sticky top-[72px] inset-x-0 p-3 border-b z-10 bg-global-bg lg:top-auto lg:inset-x-auto lg:p-0 lg:pr-5 lg:border-0 lg:flex-col gap-1 min-w-[180px] overflow-auto">
-      {stepList.map((item, index) => (
-        <StepItem
-          key={item.label}
-          isSelect={currentStep === index}
-          value={item.label}
-          onClick={() => click(index)}
-        />
-      ))}
+    <ul className="flex items-center fixed min-h-[calc(100vh-60px)] lg:sticky top-[60px] inset-x-0 p-3 border-b z-10 bg-[rgba(119,139,255,0.06)] dark:bg-[#303447] lg:top-auto lg:inset-x-auto lg:p-0 lg:pr-5 lg:border-0 lg:flex-col gap-1 min-w-[169px] overflow-auto">
+      <div>
+        <div className="bg-[#D3D9E6] w-px h-full ml-[14px] absolute"></div>
+        {stepList.map((item, index) => (
+          <StepItem
+            key={item.label}
+            isSelect={currentStep === index}
+            value={item.label}
+            onClick={() => click(index)}
+          />
+        ))}
+      </div>
     </ul>
   );
 };

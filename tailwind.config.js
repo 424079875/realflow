@@ -30,7 +30,9 @@ export default {
       },
       colors: {
         themeColor: "#FFA82E",
+        "primary-color": "var(--primary-color)",
         "global-bg": "var(--bg-color)",
+        "nav-bg": "var(--nav-color)",
         "text-color": "var(--link-color)",
         "secourd-text-color": "var(--text-color)",
         mask: "rgba(0,0,0,.4)",

@@ -22,7 +22,10 @@ const CustomButton = () => {
               // not connect
               if (!connected) {
                 return (
-                  <Button onClick={openConnectModal}>
+                  <Button
+                    onClick={openConnectModal}
+                    className="rounded-lg h-[36px]  bg-nav-bg dark:border-white/20"
+                  >
                     <span className="hidden sm:block text-sm">{t("header.connect")}</span>
                     <HiOutlineArrowLeftOnRectangle size={20} className="sm:hidden inline-block" />
                   </Button>
@@ -41,6 +44,7 @@ const CustomButton = () => {
                 <div style={{display: "flex", gap: 12}}>
                   <UserButton
                     onClick={opemAccountModal}
+                    className="rounded-lg !h-[36px] bg-nav-bg dark:border-white/20"
                     address={account.address}
                     displayName={account.displayName}
                   />

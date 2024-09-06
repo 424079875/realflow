@@ -21,14 +21,14 @@ const FormItem = (props: PropsWithChildren<IFormItem>) => {
     children,
   } = props;
   return (
-    <div className={classNames("mb-4", className)}>
+    <div className={classNames("mb-6 flex-1", className)}>
+      <p className="text-[12px] mb-2">{`${t(label)} ${isRequire ? "*" : ""}`}</p>
       <div
         className={classNames(
-          "relative px-[15px] py-[7px] border bg-border-color rounded-lg",
+          "relative border border-nav-bg",
           error ? " border-border-error text-error" : "",
         )}
       >
-        <span>{`${t(label)} ${isRequire ? "*" : ""}`}</span>
         {children}
       </div>
       {error && (

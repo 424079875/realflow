@@ -47,7 +47,14 @@ const FormButton = (props: IFormButton) => {
     dispatch(setMaxNextStep(currentStep + 1));
   };
   return (
-    <Button className={classNames("w-full", classNmae)} disabled={disabled} onClick={onNext}>
+    <Button
+      className={classNames(
+        "w-[152px] h-[56px] rounded-xl bg-primary-color border-none text-white",
+        classNmae,
+      )}
+      disabled={disabled}
+      onClick={onNext}
+    >
       {t(nextText ? nextText : "create.nextButton")}
     </Button>
   );

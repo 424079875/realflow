@@ -5,6 +5,7 @@ interface IInput extends AnchorHTMLAttributes<HTMLInputElement> {
   defaultValue?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   disabled?: boolean;
+  error?: boolean;
   inputClassName?: string;
 }
 const Input = (props: IInput) => {
@@ -17,6 +18,7 @@ const Input = (props: IInput) => {
     className = "",
     defaultValue = "",
     disabled = false,
+    error = false,
     onBlurCapture,
     ...reset
   } = props;
@@ -36,8 +38,9 @@ const Input = (props: IInput) => {
       ref={inputRef}
       {...reset}
       className={classNames(
-        `block font-normal ring-0 outline-none text-text-color bg-border-color w-full`,
+        `block font-normal p-4 ring-0 outline-none  text-text-color w-full border border-transparent focus:border-primary-color rounded-xl bg-nav-bg shadow-orange-50`,
         disabled ? "cursor-not-allowed" : "cursor-auto",
+        error ? "border-border-error focus:border-border-error text-error" : "",
         className,
       )}
       placeholder={placeholder}

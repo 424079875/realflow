@@ -55,7 +55,7 @@ const Layout = () => {
           <Header showAside={showAside} asidePadding={asidePadding} changeAside={changeAside} />
         )}
         <div
-          className={classNames("h-full overflow-hidden bg-global-bg", showHeader && "pt-[72px]")}
+          className={classNames("h-full overflow-hidden bg-global-bg", showHeader && "pt-[60px]")}
         >
           <Outlet />
         </div>

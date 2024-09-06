@@ -1,9 +1,9 @@
 import {uploadIPFS} from "@/utils/upload-ipfs";
 import Upload from "../../components/library/Upload";
-import {HiOutlinePencil} from "react-icons/hi";
+import {CreateUpload, CreateUploadDark} from "@/utils/constants/assets";
 import Loading from "../../components/library/Loading";
-import {useState} from "react";
-import classNames from "classnames";
+import {useMemo, useState} from "react";
+import useTheme from "@/Hook/common/useTheme";
 interface IUploadBox {
   imageUrl: string;
   prevent?: boolean;
@@ -12,6 +12,10 @@ interface IUploadBox {
 const UploadBox = (props: IUploadBox) => {
   const {imageUrl, onSuccess, prevent = false} = props;
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const {theme} = useTheme();
+  const createUpload = useMemo(() => {
+    return theme === "dark" ? CreateUploadDark : CreateUpload;
+  }, [theme]);
   const onUpload = async (file: File | FileList) => {
     //console.log(file);
     setIsLoading(true);
@@ -21,27 +25,22 @@ const UploadBox = (props: IUploadBox) => {
     setIsLoading(false);
   };
   return (
-    <div className={`relative w-full h-full bg-border-color group cursor-pointer overflow-hidden`}>
+    <div className={`relative w-full h-full group cursor-pointer overflow-hidden `}>
       <Upload handleUpload={onUpload} prevent={prevent} loading={isLoading}>
-        {imageUrl && (
+        {imageUrl ? (
           <img
             src={imageUrl}
             className={`w-full h-full object-cover ${!prevent && "group-hover:opacity-80"}`}
           />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <img src={createUpload} className="w-9 h-9 text-white" />
+          </div>
         )}
       </Upload>
-      {isLoading ? (
+      {isLoading && (
         <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <Loading />
-        </span>
-      ) : (
-        <span
-          className={classNames(
-            "hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-text-color",
-            !prevent && "group-hover:block",
-          )}
-        >
-          <HiOutlinePencil size={20} />
         </span>
       )}
     </div>
