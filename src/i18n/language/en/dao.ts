@@ -7,6 +7,7 @@ export default {
   close: "CLOSED PROPOSALS",
   proposalsTitle: "PROPOSALS",
   treasury: "TREASURY",
+  treasuryAddress: "Treasury Address",
   tokens: "TOKENS",
   nfts: "NFTS",
   empty: "There are no proposals here.",
@@ -15,6 +16,7 @@ export default {
   openZeppelin: "OpenZeppelin Votes",
   timelock: "Timelock",
   vote: "votes",
+  transfer: "Transfer",
   proposals: {
     statusDescription: "Proposal Status",
     status: {

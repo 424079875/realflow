@@ -7,6 +7,7 @@ export default {
   close: "已经结束的提案",
   proposalsTitle: "提案",
   treasury: "国库",
+  treasuryAddress: "国库地址",
   tokens: "代币",
   nfts: "NFTS",
   empty: "这里没有提案。",
@@ -15,6 +16,7 @@ export default {
   openZeppelin: "OpenZeppelin 投票",
   timelock: "时间锁",
   vote: "票",
+  transfer: "转账",
   proposals: {
     statusDescription: "提案状态",
     status: {

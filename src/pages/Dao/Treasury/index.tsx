@@ -1,12 +1,10 @@
 import CopyButton from "@/components/Button/CopyButton";
 import SendButton from "@/components/Button/SendButton";
-import Tab from "@/components/library/Tab";
-import ListItem from "@/feature/Modal/ListItem";
-import formateAddress from "@/utils/formate/formateAddress";
 import TokenTab from "./TokenTab";
 import useDaoBaseInfo from "../hook/useDaoBaseInfo";
 import Loading from "@/components/library/Loading";
-import {getAddressAvatar} from "@/utils/getAvatar";
+import StepBox from "@/pages/Create/components/body/StepBox";
+import {t} from "i18next";
 
 const Treasury = () => {
   const {loading, overview} = useDaoBaseInfo();
@@ -18,25 +16,37 @@ const Treasury = () => {
     );
   }
   return (
-    <div>
-      <div className="flex items-center justify-end p-6 gap-2">
-        <CopyButton text={overview?.timelock?.id} />
-        <SendButton />
-      </div>
-      <Tab tab="dao.treasury">
-        <div className="py-4 px-6">
-          <ListItem
-            className="border-b pb-4"
+    <div className="flex-1">
+      <StepBox title="dao.aside.treasury">
+        {/* <div className="flex items-center justify-end p-6 gap-2">
+          <CopyButton text={overview?.timelock?.id} />
+          <SendButton />
+        </div> */}
+        <div className="mt-6 mb-5 p-5 bg-nav-bg rounded-xl flex items-center justify-between">
+          <div>
+            <div className="font-semibold">{t("dao.treasuryAddress")}</div>
+            <div className="flex items-center">
+              {overview?.timelock?.id}{" "}
+              <CopyButton
+                text={overview?.timelock?.id}
+                className="border-none !w-8 !h-8 !bg-transparent hover:!text-primary-color"
+              />
+            </div>
+          </div>
+          <div>
+            <SendButton />
+          </div>
+          {/* <ListItem
+            className="bg-nav-bg pb-4"
             avatar={getAddressAvatar(overview?.timelock?.id)}
             label={formateAddress(overview?.timelock?.id)}
             desc={formateAddress(overview?.timelock?.id)}
             value={overview?.timelock?.id}
           >
-            {/* <span className=" text-xl text-text-color">$0</span> */}
-          </ListItem>
+          </ListItem> */}
         </div>
-      </Tab>
-      <TokenTab timelockAddress={overview?.timelock?.id} />
+        <TokenTab timelockAddress={overview?.timelock?.id} />
+      </StepBox>
     </div>
   );
 };

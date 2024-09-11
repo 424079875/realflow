@@ -3,17 +3,19 @@ import {useTranslation} from "react-i18next";
 import ToolTip from "../library/ToolTip";
 import {HiOutlineDuplicate} from "react-icons/hi";
 import copy from "@/utils/copy";
-interface ICopyButton {
+import {AnchorHTMLAttributes} from "react";
+interface ICopyButton extends AnchorHTMLAttributes<HTMLDivElement> {
   text: string;
 }
-const CopyButton = ({text}: ICopyButton) => {
+const CopyButton = (props: ICopyButton) => {
   const {t} = useTranslation();
+  const {text, className = ""} = props;
   const copyText = () => {
     copy(text);
   };
   return (
     <ToolTip anchor=".copy_address" content={t("common.copyAddress")}>
-      <Button buttonType="circle" className="copy_address" onClick={copyText}>
+      <Button buttonType="circle" className={`copy_address ${className}`} onClick={copyText}>
         <span className="flex items-center justify-center">
           <HiOutlineDuplicate size={20} />
         </span>
