@@ -11,11 +11,8 @@ export const formattedTime = (time: string, format?: string) => {
   const givenTime = dayjs(time, {format: "YYYY-MM-DD HH:mm"});
   return givenTime.format(format ?? "YYYY-MM-DD HH:mm");
 };
-export const formattedTimeDiff = (time: string, format?: string) => {
+export const formattedTimeDiff = (time: string) => {
   const givenTime = dayjs(time, {format: "YYYY-MM-DD HH:mm"});
-  if (format) {
-    return givenTime.format(format);
-  }
   const currentTime = dayjs();
   const diffMinutes = currentTime.diff(givenTime, "minute");
   const diffHours = currentTime.diff(givenTime, "hour");
