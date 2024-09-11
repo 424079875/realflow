@@ -4,11 +4,9 @@ import Aside from "./components/Aside";
 // import {setCurrentStep} from "@/store/module/create";
 import {useMemo} from "react";
 import Profile from "./components/body/Profile";
-import Network from "./components/body/Network";
 import Strategies from "./components/body/Strategies";
 // import Auths from "./components/body/Auths";
 import Proposal from "./components/body/Proposal";
-import Executions from "./components/body/Executions";
 import Voting from "./components/body/Voting";
 import Controller from "./components/body/Controller";
 import StepBox from "./components/body/StepBox";
@@ -20,7 +18,7 @@ export interface IStep {
 }
 const stepList: IStep[] = [
   {title: "create.profile.title", label: "create.profile.label"},
-  {title: "create.network.title", label: "create.network.label"},
+  // {title: "create.network.title", label: "create.network.label"},
   {
     title: "create.strategies.title",
     label: "create.strategies.label",
@@ -28,17 +26,17 @@ const stepList: IStep[] = [
   },
   // {title: "create.auths.title", label: "create.auths.label", desc: "create.auths.desc"},
   {title: "create.proposal.title", label: "create.proposal.label", desc: "create.proposal.desc"},
-  {title: "create.execution.title", label: "create.execution.label", desc: "create.execution.desc"},
+  // {title: "create.execution.title", label: "create.execution.label", desc: "create.execution.desc"},
   {title: "create.voting.title", label: "create.voting.label"},
   {title: "create.controller.title", label: "create.controller.label"},
 ];
 const stepCompoents = [
   <Profile />,
-  <Network />,
+  // <Network />,
   <Strategies />,
   // <Auths />,
   <Proposal />,
-  <Executions />,
+  // <Executions />,
   <Voting />,
   <Controller />,
 ];
@@ -56,11 +54,14 @@ const Create = () => {
     <div className="sm:max-w-screen-sm md:max-w-screen-md sm:mx-auto px-6">
       <div className="w-full flex gap-8">
         {isCreading ? (
-          <Creading />
+          <StepBox title="create.creating.title" desc="create.creating.tips">
+            <Creading />
+          </StepBox>
         ) : (
           <>
             <Aside stepList={stepList} />
             <StepBox title={currentStepInfo.title} desc={currentStepInfo.desc}>
+              <div className="mb-6"></div>
               {currentPage}
             </StepBox>
           </>

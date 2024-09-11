@@ -33,8 +33,8 @@ const Voting = () => {
     return !errors.delay && !errors.minDuration && !isRangeError;
   }, [errors, isRangeError]);
 
-  const changeValue = (type: IType, e: React.FocusEvent<HTMLInputElement>) => {
-    //console.log(type, e.target.value);
+  const changeValue = (type: IType, e: React.ChangeEvent<HTMLInputElement>) => {
+    console.log(type, e.target.value);
     const value = e.target.value;
     const isNumber = checkNumber(value);
     setErrors({...errors, [type]: !isNumber});
@@ -57,7 +57,7 @@ const Voting = () => {
         label={t("create.voting.delay")}
         errorMsg={errorMessage}
       >
-        <Input defaultValue={votings.delay} onBlurCapture={(e) => changeValue("delay", e)} />
+        <Input defaultValue={votings.delay} onChange={(e) => changeValue("delay", e)} />
       </FormItem>
       {!errors["delay"] && votings.delay && (
         <div className="pb-4 pt-1 text-sm">
@@ -94,10 +94,7 @@ const Voting = () => {
         label={t("create.voting.maxDuration")}
         errorMsg={isRangeError ? rangeErrorMessage : errorMessage}
       >
-        <Input
-          defaultValue={votings.maxDuration}
-          onBlurCapture={(e) => changeValue("maxDuration", e)}
-        />
+        <Input defaultValue={votings.maxDuration} onChange={(e) => changeValue("maxDuration", e)} />
       </FormItem>
       {!errors["maxDuration"] && votings.maxDuration && (
         <div className="pb-4 pt-1 text-sm">

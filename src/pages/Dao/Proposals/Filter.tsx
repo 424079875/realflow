@@ -2,7 +2,6 @@ import {Popover, Transition} from "@headlessui/react";
 import {Fragment, useEffect, useState} from "react";
 import FilterItem, {IFilteItem} from "./FilterItem";
 import {IStatus} from "@/type/proposals";
-import {useTranslation} from "react-i18next";
 const statusList: IFilteItem[] = [
   {
     label: "dao.proposals.status.any",
@@ -27,7 +26,6 @@ interface IFilter {
   changeStatua: (status: IStatus) => void;
 }
 export default function Filter({status, changeStatua}: IFilter) {
-  const {t} = useTranslation();
   const [currentStatus, setCurrentStatus] = useState<IFilteItem>(statusList[0]);
   useEffect(() => {
     console.log("Filter", status);
@@ -38,17 +36,16 @@ export default function Filter({status, changeStatua}: IFilter) {
   const changeStatus = (item: IFilteItem) => {
     setCurrentStatus(item);
     console.log("item.value", item.value);
-    changeStatua(item.value);
+    changeStatua(item.value!);
   };
   return (
     <div className="w-full max-w-fit">
       <Popover className="relative">
         {() => (
           <>
-            <span className="btnDescription">{t("dao.proposals.statusDescription")}</span>
             <Popover.Button className="outline-none">
-              <div className="flex items-center justify-center border rounded-full px-4 py-1.5">
-                <FilterItem label={currentStatus.label} value={currentStatus.value} />
+              <div className="flex items-center justify-center pr-4 py-1.5">
+                <FilterItem label={currentStatus.label} />
               </div>
             </Popover.Button>
             <Transition

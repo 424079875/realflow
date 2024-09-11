@@ -16,9 +16,7 @@ const Creading = () => {
   }, []);
   return (
     <div>
-      <h1 className=" text-text-color text-3xl">{t("create.creating.title")}</h1>
-      <p className=" text-sm block pt-2">{t("create.creating.tips")}</p>
-      <div className="pt-4 flex flex-col gap-4">
+      <div className="pt-4 pl-1.5 flex flex-col gap-4">
         {creatingStep.map((item) => {
           return (
             <div key={item.id} className="flex items-center gap-6">

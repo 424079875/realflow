@@ -36,8 +36,10 @@ const ProposalList = (props: IProposalaList) => {
             id={item.id}
             key={item.id}
             title={item.metadataInfo.title}
+            content={item.metadataInfo.content}
             avatar={getAddressAvatar(item.proposer.id)}
             address={item.proposer.id}
+            status={item.status}
             time={timeStampToDate(item.createTimestamp)}
             isShowButton={
               item.isShowButton && item.status === "1" && parseFloat(voteCount || "0") > 0

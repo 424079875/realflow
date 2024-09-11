@@ -14,7 +14,7 @@ const LinkItem = (props: ILinkItem) => {
   const {t} = useTranslation();
   const dispatch = useAppDispatch();
   const {pathname} = useLocation();
-  const {icon, name, path} = props;
+  const {name, path} = props;
   const isPc = useMediaQuery("(min-width: 1012px)");
   const isActive = useMemo(() => {
     return pathname === path;
@@ -27,11 +27,11 @@ const LinkItem = (props: ILinkItem) => {
       to={path}
       onClick={changeRouter}
       className={classNames(
-        "flex items-center px-6 py-2 space-x-2",
-        isActive ? "text-text-color" : "text-secourd-text-color",
+        "flex items-center py-3 space-x-3",
+        isActive ? "font-medium" : "font-normal",
       )}
     >
-      {icon}
+      <div className={classNames("trapezoid", !isActive ? "!bg-transparent" : "")}></div>
       <span>{t(name)}</span>
     </Link>
   );

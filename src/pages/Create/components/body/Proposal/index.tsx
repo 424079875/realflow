@@ -7,6 +7,11 @@ import FormButton from "../../Form/FormButton";
 import useIsNext from "@/pages/Create/hook/useIsNext";
 import checkNumber from "@/utils/checkNumber";
 import {useRef, useState} from "react";
+import TimeLock from "../TimeLockInput";
+import {setExecutionItem} from "@/store/module/create";
+
+const minQuorum = import.meta.env.VITE_MIN_QUORUM;
+
 const minThreshold = import.meta.env.VITE_MIN_THRESHOLD;
 
 const Proposal = () => {
@@ -26,7 +31,7 @@ const Proposal = () => {
     const valueInt = parseInt(value);
     if (!isNumber) {
       errorTemp = !isNumber;
-      errorMsgTemp = "common.vaildNumber";
+      errorMsgTemp = t("common.vaildNumber");
     }
     if (valueInt < minThreshold) {
       errorTemp = true;
@@ -41,6 +46,33 @@ const Proposal = () => {
     setErrorMsg(errorMsgTemp);
     !errorTemp && dispatch(setProposal(valueInt));
   };
+
+  const [quorumError, setQuorumError] = useState<boolean>(false);
+  const [quorumErrorMsg, setQuorumErrorMsg] = useState<string>("");
+  const quorum = useAppSelector((state) => state.create.execution.quorum);
+  const {executionIsNext} = useIsNext();
+
+  const changQuorum = (e: React.FocusEvent<HTMLInputElement>) => {
+    let errorTemp = false;
+    let errorMsgTemp = "";
+    const value = e.target.value;
+    //console.log(value);
+    const isNumber = checkNumber(value);
+    const valueInt = parseInt(value);
+    if (!isNumber) {
+      errorTemp = !isNumber;
+      errorMsgTemp = "common.vaildNumber";
+    }
+    if (valueInt < minQuorum) {
+      errorTemp = true;
+      errorMsgTemp = t("common.quorumMin", {
+        minQuorum: minQuorum,
+      });
+    }
+    setQuorumError(errorTemp);
+    setQuorumErrorMsg(errorMsgTemp);
+    dispatch(setExecutionItem({quorum: e.target.value}));
+  };
   return (
     <div>
       <FormItem
@@ -53,10 +85,23 @@ const Proposal = () => {
         <Input
           defaultValue={proposal === 0 ? "" : proposal.toString()}
           placeholder="1"
-          onBlurCapture={changeProposal}
+          onChange={changeProposal}
         />
       </FormItem>
-      <FormButton isNext={proposalIsNext} />
+      <FormItem
+        label={t("create.execution.quorum")}
+        isRequire
+        error={quorumError}
+        errorMsg={quorumErrorMsg}
+      >
+        <Input defaultValue={quorum} placeholder="1" onChange={changQuorum} />
+      </FormItem>
+      <TimeLock />
+      <FormButton
+        classNmae="mt-14"
+        isNext={proposalIsNext && executionIsNext}
+        disabled={!proposalIsNext || !executionIsNext}
+      />
     </div>
   );
 };

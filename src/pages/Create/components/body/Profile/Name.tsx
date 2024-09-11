@@ -13,7 +13,7 @@ const ProfileName = () => {
   };
   return (
     <FormItem label="create.profile.name" isRequire>
-      <Input placeholder="DAO name" defaultValue={name} onBlurCapture={changeName} />
+      <Input placeholder="DAO name" defaultValue={name} onChange={changeName} />
     </FormItem>
   );
 };

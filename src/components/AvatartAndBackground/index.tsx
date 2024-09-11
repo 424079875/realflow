@@ -2,7 +2,7 @@ import AvatarUpload from "@/feature/Upload/AvatarUpload";
 import classNames from "classnames";
 import {AnchorHTMLAttributes} from "react";
 interface IAvatarAndBackground extends AnchorHTMLAttributes<HTMLDivElement> {
-  background: string;
+  background?: string;
   avatar: string;
   bannerHeight?: string;
   avatarBotton?: string;

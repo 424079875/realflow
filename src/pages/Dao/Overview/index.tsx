@@ -29,7 +29,7 @@ const Overview = () => {
     );
   }
   return (
-    <div>
+    <div className="flex-1">
       <div className="relative">
         <AvatartAndBackground
           className="!mb-8"

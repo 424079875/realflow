@@ -49,7 +49,8 @@ const FormButton = (props: IFormButton) => {
   return (
     <Button
       className={classNames(
-        "w-[152px] h-[56px] rounded-xl bg-primary-color border-none text-white",
+        "min-w-[152px] h-[56px] rounded-xl bg-primary-color border-none text-white",
+        !isNext ? "!bg-btn-disabled-color hover:!bg-btn-disabled-color" : "",
         classNmae,
       )}
       disabled={disabled}

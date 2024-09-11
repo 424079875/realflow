@@ -2,7 +2,7 @@ import Button from "@/components/library/Button";
 import ToolTip from "@/components/library/ToolTip";
 import {useAppDispatch} from "@/store/hook";
 import {setTranstionList} from "@/store/module/proposals";
-import {HiOutlinePencilAlt} from "react-icons/hi";
+import {IoIosAdd} from "react-icons/io";
 import {useNavigate, useParams} from "react-router-dom";
 
 const CreateButton = () => {
@@ -20,9 +20,13 @@ const CreateButton = () => {
       content={"dao.newProposals"}
       anchor=".create_proposals"
     >
-      <Button buttonType="circle" className="create_proposals" onClick={openCreateProposals}>
+      <Button
+        className="create_proposals h-[52px] border-primary-color rounded-xl text-primary-color"
+        onClick={openCreateProposals}
+      >
         <span className="flex items-center justify-center">
-          <HiOutlinePencilAlt size={20} />
+          <IoIosAdd size={20} />
+          <span>New proposal</span>
         </span>
       </Button>
     </ToolTip>

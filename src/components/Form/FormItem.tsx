@@ -2,7 +2,7 @@ import classNames from "classnames";
 import {PropsWithChildren} from "react";
 import {useTranslation} from "react-i18next";
 interface IFormItem {
-  label: string;
+  label?: string;
   isRequire?: boolean;
   className?: string;
   isTranslation?: boolean;
@@ -22,13 +22,8 @@ const FormItem = (props: PropsWithChildren<IFormItem>) => {
   } = props;
   return (
     <div className={classNames("mb-6 flex-1", className)}>
-      <p className="text-[12px] mb-2">{`${t(label)} ${isRequire ? "*" : ""}`}</p>
-      <div
-        className={classNames(
-          "relative border border-nav-bg",
-          error ? " border-border-error text-error" : "",
-        )}
-      >
+      {label && <p className="text-[12px]">{`${t(label)} ${isRequire ? "*" : ""}`}</p>}
+      <div className={classNames("relative mt-2", error ? " border-border-error text-error" : "")}>
         {children}
       </div>
       {error && (

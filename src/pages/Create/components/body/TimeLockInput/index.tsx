@@ -19,43 +19,35 @@ const TimeLock = () => {
   }, [errorMsg]);
   return (
     <div>
-      <span className={error ? " text-error" : ""}>{t("create.execution.timelockDelay")}</span>
-      <div
-        className={classNames(
-          "flex border bg-border-color rounded-lg mt-1",
-          error ? " border-border-error text-error" : "",
-        )}
-      >
-        <div className={error ? "border-r border-border-error" : ""}>
-          <FormItem className="!mb-0" label={t("create.execution.days")}>
-            <Input
-              placeholder="0"
-              defaultValue={timeDay}
-              // onBlurCapture={() => checkTime()}
-              onChange={(e) => changeTime("timeDay", e.target.value)}
-            />
-          </FormItem>
-        </div>
-        <div className={error ? "border-r border-border-error" : ""}>
-          <FormItem className="!mb-0" label={t("create.execution.hours")}>
-            <Input
-              placeholder="0"
-              defaultValue={timeHours}
-              // onBlurCapture={() => checkTime()}
-              onChange={(e) => changeTime("timeHours", e.target.value)}
-            />
-          </FormItem>
-        </div>
-        <div>
-          <FormItem className="!mb-0" label={t("create.execution.min")}>
-            <Input
-              placeholder="0"
-              defaultValue={timeMin}
-              // onBlurCapture={() => checkTime()}
-              onChange={(e) => changeTime("timeMin", e.target.value)}
-            />
-          </FormItem>
-        </div>
+      <span className={`text-xs`}>{t("create.execution.timelockDelay")} *</span>
+      <div className={classNames("flex mt-1")}>
+        <FormItem className="!mb-0 mr-3">
+          <Input
+            placeholder="0"
+            defaultValue={timeDay}
+            error={error}
+            unit={t("create.execution.days")}
+            onChange={(e) => changeTime("timeDay", e.target.value)}
+          />
+        </FormItem>
+        <FormItem className="!mb-0 mr-3">
+          <Input
+            placeholder="0"
+            defaultValue={timeHours}
+            error={error}
+            unit={t("create.execution.hours")}
+            onChange={(e) => changeTime("timeHours", e.target.value)}
+          />
+        </FormItem>
+        <FormItem className="!mb-0">
+          <Input
+            placeholder="0"
+            defaultValue={timeMin}
+            error={error}
+            unit={t("create.execution.min")}
+            onChange={(e) => changeTime("timeMin", e.target.value)}
+          />
+        </FormItem>
       </div>
       {error && <span className="block pt-1 text-error">{t(errorMsg)}</span>}
     </div>

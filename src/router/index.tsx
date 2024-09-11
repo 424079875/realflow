@@ -35,12 +35,12 @@ const MyRoute: FC = () => {
           children: [
             {
               path: "/:id",
-              component: lazy(() => import("@/pages/Dao/Overview")),
-            },
-            {
-              path: "/:id/proposals",
               component: lazy(() => import("@/pages/Dao/Proposals")),
             },
+            // {
+            //   path: "/:id/proposals",
+            //   component: lazy(() => import("@/pages/Dao/Proposals")),
+            // },
             {
               path: "/:id/treasury",
               component: lazy(() => import("@/pages/Dao/Treasury")),

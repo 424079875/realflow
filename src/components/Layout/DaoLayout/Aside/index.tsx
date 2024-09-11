@@ -1,26 +1,39 @@
-import {useMemo} from "react";
-import {HiOutlineCash, HiOutlineCog, HiOutlineGlobeAlt, HiOutlineNewspaper} from "react-icons/hi";
+import {useMemo, useState, useEffect} from "react";
+import {HiOutlineCash, HiOutlineCog, HiOutlineGlobeAlt} from "react-icons/hi";
 import {useParams} from "react-router-dom";
 import LinkItem from "./LinkItem";
 import {useAppSelector} from "@/store/hook";
 import {useMediaQuery} from "usehooks-ts";
 import classNames from "classnames";
+import {IExplore} from "@/type/explore";
+import useOverview from "@/pages/Dao/hook/useOverview";
+import Avatar from "@/components/library/Avatar";
+import Button from "@/components/library/Button";
+
 const Aside = () => {
   const params = useParams();
   const showAside = useAppSelector((state) => state.common.showAside);
   const isPc = useMediaQuery("(min-width: 1012px)");
+  const {overview, loading} = useOverview();
+  const [daoInfo, setDaoInfo] = useState<IExplore>({} as IExplore);
+  useEffect(() => {
+    if (!loading && overview) {
+      //console.log("overview", overview);
+      setDaoInfo(overview);
+    }
+  }, [loading, overview]);
   const asideList = useMemo(() => {
     return [
       {
         icon: <HiOutlineGlobeAlt size={20} />,
-        name: "dao.aside.overview",
+        name: "dao.aside.proposals",
         path: `/${params.id}`,
       },
-      {
-        icon: <HiOutlineNewspaper size={20} />,
-        name: "dao.aside.proposals",
-        path: `/${params.id}/proposals`,
-      },
+      // {
+      //   icon: <HiOutlineNewspaper size={20} />,
+      //   name: "dao.aside.proposals",
+      //   path: `/${params.id}/proposals`,
+      // },
       {
         icon: <HiOutlineCash size={20} />,
         name: "dao.aside.treasury",
@@ -36,11 +49,27 @@ const Aside = () => {
   return (
     <div
       className={classNames(
-        "fixed z-[21] left-[72px] top-0 bottom-0 bg-global-bg overflow-hidden",
-        showAside || isPc ? "w-[240px] border-r width_transtion" : "w-0",
+        "bg-nav-bg rounded-xl overflow-hidden mt-5 mr-5",
+        showAside || isPc ? "w-[200px] h-[450px] width_transtion shadow-cardShow" : "w-0",
       )}
     >
-      <span className=" block h-[72px] border-b" />
+      <div className="p-5 border-b">
+        <div className="flex items-center mb-4">
+          <Avatar
+            width={46}
+            height={46}
+            image={daoInfo?.metadata?.avatar}
+            className="!rounded-full overflow-hidden !shadow-none"
+          />
+          <div className="ml-3">
+            <p className="text-base font-medium">{daoInfo?.metadata?.name}</p>
+            <p className="text-xs font-normal">149K成员</p>
+          </div>
+        </div>
+        <Button className="!h-[30px] min-w-[75px] border bg-transparent text-xs float-none">
+          加入
+        </Button>
+      </div>
       <div className="py-6">
         {asideList.map((item) => (
           <LinkItem key={item.path} {...item} />

@@ -25,7 +25,7 @@ export default {
         modal: "438px",
       },
       boxShadow: {
-        cardShow: "10px 10px 30px 0px rgba(0, 0, 0, 0.10)",
+        cardShow: "0px 2px 16px 0px rgba(119,139,255,0.06)",
         homeTipShow: "0px 4px 10px 0px rgba(0, 0, 0, 0.10)",
       },
       colors: {
@@ -45,6 +45,7 @@ export default {
         "tips-bg-color": "var(--tips-color)",
         "tips-icon-color": "var(--tips-icon-color)",
         "tips-text-color": "#FF6161",
+        "btn-disabled-color": "var(--btn-disabled-color)",
       },
       borderColor: {
         "border-link": "var(--link-color)",

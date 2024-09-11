@@ -16,6 +16,7 @@
   --media-color: #606060;
   --tips-color: #ffffff;
   --tips-icon-color: #ffffff;
+  --btn-disabled-color: rgba(119, 139, 255, 0.4);
   /* --hover-bg: #f1f5f9; */
 }
 .dark {
@@ -33,6 +34,7 @@
   --media-color: #505050;
   --tips-color: #393939;
   --tips-icon-color: #252525;
+  --btn-disabled-color: rgba(119, 139, 255, 0.4);
   /* --hover-bg: #333236; */
 }
 
@@ -100,7 +102,13 @@ input {
   font-weight: 700;
   line-height: 1.1em;
 }
-
+.trapezoid {
+  width: 3px;
+  height: 24px;
+  background: var(--primary-color);
+  border-radius: 3px;
+  clip-path: polygon(0% 0%, 100% 15%, 100% 85%, 0% 100%);
+}
 @font-face {
   font-family: Space Mono;
   font-style: normal;
