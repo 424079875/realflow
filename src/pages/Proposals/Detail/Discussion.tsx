@@ -1,7 +1,6 @@
 import getUrlmetadata, {IUrlMetadata} from "@/utils/getUrlmetadata";
 import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {HiOutlineChatAlt} from "react-icons/hi";
 interface IDiscussion {
   url: string;
 }
@@ -27,11 +26,11 @@ const Discussion = ({url}: IDiscussion) => {
   }
   return (
     <div>
-      <div className="flex items-center gap-2 text-text-color pb-4">
-        <HiOutlineChatAlt size={20} />
-        <span>{t("proposals.discussion")}</span>
-      </div>
-      <a href={url} target="_bank" className="flex items-center gap-6 p-6 mb-5 border rounded-lg">
+      <h3 className="mb-4 text-[16px] leading-[1.3em] flex items-center relative overflow-hidden">
+        <div className="bg-primary-color w-1.5 h-1.5 rounded-full ml-[-3px] absolute"></div>
+        <span className="px-5">{t("proposals.discussion")}</span>
+      </h3>
+      <a href={url} target="_bank" className="flex items-center gap-6 p-4 mx-5 border rounded-lg">
         <img
           width={32}
           height={32}

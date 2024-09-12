@@ -16,19 +16,22 @@ const VoteCount = (props: IVoteCount) => {
     return isInteger ? count : Number(count).toFixed(0);
   }, [count]);
   return (
-    <div>
-      <h2 className="pb-3 pt-3 text-sm tracking-wider">{t("proposals.votePower")}</h2>
+    <div className="bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5">
+      <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.info")}</h2>
       {loading ? (
         <Loading />
       ) : (
         <>
-          <span className="text-text-color text-lg">
-            {addThousandSeparator(vote)} {symbol}
-          </span>
-          <br></br>
-          <span className="text-text-color-gray text-sm">
-            {t("proposals.snapshotAt")} {blockNumber}
-          </span>
+          <div className="flex justify-between items-center mb-3">
+            <span>{t("proposals.votePower")}</span>
+            <span className="text-text-color font-semibold">
+              {addThousandSeparator(vote)} {symbol}
+            </span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span>{t("proposals.snapshotAt")}</span>
+            <span className="text-text-color font-semibold">{blockNumber}</span>
+          </div>
         </>
       )}
     </div>

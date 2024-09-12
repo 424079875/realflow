@@ -1,14 +1,28 @@
 import MarkdownRead from "@/components/Markdwon/MarkdownRead";
+import formateAddress from "@/utils/formate/formateAddress";
+import {t} from "i18next";
 interface IProposalsContext {
   title: string;
+  address: string;
   content: string;
 }
 const ProposalsContext = (props: IProposalsContext) => {
-  const {title, content} = props;
+  const {title, content, address} = props;
   return (
-    <div className="pt-5 pb-10 w-full overflow-auto">
-      <h1 className="mb-6 text-[34px] leading-[1.3em]">{title}</h1>
-      <MarkdownRead markdown={content} />
+    <div className=" pb-6 w-full overflow-auto">
+      <h3 className="mb-2 px-5 text-[16px] leading-[1.3em]">{title}</h3>
+      <div className="mb-6 px-5 text-sm text-heading ">
+        <span>
+          {t("setting.address")}: {formateAddress(address)}
+        </span>
+      </div>
+      <h3 className="mb-2 text-[16px] leading-[1.3em] flex items-center relative">
+        <div className="bg-primary-color w-1.5 h-1.5 rounded-full ml-[-3px] absolute"></div>
+        <span className="px-5">{t("create.profile.about")}</span>
+      </h3>
+      <div className="px-5">
+        <MarkdownRead markdown={content} />
+      </div>
     </div>
   );
 };

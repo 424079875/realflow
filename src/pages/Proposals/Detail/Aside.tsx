@@ -31,7 +31,7 @@ const Aside = (props: IAside) => {
     );
   }, [detail]);
   return (
-    <div className="static md:fixed md:top-[72px] md:right-0 w-full md:h-screen md:max-w-[340px] p-6 md:border-l">
+    <div className="w-full h-auto ">
       <VoteCount
         count={voteCount}
         symbol={symbol}

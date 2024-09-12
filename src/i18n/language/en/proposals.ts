@@ -4,7 +4,7 @@ export default {
   closeVote: "Proposal voting window has ended",
   results: "VOTING RESULTS",
   votePower: "VOTING POWER",
-  snapshotAt: "snapshot at block:",
+  snapshotAt: "snapshot at block",
   voteSuccess: "The vote was successful",
   voteError: "The vote was failed.",
   voted: "You already voted.",
@@ -52,5 +52,9 @@ export default {
     cancel: "Cancel",
     queue: "Queue",
     eta: "TIME LOCK ENDING",
+    info: "Information",
+    yae: "YAE",
+    nay: "NAY",
+    abstain: "Abstain",
   },
 };

@@ -1,8 +1,5 @@
 import Discussion from "./Discussion";
-import {getAddressAvatar} from "@/utils/getAvatar";
-import ListItem from "@/feature/Modal/ListItem";
 import {formattedTimeDiff} from "@/utils/formate/formateDate";
-import formateAddress from "@/utils/formate/formateAddress";
 import ProposalsContext from "./Context";
 import Aside from "./Aside";
 import useDetail from "../hook/useDetail";
@@ -48,21 +45,25 @@ const ProposalsDetail = () => {
     );
   }
   return (
-    <div className="w-full px-6 py-4">
-      <div className="flex-1 md:mr-[340px]">
-        <ListItem
+    <div className="h-full max-w-[980px] flex justify-center overflow-hidden mx-auto p-5">
+      <div className="flex-1 md:mr-5">
+        {/* <ListItem
           className="border-b pb-4"
           avatar={getAddressAvatar(detail?.proposer?.id || "")}
           label={formateAddress(detail?.proposer?.id || "")}
           desc={`${t("common.proposalCreated")} ${createTs}${t("common.timeAgo")}`}
           value={detail?.proposer?.id || ""}
-        />
-        <div className="px-4 mx-auto pt-5 pb-4 max-w-[630px]">
-          <ProposalsContext
-            title={detail?.metadataInfo?.title || ""}
-            content={detail?.metadataInfo?.content || ""}
-          />
-          <Discussion url={detail?.metadataInfo?.discustion || ""} />
+        /> */}
+        <div className="px-4 mx-auto max-w-[640px]">
+          <div className="bg-nav-bg rounded-xl pt-6 pb-5 mb-5">
+            <ProposalsContext
+              title={detail?.metadataInfo?.title || ""}
+              address={detail?.proposer?.id || ""}
+              content={detail?.metadataInfo?.content || ""}
+            />
+            <Discussion url={detail?.metadataInfo?.discustion || ""} />
+          </div>
+
           <Execution
             loading={loading}
             targets={detail?.targets || []}

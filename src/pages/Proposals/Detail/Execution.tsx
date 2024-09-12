@@ -9,7 +9,6 @@ import {formatInput, formatValue} from "@/web3/methods/getContractMethods";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
 import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {HiOutlinePlay} from "react-icons/hi";
 import {formatEther} from "viem";
 interface IExecution {
   loading: boolean;
@@ -106,11 +105,8 @@ const Execution = (props: IExecution) => {
     setExecutions(list);
   };
   return (
-    <div>
-      <div className="flex items-center gap-2 text-text-color pb-4">
-        <HiOutlinePlay size={20} />
-        <span>{t("proposals.create.execution")}</span>
-      </div>
+    <div className="bg-nav-bg rounded-xl p-5">
+      <h3 className="pb-4">{t("proposals.create.execution")}</h3>
       <div className="flex flex-col gap-4">
         {executions?.map((item) => (
           <TranstionItem

@@ -4,7 +4,7 @@ export default {
   closeVote: "提案投票已结束",
   results: "投票结果",
   votePower: "投票权",
-  snapshotAt: "快照于区块:",
+  snapshotAt: "快照于区块",
   voteSuccess: "投票成功",
   voteError: "投票失败",
   voted: "你已经投过票了",
@@ -52,5 +52,9 @@ export default {
     cancel: "取消",
     queue: "序列",
     eta: "锁定结束时间",
+    info: "信息",
+    yae: "同意",
+    nay: "拒绝",
+    abstain: "弃权",
   },
 };
