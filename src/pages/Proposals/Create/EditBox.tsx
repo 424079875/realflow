@@ -37,7 +37,7 @@ const EditBox = (props: IEditBox) => {
     return currentTab === "write" ? (
       <MarkdownEdit defaultValue={markdown} onChangeMarkdown={onChangeMarkdown} />
     ) : (
-      <div className="border rounded-lg h-full min-h-[300px] py-2 px-4">
+      <div className="border rounded-lg  bg-nav-bg h-full min-h-[300px] py-2 px-4">
         <MarkdownRead markdown={markdown} />
       </div>
     );

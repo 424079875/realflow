@@ -23,24 +23,24 @@ const ProposalsItem = (props: IProposalsItem) => {
   })();
   const getStatus = (status: string) => {
     let text;
-    let color;
+    let bg;
     switch (status) {
       case "0":
         text = "dao.proposals.status.pending";
-        color = "#778BFF";
+        bg = "bg-[#778BFF]";
         break;
       case "1":
         text = "dao.proposals.status.active";
-        color = "#8571FF";
+        bg = "bg-[#8571FF]";
         break;
       default:
         text = "dao.proposals.status.close";
-        color = "#FF7777";
+        bg = "bg-[#FF7777]";
         break;
     }
     return {
       text,
-      color,
+      bg,
     };
   };
   return (
@@ -61,9 +61,9 @@ const ProposalsItem = (props: IProposalsItem) => {
         </span>
       </div>
       <div
-        className={`absolute right-0 top-0 px-3 py-2  text-xs rounded-tr-xl rounded-bl-xl text-white bg-[${
-          getStatus(status).color
-        }]`}
+        className={`absolute right-0 top-0 px-3 py-2  text-xs rounded-tr-xl rounded-bl-xl text-white ${
+          getStatus(status).bg
+        }`}
       >
         {t(getStatus(status).text)}
       </div>

@@ -11,7 +11,7 @@ const VotingItem = ({value, label, isReactNote = false}: IVotingItem) => {
   const {t} = useTranslation();
   return (
     <div className="pb-4">
-      <div>{t(label)}</div>
+      <div className="pb-1 text-xs">{t(label)}</div>
       <div className=" text-heading font-semibold">
         {isReactNote ? value : addThousandSeparator(value as string)}
       </div>

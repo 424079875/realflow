@@ -17,6 +17,7 @@ export default {
   timelock: "Timelock",
   vote: "votes",
   transfer: "Transfer",
+  member: "Member",
   proposals: {
     statusDescription: "Proposal Status",
     status: {
@@ -45,5 +46,6 @@ export default {
     proposals: "Proposals",
     treasury: "Treasury",
     settings: "Settings",
+    member: "Member",
   },
 };

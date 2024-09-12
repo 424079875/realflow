@@ -10,7 +10,7 @@ const Erc20TokenItem = (props: IErc20TokenItem) => {
   const {contractAddress, symbol, name, balance, hasSign = false} = props;
   return (
     <ListItem
-      className="border-b pb-4"
+      className="pb-4"
       avatar={getAddressAvatar(contractAddress)}
       label={symbol}
       desc={name}

@@ -10,7 +10,7 @@ interface IAddressItem {
 const AddressItem = ({label, address, openUrl, urlType}: IAddressItem) => {
   const {t} = useTranslation();
   return (
-    <div className="flex justify-between items-center pb-6 border-b text-heading">
+    <div className="flex justify-between items-center text-heading">
       <span className=" font-semibold">{t(label)}</span>
       <AvatarAddress
         showIcon

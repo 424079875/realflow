@@ -40,6 +40,11 @@ const Aside = () => {
         path: `/${params.id}/treasury`,
       },
       {
+        icon: <HiOutlineCash size={20} />,
+        name: "dao.aside.member",
+        path: `/${params.id}/member`,
+      },
+      {
         icon: <HiOutlineCog size={20} />,
         name: "dao.aside.settings",
         path: `/${params.id}/settings`,

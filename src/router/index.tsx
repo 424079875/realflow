@@ -46,6 +46,10 @@ const MyRoute: FC = () => {
               component: lazy(() => import("@/pages/Dao/Treasury")),
             },
             {
+              path: "/:id/member",
+              component: lazy(() => import("@/pages/Dao/Member")),
+            },
+            {
               path: "/:id/settings",
               component: lazy(() => import("@/pages/Dao/Settings")),
             },

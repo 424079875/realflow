@@ -21,10 +21,10 @@ const CreateButton = () => {
       anchor=".create_proposals"
     >
       <Button
-        className="create_proposals h-[52px] border-primary-color rounded-xl text-primary-color"
+        className="create_proposals h-[52px] border-primary-color rounded-xl !text-primary-color hover:!text-white"
         onClick={openCreateProposals}
       >
-        <span className="flex items-center justify-center">
+        <span className="flex items-center justify-center ">
           <IoIosAdd size={20} />
           <span>New proposal</span>
         </span>

@@ -90,7 +90,7 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
     contractCallModalRef.current?.open();
   };
   return (
-    <div>
+    <div className="bg-nav-bg p-5 rounded-xl">
       <h3>{t("proposals.create.execution")}</h3>
       <ExcutionItem
         icon={<HiOutlineChip size={20} />}

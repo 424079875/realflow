@@ -1,4 +1,3 @@
-import Tab from "@/components/library/Tab";
 import VotingItem from "./VotingItem";
 import AddressItem from "./AddressItem";
 import AvatarAddress from "@/components/AvatarAddress";
@@ -11,6 +10,7 @@ import {useMemo} from "react";
 import {useTranslation} from "react-i18next";
 import {convertSeconds} from "@/utils/formate/formateTime";
 import {addThousandSeparator} from "@/utils/formate/formateNumber";
+import StepBox from "@/pages/Create/components/body/StepBox";
 const Settings = () => {
   const {t} = useTranslation();
   const baseUrl = useEnvScanBaseUrl();
@@ -58,14 +58,12 @@ const Settings = () => {
     )}`;
   }, [t]);
   return (
-    <div>
-      <Tab tab="dao.setting.voting" sticky={false}>
-        <div className="px-6 py-4">
+    <div className="flex-1">
+      <StepBox title="dao.aside.treasury"></StepBox>
+      <div className="bg-nav-bg rounded-xl my-5 p-5">
+        <h3 className="pb-8">{t("dao.setting.voting")}</h3>
+        <div className="grid gap-4 grid-cols-2">
           <VotingItem isReactNote value={delay} label={"dao.setting.delay"} />
-          {/* <VotingItem
-            value={overview?.currentStrategy?.votingPeriod || "0"}
-            label={"create.voting.minDuration"}
-          /> */}
           <VotingItem isReactNote value={votingPeriod} label={"dao.setting.duration"} />
           <VotingItem isReactNote value={timeLockDelay} label={"dao.setting.timeLockDelay"} />
           <VotingItem value={gracrPeriod} label={"dao.setting.gracrPeriod"} />
@@ -86,18 +84,27 @@ const Settings = () => {
             label={"dao.setting.quorum"}
           />
         </div>
-      </Tab>
-      <Tab tab="dao.setting.controller">
-        <div className="px-6 py-4">
-          <AvatarAddress
-            showIcon
-            urlType="link"
-            openUrl={`${baseUrl}/address/${overview?.id}`}
-            avatar={getAddressAvatar(overview?.id)}
-            address={overview?.id}
-          />
-        </div>
-      </Tab>
+      </div>
+      <div className="bg-nav-bg rounded-xl my-5 p-5">
+        <h3 className="pb-4">{t("dao.setting.controller")}</h3>
+        <AvatarAddress
+          showIcon
+          urlType="link"
+          openUrl={`${baseUrl}/address/${overview?.id}`}
+          avatar={getAddressAvatar(overview?.id)}
+          address={overview?.id}
+        />
+      </div>
+
+      <div className="bg-nav-bg rounded-xl my-5 p-5">
+        <h3 className="pb-4">{t("dao.setting.validation")}</h3>
+        <AddressItem
+          label={"dao.voting"}
+          urlType="link"
+          openUrl={`${baseUrl}/address/${overview?.currentStrategy?.strategyAddr}`}
+          address={overview?.currentStrategy?.strategyAddr}
+        />
+      </div>
       {/* <Tab tab="dao.setting.auths">
         <div className="px-6 py-4">
           <AddressItem
@@ -106,36 +113,26 @@ const Settings = () => {
           />
         </div>
       </Tab> */}
-      <Tab tab="dao.setting.validation">
-        <div className="px-6 py-4">
-          <AddressItem
-            label={"dao.voting"}
-            urlType="link"
-            openUrl={`${baseUrl}/address/${overview?.currentStrategy?.strategyAddr}`}
-            address={overview?.currentStrategy?.strategyAddr}
-          />
-        </div>
-      </Tab>
-      <Tab tab="dao.setting.startegie">
-        <div className="px-6 py-4">
-          <AddressItem
-            label="dao.openZeppelin"
-            urlType="link"
-            openUrl={`${baseUrl}/address/${overview?.currentStrategy?.strategyReference}`}
-            address={overview?.currentStrategy?.strategyReference}
-          />
-        </div>
-      </Tab>
-      <Tab tab="dao.setting.excution">
-        <div className="px-6 py-4">
-          <AddressItem
-            label={"dao.timelock"}
-            urlType="link"
-            openUrl={`${baseUrl}/address/${overview?.timelock?.id}`}
-            address={overview?.timelock?.id}
-          />
-        </div>
-      </Tab>
+
+      <div className="bg-nav-bg rounded-xl my-5 p-5">
+        <h3 className="pb-4">{t("dao.setting.startegie")}</h3>
+        <AddressItem
+          label="dao.openZeppelin"
+          urlType="link"
+          openUrl={`${baseUrl}/address/${overview?.currentStrategy?.strategyReference}`}
+          address={overview?.currentStrategy?.strategyReference}
+        />
+      </div>
+
+      <div className="bg-nav-bg rounded-xl my-5 p-5">
+        <h3 className="pb-4">{t("dao.setting.excution")}</h3>
+        <AddressItem
+          label={"dao.timelock"}
+          urlType="link"
+          openUrl={`${baseUrl}/address/${overview?.timelock?.id}`}
+          address={overview?.timelock?.id}
+        />
+      </div>
     </div>
   );
 };

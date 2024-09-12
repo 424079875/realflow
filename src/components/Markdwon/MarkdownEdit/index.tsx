@@ -66,7 +66,7 @@ const MarkdownEdit = (props: IMarkdownEdit) => {
         minHeight: "300px",
         height: "100%",
       }}
-      markdownClass="markdown_editer !bg-border-color !text-text-color !p-4"
+      markdownClass="markdown_editer !bg-nav-color !text-text-color !p-4"
       view={{menu: true, md: true, html: false}}
       onChange={handleEditorChange}
       onImageUpload={onImageUpload}

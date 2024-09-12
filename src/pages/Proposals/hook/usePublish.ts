@@ -180,7 +180,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       });
       console.log("receipt", receipt);
       Message.success(t("proposals.create.createProposalsSuccess"));
-      navigate(`/${govnenorAddress}/proposals`);
+      navigate(`/${govnenorAddress}`);
     } catch (err) {
       console.log("err", err);
       errorMessage(err);
