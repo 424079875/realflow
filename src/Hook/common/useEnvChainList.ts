@@ -7,10 +7,10 @@ const useEnvChainList = () => {
   const env = useEnv();
   const dispatch = useAppDispatch();
   useEffect(() => {
-    dispatch(setNetwork(env === "prod" ? 20201022 : 123456));
+    dispatch(setNetwork(env === "prod" ? 20201022 : 20240727));
   }, [env, dispatch]);
   const envChainList = useMemo(() => {
-    return env === "prod" ? chainInfo["20201022"] : chainInfo["123456"];
+    return env === "prod" ? chainInfo["20201022"] : chainInfo["20240727"];
   }, [env]);
   return {
     envChainList: [envChainList],

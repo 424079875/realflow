@@ -20,7 +20,6 @@ const UploadBox = (props: IUploadBox) => {
     //console.log(file);
     setIsLoading(true);
     const res = await uploadIPFS(file as File);
-    //console.log(res);
     onSuccess && onSuccess(res);
     setIsLoading(false);
   };

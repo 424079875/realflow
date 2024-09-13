@@ -37,9 +37,20 @@ export const chainInfo = {
     rpc: "https://rpc.pegotest.net",
     multicall: "0x8DC273F3BBC8F50c96c44B744499A94d91853878", // TODO - 'Multicall3.sol' contract address
   },
+  "20240727": {
+    name: "Pandora Testnet",
+    chainId: 20240727,
+    icon: PegoIcon,
+    symbol: "PDA",
+    weth: "0xa1B5135e7c91fb0177Cb111096E44AE53a01d6d1", // TODO - Wrapped PDA (WPDA) contract address
+    scan: "https://scan-testnet.pandorachain.org",
+    rpc: "https://rpc-testnet.pandorachain.org",
+    multicall: "0x5ad4b3C9E8Bc2237A474E3A5A4842483BB4Ad73F", // TODO - 'Multicall3.sol' contract address
+  },
 };
 
 export const scanBaseUrl = {
   "20201022": "https://scan.pego.network",
   "123456": "https://scan.pegotest.net",
+  "20240727": "https://scan-testnet.pandorachain.org",
 };

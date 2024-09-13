@@ -2,7 +2,7 @@ import {ICreatingStepItem, IExecution, IProfile, IStrategies, IVotings} from "@/
 
 export const profileDefaultValue: IProfile = {
   name: "",
-  avatar: "https://cdn.stamp.fyi/space-sx/undefined?s=160",
+  avatar: "",
   background: "",
   about: "",
   website: "",

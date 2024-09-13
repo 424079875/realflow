@@ -52,3 +52,30 @@ export const pegoChain: Chain = {
   },
   testnet: false,
 };
+
+export const pandoraTestnetChain: Chain = {
+  id: 20240727,
+  name: "Pandora Testnet",
+  network: "Pandora Testnet",
+  // iconUrl: '	https://pioneer.etmscan.network/images/ETMP-1b80e103d94f4abdaa25463dc0d9702f.svg?vsn=d',
+  iconBackground: "#000",
+  nativeCurrency: {
+    name: "PDA",
+    symbol: "PDA",
+    decimals: 18,
+  },
+  rpcUrls: {
+    default: {
+      http: ["https://rpc-testnet.pandorachain.org"],
+      webSocket: undefined,
+    },
+    public: {
+      http: ["https://rpc-testnet.pandorachain.org"],
+      webSocket: undefined,
+    },
+  },
+  blockExplorers: {
+    default: {name: "pdaScan", url: "https://scan-testnet.pandorachain.org"},
+  },
+  testnet: true,
+};

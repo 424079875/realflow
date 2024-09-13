@@ -1,7 +1,7 @@
 import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCreat";
 import {chainInfo} from "@/utils/constants/global";
 const env = import.meta.env.VITE_ENV;
-const chain = env === "dev" ? chainInfo["123456"] : chainInfo["20201022"];
+const chain = env === "dev" ? chainInfo["20240727"] : chainInfo["20201022"];
 export const defaultSendToken: ISendTokenStore = {
   amout: "",
   defaultToken: chain.weth,

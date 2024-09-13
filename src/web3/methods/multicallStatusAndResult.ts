@@ -8,7 +8,7 @@ type IGovUser = {proposalId: string; userAddress: string}[];
 export type multicallResult = {state: any; getReceipt: any};
 const env = import.meta.env.VITE_ENV;
 export const multicallStatusAndResult = async (addressList: IGovUser, govAddress: string) => {
-  const chain = env === "prod" ? chainInfo["20201022"] : chainInfo["123456"];
+  const chain = env === "prod" ? chainInfo["20201022"] : chainInfo["20240727"];
   const provider = getEthersProvider();
   const multicall = new Multicall({
     ethersProvider: provider,

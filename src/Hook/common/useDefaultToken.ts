@@ -7,7 +7,7 @@ import {formateTwoDecimal} from "@/utils/formate/formateNumber";
 
 const useDefaultToken = (address: string) => {
   const env = useEnv();
-  const envChainInfo = env === "dev" ? chainInfo["123456"] : chainInfo["20201022"];
+  const envChainInfo = env === "dev" ? chainInfo["20240727"] : chainInfo["20201022"];
   const [info, setInfo] = useState<IListItem>({
     avatar: envChainInfo.icon,
     label: envChainInfo.symbol,

@@ -1,9 +1,7 @@
 import AddressModal, {IAddressModalRef} from "@/feature/Modal/AddressModal";
 import Input from "../../../library/Input";
-import {HiOutlineIdentification} from "react-icons/hi";
 import {useRef} from "react";
 import {IListItem} from "@/feature/Modal/ListItem";
-import Loading from "@/components/library/Loading";
 interface IModalInput {
   list: IListItem[];
   title: string;
@@ -21,17 +19,13 @@ const ModalInput = (props: IModalInput) => {
     title,
     placeholder,
     defaultValue,
-    loading = false,
     onInputBlurCapture,
     onInputChange,
     onSelect,
     onChange,
   } = props;
   const addressModalRef = useRef<IAddressModalRef>(null);
-  const openAddressModal = () => {
-    if (loading) return;
-    addressModalRef.current?.open();
-  };
+
   const handleSelect = (value: IListItem) => {
     onSelect && onSelect(value);
     handleChange(value.value);
@@ -50,18 +44,17 @@ const ModalInput = (props: IModalInput) => {
   return (
     <>
       <Input
-        className="!w-[90%]"
         defaultValue={defaultValue}
         placeholder={placeholder}
         onChange={handleInputChange}
         onBlurCapture={handleInputBlur}
       />
-      <span
+      {/* <span
         className="absolute right-[15px] top-1/2 -translate-y-1/2 cursor-pointer"
         onClick={openAddressModal}
       >
         {loading ? <Loading /> : <HiOutlineIdentification size={20} />}
-      </span>
+      </span> */}
       <AddressModal ref={addressModalRef} title={title} list={list} onSelect={handleSelect} />
     </>
   );

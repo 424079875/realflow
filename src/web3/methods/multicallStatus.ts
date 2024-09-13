@@ -4,7 +4,7 @@ import {GovernorAbi} from "@/utils/constants/assets";
 import {chainInfo} from "@/utils/constants/global";
 const env = import.meta.env.VITE_ENV;
 export const multicallStatus = async (proposalsIdList: string[], govAddress: string) => {
-  const chain = env === "prod" ? chainInfo["20201022"] : chainInfo["123456"];
+  const chain = env === "prod" ? chainInfo["20201022"] : chainInfo["20240727"];
   const provider = getEthersProvider();
   const multicall = new Multicall({
     ethersProvider: provider,

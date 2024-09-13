@@ -1,5 +1,5 @@
+import {FiSearch} from "react-icons/fi";
 import Input from "../Input";
-import {PiMagnifyingGlassBold} from "react-icons/pi";
 interface ISearchInput {
   defaultValue?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
@@ -9,10 +9,10 @@ const SearchInput = (props: ISearchInput) => {
   const {defaultValue, onBlurCapture, onChange} = props;
   return (
     <div className="flex items-center gap-2 p-4 border-b">
-      <PiMagnifyingGlassBold size={20} />
       <Input
-        className="bg-global-bg"
+        className="bg-global-bg w-full"
         placeholder="Search"
+        prepend={<FiSearch className="ml-4" size={28} />}
         defaultValue={defaultValue}
         onChange={onChange}
         onBlurCapture={onBlurCapture}

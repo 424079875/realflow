@@ -23,6 +23,8 @@ import errorMessage from "@/web3/methods/formateError";
 import {Message} from "@/utils/toast";
 import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
 import useEnvChainId from "@/Hook/common/useEnvChainId";
+import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
+
 const strategyAddress = import.meta.env.VITE_STRATEGY_ADDRESS;
 const useCreate = () => {
   const navigate = useNavigate();
@@ -30,6 +32,8 @@ const useCreate = () => {
   const {address} = useAccount();
   const envChainId = useEnvChainId();
   const contractAddress = useEnvFactoryAddress();
+  const {getSignature} = useSignMessageHandler();
+
   // const payAddress = usePayTokenAddress();
   const {payAddress} = usePayTokenAddress2();
   const profile = useAppSelector((state) => state.create.profile);
@@ -69,6 +73,7 @@ const useCreate = () => {
   }, [profile, dispatch]);
   const createGov = async () => {
     try {
+      console.log(getSignature(import.meta.env.VITE_SIGN_DATA));
       //console.log(createInfo);
       //step1 approve
       await checkApprove();
@@ -109,6 +114,7 @@ const useCreate = () => {
     const needGovCost = formatEther(res);
     return needGovCost;
   };
+
   const checkApprove = async () => {
     //console.log("start check approve");
     // get need pay token  count

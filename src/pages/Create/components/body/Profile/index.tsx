@@ -14,17 +14,20 @@ const Profile = () => {
   const dispatch = useAppDispatch();
   const {profileIsNext} = useIsNext();
   const background = useAppSelector((state) => state.create.profile.background);
+  const avatar = useAppSelector((state) => state.create.profile.avatar);
+
   const uploadBgSuccess = (url: string) => {
     dispatch(setProfileItem({background: url}));
   };
   const uploaAvatardSuccess = (url: string) => {
     dispatch(setProfileItem({avatar: url}));
   };
+
   return (
     <div className="w-full">
       <AvatartAndBackground
         background={background}
-        avatar=""
+        avatar={avatar ?? ""}
         onAvatarSuccess={uploaAvatardSuccess}
         onBackgroundSuccess={uploadBgSuccess}
       />

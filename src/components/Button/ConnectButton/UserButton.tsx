@@ -1,10 +1,8 @@
-import React, {AnchorHTMLAttributes, useEffect, useMemo} from "react";
+import React, {AnchorHTMLAttributes, useMemo} from "react";
 import Button from "../../library/Button";
 import {HiOutlineArrowTopRightOnSquare} from "react-icons/hi2";
 import {useMediaQuery} from "usehooks-ts";
-import {useAppDispatch} from "@/store/hook";
-import {setProfileItem} from "@/store/module/create";
-import {getAddressAvatar, getAddressSpceAvatar} from "@/utils/getAvatar";
+import {getAddressAvatar} from "@/utils/getAvatar";
 import classNames from "classnames";
 interface IUserButton extends AnchorHTMLAttributes<HTMLButtonElement> {
   address: string;
@@ -14,7 +12,7 @@ interface IUserButton extends AnchorHTMLAttributes<HTMLButtonElement> {
   defaultButton?: boolean;
 }
 const UserButton = (props: IUserButton) => {
-  const dispatch = useAppDispatch();
+  // const dispatch = useAppDispatch();
   const {
     avatar,
     displayName,
@@ -28,11 +26,11 @@ const UserButton = (props: IUserButton) => {
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     onClick && onClick(e);
   };
-  useEffect(() => {
-    if (address) {
-      dispatch(setProfileItem({avatar: getAddressSpceAvatar(address)}));
-    }
-  }, [address, dispatch]);
+  // useEffect(() => {
+  //   if (address) {
+  //     dispatch(setProfileItem({avatar: getAddressSpceAvatar(address)}));
+  //   }
+  // }, [address, dispatch]);
   const avatarUrl = useMemo(() => {
     return avatar ? avatar : getAddressAvatar(address);
   }, [avatar, address]);

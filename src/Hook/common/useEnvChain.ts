@@ -4,7 +4,7 @@ import {chainInfo} from "@/utils/constants/global";
 const useEnvChain = () => {
   const env = useEnv();
   const envChain = useMemo(() => {
-    return env === "prod" ? chainInfo["20201022"] : chainInfo["123456"];
+    return env === "prod" ? chainInfo["20201022"] : chainInfo["20240727"];
   }, [env]);
   return envChain;
 };

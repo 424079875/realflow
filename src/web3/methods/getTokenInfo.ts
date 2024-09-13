@@ -4,7 +4,7 @@ const testnetBaseUrl = import.meta.env.VITE_SCAN_TESTNET_BASE_URL;
 const mainnetBaseUrl = import.meta.env.VITE_SCAN_BASE_URL;
 
 const getTokenInfo = async (contract: string, network: IChain) => {
-  const baseUrl = network === 123456 ? testnetBaseUrl : mainnetBaseUrl;
+  const baseUrl = network === 20240727 ? testnetBaseUrl : mainnetBaseUrl;
   const res = await axios
     .get(`${baseUrl}?module=token&action=getToken&contractaddress=${contract}`)
     .catch((err) => console.log(err));
