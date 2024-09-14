@@ -11,7 +11,7 @@ import useVote from "../hook/useVote";
 import {useTranslation} from "react-i18next";
 import {useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import {useConnectModal} from "@rainbow-me/rainbowkit";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 
 const CreateProposals = () => {
   const {isDisconnected} = useAccount();

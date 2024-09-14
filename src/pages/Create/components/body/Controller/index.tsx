@@ -9,7 +9,7 @@ import FormButton from "../../Form/FormButton";
 import {useNetwork, useSwitchNetwork} from "wagmi";
 import useCreate from "@/pages/Create/hook/useCreate";
 import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 
 const Controller = () => {
   const {chain} = useNetwork();

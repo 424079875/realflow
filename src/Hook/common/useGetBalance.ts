@@ -3,7 +3,7 @@ import useDefaultToken from "./useDefaultToken";
 import {useAccount} from "wagmi";
 import {fetchBalance} from "@wagmi/core";
 import {formateTwoDecimal} from "@/utils/formate/formateNumber";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 
 const useGetBalance = (tokenAddress: string) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);

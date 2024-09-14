@@ -1,6 +1,6 @@
 import {readContract} from "@wagmi/core";
 import {GovernorAbi} from "@/utils/constants/assets";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 
 const getAllProposalsState = async (addressList: {govAddress: string; proposalId: string}[]) => {
   const envChainId = chainInfo.chainId;

@@ -35,7 +35,6 @@ export const getExploreNoSearch = async (
   }
 };
 
-
 export const getExploreSearch = async (
   limit: IExploreParams["limit"],
   skip: IExploreParams["skip"],
@@ -47,7 +46,7 @@ export const getExploreSearch = async (
       variables: {
         first: limit,
         skip,
-        name
+        name,
       },
     });
     return (data?.governorProjects as IIExploreItem[]) || [];
@@ -55,8 +54,6 @@ export const getExploreSearch = async (
     return [] as IIExploreItem[];
   }
 };
-
-
 
 //get governor detail by overview
 export const getGovernorOverview = async (id: string): Promise<IIExploreItem> => {

@@ -1,4 +1,4 @@
-import { getExploreSearch} from "@/graph";
+import {getExploreSearch} from "@/graph";
 import {useAppSelector} from "@/store/hook";
 import {IExplore} from "@/type/explore";
 import axios from "axios";
@@ -13,8 +13,8 @@ const useExploreData = () => {
     setLoading(true);
     //get origin graph data
     // const list = await getExploreNoSearch(1000, 0);
-    const list = await getExploreSearch(1000, 0, searchValue ?? '');
-    
+    const list = await getExploreSearch(1000, 0, searchValue ?? "");
+
     //console.log("list", list);
     //forEach get metadata
     const result = (await Promise.all(

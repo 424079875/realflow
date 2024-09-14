@@ -15,7 +15,7 @@ import getMetadataInfo from "@/utils/getMetadataInfo";
 import {IProposalsMetadata} from "@/type/metadata";
 import {multicallStatusAndResult} from "@/web3/methods/multicallStatusAndResult";
 import {IChain} from "@/type/common";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 
 const useProposals = (isGetDelegatee: boolean = true) => {
   const envChainId = chainInfo.chainId;

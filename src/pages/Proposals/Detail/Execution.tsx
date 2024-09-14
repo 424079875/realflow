@@ -2,7 +2,7 @@ import TranstionItem from "@/components/TranstionItem";
 import {ISendToken} from "@/feature/Modal/SendTokenModal";
 import {IChain} from "@/type/common";
 import {IContractCall, ITranstionItem, IValueInput} from "@/type/store/proposals/proposalsCreat";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 import callDataToErc20Method from "@/web3/methods/callDataToErc20Method";
 import callDataToMethod from "@/web3/methods/callDataToMethod";
 import {formatInput, formatValue} from "@/web3/methods/getContractMethods";

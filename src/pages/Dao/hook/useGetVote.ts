@@ -4,7 +4,7 @@ import {useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import getPastVotes from "@/web3/methods/proposals/getPastVotes";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
 import {IChain} from "@/type/common";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 
 const useGetVote = () => {
   const {chain} = useNetwork();

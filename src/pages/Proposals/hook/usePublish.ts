@@ -16,7 +16,7 @@ import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
 import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
 import {useConnectModal} from "@rainbow-me/rainbowkit";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
   const {overview} = useDaoBaseInfo();
   const navigate = useNavigate();

@@ -7,9 +7,17 @@ const useEnvChainList = () => {
   const env = useEnv();
   const dispatch = useAppDispatch();
   useEffect(() => {
-    dispatch(setNetwork(parseInt(env === "prod" ? import.meta.env.VITE_MAINNET_CHAIN_ID : import.meta.env.VITE_TESTNET_CHAIN_ID)));
+    dispatch(
+      setNetwork(
+        parseInt(
+          env === "prod"
+            ? import.meta.env.VITE_MAINNET_CHAIN_ID
+            : import.meta.env.VITE_TESTNET_CHAIN_ID,
+        ),
+      ),
+    );
   }, [env, dispatch]);
- 
+
   return {
     envChainList: [chainInfo],
   };

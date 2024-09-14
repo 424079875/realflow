@@ -10,7 +10,7 @@ import {useTranslation} from "react-i18next";
 import {convertSeconds} from "@/utils/formate/formateTime";
 import {addThousandSeparator} from "@/utils/formate/formateNumber";
 import StepBox from "@/pages/Create/components/body/StepBox";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 const Settings = () => {
   const {t} = useTranslation();
   const baseUrl = chainInfo.scan;

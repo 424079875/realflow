@@ -70,8 +70,8 @@ export const MY_SAPCE_QUERY = gql`
 `;
 
 export const DAO_LIST_NAME_SEARCH = gql`
-  query ($first: Int!,$skip: Int!, $name: String) {
-    governorProjects(first: $first, skip: $skip, where:{name_contains: $name}) {
+  query ($first: Int!, $skip: Int!, $name: String) {
+    governorProjects(first: $first, skip: $skip, where: {name_contains: $name}) {
       id
       metadata
       proposals {

@@ -1,11 +1,14 @@
-import axios from 'axios';
+import axios from "axios";
 
 // 创建 Axios 实例
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_ENV == "dev" ? import.meta.env.VITE_TESTNET_BASE_URL : import.meta.env.VITE_MAINNET_BASE_URL, 
+  baseURL:
+    import.meta.env.VITE_ENV == "dev"
+      ? import.meta.env.VITE_TESTNET_BASE_URL
+      : import.meta.env.VITE_MAINNET_BASE_URL,
   timeout: 15000, // 设置请求超时时间
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
@@ -22,7 +25,7 @@ apiClient.interceptors.request.use(
   (error) => {
     // 对请求错误做些什么
     return Promise.reject(error);
-  }
+  },
 );
 
 // 响应拦截器
@@ -34,7 +37,7 @@ apiClient.interceptors.response.use(
   (error) => {
     // 对响应错误做些什么
     return Promise.reject(error);
-  }
+  },
 );
 
 export default apiClient;

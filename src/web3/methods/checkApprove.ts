@@ -1,7 +1,7 @@
 import {readContract, getAccount, fetchBalance} from "@wagmi/core";
 import {formatEther, parseEther} from "viem/utils";
 import writeContractUtil from "../writeContract";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 export const checkApprove = async (
   contractAddress: string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

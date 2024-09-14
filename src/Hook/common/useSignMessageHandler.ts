@@ -1,7 +1,6 @@
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 import {useState, useCallback} from "react";
 import {useAccount, useSignMessage} from "wagmi";
-
 
 const useSignMessageHandler = () => {
   const [signing, setSigning] = useState(false);
@@ -30,7 +29,7 @@ const useSignMessageHandler = () => {
     async (data?: string) => {
       try {
         setSigning(true); // 设置签名状态为正在进行中
-        if(data) setMessage(data);
+        if (data) setMessage(data);
         // 检查 localStorage 中是否已存在签名数据
         const cachedSignature = localStorage.getItem(LOCAL_STORAGE_KEY_PREFIX + message);
         if (cachedSignature) {

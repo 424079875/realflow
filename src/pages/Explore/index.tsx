@@ -33,7 +33,7 @@ const Explore = () => {
     }
   };
   const changeSearch = (e: React.FocusEvent<HTMLInputElement>) => {
-    getGraph(e.target.value)
+    getGraph(e.target.value);
   };
   return (
     <div className="px-4 xl:pl-20 mx-auto max-w-screen-xl pt-5">

@@ -5,7 +5,6 @@ import {fetchBalance} from "wagmi/actions";
 import {formateTwoDecimal} from "@/utils/formate/formateNumber";
 
 const useDefaultToken = (address: string) => {
-
   const [info, setInfo] = useState<IListItem>({
     avatar: chainInfo.icon,
     label: chainInfo.symbol,

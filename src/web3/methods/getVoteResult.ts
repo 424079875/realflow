@@ -1,5 +1,5 @@
 import {GovernorAbi} from "@/utils/constants/assets";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 import {readContract} from "@wagmi/core";
 
 const getVoteResult = async (govAddress: string, proposalsId: string, userAddress: string) => {

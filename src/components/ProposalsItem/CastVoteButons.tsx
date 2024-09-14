@@ -4,7 +4,7 @@ import useCastVote from "./useCastVote";
 import {useState} from "react";
 import {Message} from "@/utils/toast";
 import {useNetwork, useSwitchNetwork} from "wagmi";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 
 const CastVoteButons = ({proposalsId}: {proposalsId: string}) => {
   const {chain} = useNetwork();

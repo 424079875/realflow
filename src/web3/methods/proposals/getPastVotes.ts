@@ -3,7 +3,7 @@ import {VotesCompAbi} from "@/utils/constants/assets";
 import writeContractUtil from "@/web3/writeContract";
 import errorMessage from "../formateError";
 import {formatEther} from "viem";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 
 let delegateCount = 0;
 const getPastVotes = async (voteTokenAddress: string, userAddress: string, blockNumber: string) => {

@@ -1,6 +1,6 @@
 import Loading from "@/components/library/Loading";
 import {useAppSelector} from "@/store/hook";
-import { chainInfo } from "@/utils/constants/global";
+import {chainInfo} from "@/utils/constants/global";
 import {useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {HiOutlineCheck, HiOutlineClock, HiOutlineExclamationCircle} from "react-icons/hi";

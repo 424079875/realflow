@@ -23,8 +23,8 @@ import errorMessage from "@/web3/methods/formateError";
 import {Message} from "@/utils/toast";
 import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
 import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
-import { chainInfo } from "@/utils/constants/global";
-import { setfollowAdmin } from "@/api";
+import {chainInfo} from "@/utils/constants/global";
+import {setfollowAdmin} from "@/api";
 
 const strategyAddress = import.meta.env.VITE_STRATEGY_ADDRESS;
 const useCreate = () => {
@@ -82,7 +82,7 @@ const useCreate = () => {
       await updateProfile();
       // step3
       await createGovContract();
-      
+
       navigate("/explore");
       Message.success("create.success");
       setTimeout(() => {
@@ -183,8 +183,8 @@ const useCreate = () => {
     setfollowAdmin({
       sig: getSignature(),
       space: receipt.transactionHash,
-      follower: address
-    })
+      follower: address,
+    });
   };
   return {
     createGov,

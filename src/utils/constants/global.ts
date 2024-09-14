@@ -47,7 +47,8 @@ const _chainList = {
     multicall: "0xf4d7D811E0Eb39c2e5A502838e192494966d5334", // TODO - 'Multicall3.sol' contract address
   },
 };
-const _chainId:SupportedChainId = import.meta.env.VITE_ENV == "dev" ? import.meta.env.VITE_TESTNET_CHAIN_ID : import.meta.env.VITE_MAINNET_CHAIN_ID;
+const _chainId: SupportedChainId =
+  import.meta.env.VITE_ENV == "dev"
+    ? import.meta.env.VITE_TESTNET_CHAIN_ID
+    : import.meta.env.VITE_MAINNET_CHAIN_ID;
 export const chainInfo = _chainList[_chainId];
-
-
