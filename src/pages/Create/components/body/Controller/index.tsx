@@ -8,13 +8,13 @@ import {useTranslation} from "react-i18next";
 import FormButton from "../../Form/FormButton";
 import {useNetwork, useSwitchNetwork} from "wagmi";
 import useCreate from "@/pages/Create/hook/useCreate";
-import useEnvChainId from "@/Hook/common/useEnvChainId";
 import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
+import { chainInfo } from "@/utils/constants/global";
 
 const Controller = () => {
   const {chain} = useNetwork();
   const {switchNetwork} = useSwitchNetwork();
-  const envChainId = useEnvChainId();
+  const envChainId = chainInfo.chainId;
   const dispatch = useAppDispatch();
   const {createGov} = useCreate();
   const [error, setError] = useState<boolean>(false);
@@ -38,8 +38,8 @@ const Controller = () => {
     if (chain?.id !== envChainId) {
       return switchNetwork && switchNetwork(envChainId);
     }
-    if (!isSignatureCached(import.meta.env.VITE_SIGN_DATA)) {
-      return signData(import.meta.env.VITE_SIGN_DATA);
+    if (!isSignatureCached()) {
+      return signData();
     }
     dispatch(setisCreateding(true));
     createGov();

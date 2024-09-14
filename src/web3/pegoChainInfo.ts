@@ -79,3 +79,30 @@ export const pandoraTestnetChain: Chain = {
   },
   testnet: true,
 };
+
+export const rocChain: Chain = {
+  id: 8567,
+  name: "Roc Testnet",
+  network: "Roc Testnet",
+  // iconUrl: '	https://pioneer.etmscan.network/images/ETMP-1b80e103d94f4abdaa25463dc0d9702f.svg?vsn=d',
+  iconBackground: "#000",
+  nativeCurrency: {
+    name: "Roc",
+    symbol: "Roc",
+    decimals: 18,
+  },
+  rpcUrls: {
+    default: {
+      http: ["https://node.rocaggregationchn.com"],
+      webSocket: undefined,
+    },
+    public: {
+      http: ["https://node.rocaggregationchn.com"],
+      webSocket: undefined,
+    },
+  },
+  blockExplorers: {
+    default: {name: "rocScan", url: "https://roacscan.com"},
+  },
+  testnet: true,
+};

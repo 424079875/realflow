@@ -1,9 +1,9 @@
 import {GovernorAbi} from "@/utils/constants/assets";
-import fetchEnvChainId from "@/utils/method/fetchEnvChainId";
+import { chainInfo } from "@/utils/constants/global";
 import {readContract} from "@wagmi/core";
 
 const getVoteResult = async (govAddress: string, proposalsId: string, userAddress: string) => {
-  const envChainId = fetchEnvChainId();
+  const envChainId = chainInfo.chainId;
 
   const res = (await readContract({
     address: govAddress as `0x${string}`,

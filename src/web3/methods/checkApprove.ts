@@ -1,7 +1,7 @@
 import {readContract, getAccount, fetchBalance} from "@wagmi/core";
 import {formatEther, parseEther} from "viem/utils";
 import writeContractUtil from "../writeContract";
-import fetchEnvChainId from "@/utils/method/fetchEnvChainId";
+import { chainInfo } from "@/utils/constants/global";
 export const checkApprove = async (
   contractAddress: string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -10,7 +10,7 @@ export const checkApprove = async (
   approveAddress: string,
 ) => {
   const {address} = getAccount();
-  const envChainId = fetchEnvChainId();
+  const envChainId = chainInfo.chainId;
   //check payToken balance
   const balance = await fetchBalance({
     address: address as unknown as `0x${string}`,

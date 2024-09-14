@@ -3,15 +3,14 @@ import useDaoBaseInfo from "./useDaoBaseInfo";
 import {useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import getPastVotes from "@/web3/methods/proposals/getPastVotes";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
-import useEnvChainId from "@/Hook/common/useEnvChainId";
 import {IChain} from "@/type/common";
+import { chainInfo } from "@/utils/constants/global";
 
 const useGetVote = () => {
   const {chain} = useNetwork();
-  const envChain = useEnvChainId();
   const {switchNetwork} = useSwitchNetwork();
   const {address} = useAccount();
-  const envChainId = useEnvChainId();
+  const envChainId = chainInfo.chainId;
   const [voteLoading, setVoteLoading] = useState<boolean>(false);
   const [voteCount, setVoteCount] = useState<string>("0");
   const [symbol, setSymbol] = useState<string>("Vote");
@@ -24,8 +23,8 @@ const useGetVote = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, overview, address]);
   const getVotes = async () => {
-    if (chain?.id !== envChain) {
-      return switchNetwork && switchNetwork(envChain);
+    if (chain?.id !== envChainId) {
+      return switchNetwork && switchNetwork(envChainId);
     }
     setVoteLoading(true);
     try {

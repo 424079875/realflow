@@ -6,13 +6,11 @@ import {chainInfo} from "@/utils/constants/global";
 type IGovUser = {proposalId: string; userAddress: string}[];
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type multicallResult = {state: any; getReceipt: any};
-const env = import.meta.env.VITE_ENV;
 export const multicallStatusAndResult = async (addressList: IGovUser, govAddress: string) => {
-  const chain = env === "prod" ? chainInfo["20201022"] : chainInfo["20240727"];
   const provider = getEthersProvider();
   const multicall = new Multicall({
     ethersProvider: provider,
-    multicallCustomContractAddress: chain.multicall,
+    multicallCustomContractAddress: chainInfo.multicall,
     tryAggregate: true,
   });
   console.log("1");

@@ -2,9 +2,9 @@ import {useEffect, useState} from "react";
 import {readContract} from "@wagmi/core";
 import useEnvFactoryAddress from "./useEnvFactoryAddress";
 import {FactotyAbi} from "@/utils/constants/assets";
-import useEnvChainId from "./useEnvChainId";
+import { chainInfo } from "@/utils/constants/global";
 const usePayTokenAddress2 = () => {
-  const envChainId = useEnvChainId();
+  const envChainId = chainInfo.chainId;
   const [payAddress, setPayAddress] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
   const factoryAddress = useEnvFactoryAddress();

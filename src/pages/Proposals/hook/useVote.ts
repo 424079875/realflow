@@ -4,11 +4,11 @@ import {useAccount} from "wagmi";
 import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
 import {formatEther} from "viem";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
-import useEnvChainId from "@/Hook/common/useEnvChainId";
 import {IChain} from "@/type/common";
+import { chainInfo } from "@/utils/constants/global";
 
 const useVote = (blockNumber: string) => {
-  const envChainId = useEnvChainId();
+  const envChainId = chainInfo.chainId;
   const {address} = useAccount();
   const {loading, overview} = useDaoBaseInfo();
   const [voteCount, setVoteCount] = useState<string>("0");

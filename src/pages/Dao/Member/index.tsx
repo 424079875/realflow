@@ -5,6 +5,7 @@ import Avatar from "@/components/library/Avatar";
 
 const Member = () => {
   const {loading} = useDaoBaseInfo();
+
   if (loading) {
     return (
       <div className="w-full p-6">

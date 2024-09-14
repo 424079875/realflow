@@ -1,4 +1,3 @@
-import useEnvChain from "@/Hook/common/useEnvChain";
 import {useAppSelector} from "@/store/hook";
 import {uploadJSONToIPFS} from "@/utils/upload-ipfs";
 import {useCallback, useMemo, useState} from "react";
@@ -15,22 +14,21 @@ import {Message} from "@/utils/toast";
 import {IContractCall, ISendTokenStore, IValueInput} from "@/type/store/proposals/proposalsCreat";
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
-import useEnvChainId from "@/Hook/common/useEnvChainId";
 import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
 import {useConnectModal} from "@rainbow-me/rainbowkit";
+import { chainInfo } from "@/utils/constants/global";
 const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
   const {overview} = useDaoBaseInfo();
   const navigate = useNavigate();
   const {t} = useTranslation();
   const {address, isConnected} = useAccount();
-  const envChainId = useEnvChainId();
+  const envChainId = chainInfo.chainId;
   const {chain} = useNetwork();
   const {openConnectModal} = useConnectModal();
   const {switchNetwork} = useSwitchNetwork();
   // const proposalsContractAddress = "0x07414b903200E69B746e67D5E7eAD59cE660Ae6e";
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const factoryAddress = useEnvFactoryAddress();
-  const envChainInfo = useEnvChain();
   const content = useAppSelector((state) => state.proposals.content);
   const title = useAppSelector((state) => state.proposals.title);
   const discustion = useAppSelector((state) => state.proposals.discustion);
@@ -53,7 +51,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       if (item.type === "token") {
         const info = item.info as ISendTokenStore;
         // is send eth
-        if (info.defaultToken === envChainInfo.weth) {
+        if (info.defaultToken === chainInfo.weth) {
           //send eth
           targets.push(info.recipient);
           values.push(parseEther(info.amout).toString());
@@ -103,7 +101,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       calldatas,
       signatures,
     };
-  }, [transtionList, envChainInfo.weth]);
+  }, [transtionList, chainInfo.weth]);
   // const getProposeCost = async () => {
   //   //get proposeCost count
   //   const res = (await readContract({

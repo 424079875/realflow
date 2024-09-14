@@ -4,11 +4,11 @@ import useCastVote from "./useCastVote";
 import {useState} from "react";
 import {Message} from "@/utils/toast";
 import {useNetwork, useSwitchNetwork} from "wagmi";
-import useEnvChainId from "@/Hook/common/useEnvChainId";
+import { chainInfo } from "@/utils/constants/global";
 
 const CastVoteButons = ({proposalsId}: {proposalsId: string}) => {
   const {chain} = useNetwork();
-  const envChain = useEnvChainId();
+  const envChain = chainInfo.chainId;
   const {switchNetwork} = useSwitchNetwork();
   const {voteLoading, castVote, loading} = useCastVote();
   const [loadingIndex, setLoadingIndex] = useState<number>(0);

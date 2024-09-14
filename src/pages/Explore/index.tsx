@@ -12,7 +12,7 @@ import {FiSearch} from "react-icons/fi";
 
 const Explore = () => {
   const dispatch = useAppDispatch();
-  const {loading, isEmpty, list} = useExploreData();
+  const {loading, isEmpty, list, getGraph} = useExploreData();
   const [daoList, setDaoList] = useState<IExplore[]>([]);
   useEffect(() => {
     if (!loading) {
@@ -33,8 +33,7 @@ const Explore = () => {
     }
   };
   const changeSearch = (e: React.FocusEvent<HTMLInputElement>) => {
-    // e.target.value
-    console.log(e);
+    getGraph(e.target.value)
   };
   return (
     <div className="px-4 xl:pl-20 mx-auto max-w-screen-xl pt-5">

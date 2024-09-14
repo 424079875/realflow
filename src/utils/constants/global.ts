@@ -1,25 +1,14 @@
-import {EthereumIcon, PegoIcon} from "./assets";
-
-export const chainInfo = {
-  "1": {
-    name: "Ethereum",
-    chainId: 1,
-    icon: EthereumIcon,
-    symbol: "ETH",
-    weth: "",
-    scan: "",
-  },
-  "5": {
-    name: "Goerli",
-    chainId: 5,
-    icon: EthereumIcon,
-    symbol: "ETH",
-    weth: "",
-    scan: "",
-  },
-  "20201022": {
+import {PegoIcon} from "./assets";
+export enum SupportedChainId {
+  PEGO = 20201022,
+  PEGO_TESTNET = 123456,
+  PDA_TESTNET = 20240727,
+  ROC = 8567,
+}
+const _chainList = {
+  [SupportedChainId.PEGO]: {
     name: "PEGO Mainnet",
-    chainId: 20201022,
+    chainId: SupportedChainId.PEGO,
     icon: PegoIcon,
     symbol: "PG",
     weth: "0x0cF4071940782b640d0b595Cb17bDf3E90869d70", // TODO - Wrapped PG (WPG) contract address
@@ -27,9 +16,9 @@ export const chainInfo = {
     rpc: "https://pegorpc.com",
     multicall: "0xe4145F9B0d3fda58b289E1D49E6f928951e131b8", // TODO - 'Multicall3.sol' contract address
   },
-  "123456": {
+  [SupportedChainId.PEGO_TESTNET]: {
     name: "PEGO Testnet",
-    chainId: 123456,
+    chainId: SupportedChainId.PEGO_TESTNET,
     icon: PegoIcon,
     symbol: "PG",
     weth: "0x94274b1Ed6E1BDe55fa631f502Aa18512Aa3007b", // TODO - Wrapped PG (WPG) contract address
@@ -37,9 +26,9 @@ export const chainInfo = {
     rpc: "https://rpc.pegotest.net",
     multicall: "0x8DC273F3BBC8F50c96c44B744499A94d91853878", // TODO - 'Multicall3.sol' contract address
   },
-  "20240727": {
+  [SupportedChainId.PDA_TESTNET]: {
     name: "Pandora Testnet",
-    chainId: 20240727,
+    chainId: SupportedChainId.PDA_TESTNET,
     icon: PegoIcon,
     symbol: "PDA",
     weth: "0xa1B5135e7c91fb0177Cb111096E44AE53a01d6d1", // TODO - Wrapped PDA (WPDA) contract address
@@ -47,10 +36,18 @@ export const chainInfo = {
     rpc: "https://rpc-testnet.pandorachain.org",
     multicall: "0x5ad4b3C9E8Bc2237A474E3A5A4842483BB4Ad73F", // TODO - 'Multicall3.sol' contract address
   },
+  [SupportedChainId.ROC]: {
+    name: "ROC",
+    chainId: SupportedChainId.ROC,
+    icon: PegoIcon,
+    symbol: "ROC",
+    weth: "0x749bFeAd973470EEFC66553A2c684f077233f706", // TODO - Wrapped PDA (WPDA) contract address
+    scan: "https://roacscan.com",
+    rpc: "https://node.rocaggregationchn.com",
+    multicall: "0xf4d7D811E0Eb39c2e5A502838e192494966d5334", // TODO - 'Multicall3.sol' contract address
+  },
 };
+const _chainId:SupportedChainId = import.meta.env.VITE_ENV == "dev" ? import.meta.env.VITE_TESTNET_CHAIN_ID : import.meta.env.VITE_MAINNET_CHAIN_ID;
+export const chainInfo = _chainList[_chainId];
 
-export const scanBaseUrl = {
-  "20201022": "https://scan.pego.network",
-  "123456": "https://scan.pegotest.net",
-  "20240727": "https://scan-testnet.pandorachain.org",
-};
+

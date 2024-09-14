@@ -12,3 +12,5 @@ const getTokenList = async (contract: string): Promise<ResultItem[]> => {
 };
 
 export default getTokenList;
+
+

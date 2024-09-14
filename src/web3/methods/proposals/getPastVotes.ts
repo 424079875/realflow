@@ -3,7 +3,7 @@ import {VotesCompAbi} from "@/utils/constants/assets";
 import writeContractUtil from "@/web3/writeContract";
 import errorMessage from "../formateError";
 import {formatEther} from "viem";
-import fetchEnvChainId from "@/utils/method/fetchEnvChainId";
+import { chainInfo } from "@/utils/constants/global";
 
 let delegateCount = 0;
 const getPastVotes = async (voteTokenAddress: string, userAddress: string, blockNumber: string) => {
@@ -53,7 +53,7 @@ const getPastVotes = async (voteTokenAddress: string, userAddress: string, block
   return vote;
 };
 const getVote = async (voteTokenAddress: string, userAddress: string, blockNumber: string) => {
-  const envChainId = fetchEnvChainId();
+  const envChainId = chainInfo.chainId;
   const res = (await readContract({
     address: voteTokenAddress as `0x${string}`,
     abi: VotesCompAbi,
@@ -75,7 +75,7 @@ const writeDelegatee = async (voteTokenAddress: string, delegateeAddress: string
 };
 
 export const getDelegatee = async (voteTokenAddress: string, userAddress: string) => {
-  const envChainId = fetchEnvChainId();
+  const envChainId = chainInfo.chainId;
   const res = await readContract({
     address: voteTokenAddress as `0x${string}`,
     abi: VotesCompAbi,

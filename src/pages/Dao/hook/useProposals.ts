@@ -11,14 +11,14 @@ import {
 import getPastVotes from "@/web3/methods/proposals/getPastVotes";
 import {useAccount} from "wagmi";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
-import useEnvChainId from "@/Hook/common/useEnvChainId";
 import getMetadataInfo from "@/utils/getMetadataInfo";
 import {IProposalsMetadata} from "@/type/metadata";
 import {multicallStatusAndResult} from "@/web3/methods/multicallStatusAndResult";
 import {IChain} from "@/type/common";
+import { chainInfo } from "@/utils/constants/global";
 
 const useProposals = (isGetDelegatee: boolean = true) => {
-  const envChainId = useEnvChainId();
+  const envChainId = chainInfo.chainId;
   const {id} = useParams();
   const {address} = useAccount();
   const {loading, overview} = useDaoBaseInfo();

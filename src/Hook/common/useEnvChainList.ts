@@ -1,4 +1,4 @@
-import {useEffect, useMemo} from "react";
+import {useEffect} from "react";
 import useEnv from "./useEnv";
 import {chainInfo} from "@/utils/constants/global";
 import {useAppDispatch} from "@/store/hook";
@@ -7,13 +7,11 @@ const useEnvChainList = () => {
   const env = useEnv();
   const dispatch = useAppDispatch();
   useEffect(() => {
-    dispatch(setNetwork(env === "prod" ? 20201022 : 20240727));
+    dispatch(setNetwork(parseInt(env === "prod" ? import.meta.env.VITE_MAINNET_CHAIN_ID : import.meta.env.VITE_TESTNET_CHAIN_ID)));
   }, [env, dispatch]);
-  const envChainList = useMemo(() => {
-    return env === "prod" ? chainInfo["20201022"] : chainInfo["20240727"];
-  }, [env]);
+ 
   return {
-    envChainList: [envChainList],
+    envChainList: [chainInfo],
   };
 };
 

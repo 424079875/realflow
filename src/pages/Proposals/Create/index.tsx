@@ -11,12 +11,12 @@ import useVote from "../hook/useVote";
 import {useTranslation} from "react-i18next";
 import {useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import {useConnectModal} from "@rainbow-me/rainbowkit";
-import useEnvChainId from "@/Hook/common/useEnvChainId";
+import { chainInfo } from "@/utils/constants/global";
 
 const CreateProposals = () => {
   const {isDisconnected} = useAccount();
   const {chain} = useNetwork();
-  const envChain = useEnvChainId();
+  const envChain = chainInfo.chainId;
   const {switchNetwork} = useSwitchNetwork();
   const {openConnectModal} = useConnectModal();
   const {t} = useTranslation();

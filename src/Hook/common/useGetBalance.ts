@@ -3,11 +3,11 @@ import useDefaultToken from "./useDefaultToken";
 import {useAccount} from "wagmi";
 import {fetchBalance} from "@wagmi/core";
 import {formateTwoDecimal} from "@/utils/formate/formateNumber";
-import useEnvChainId from "./useEnvChainId";
+import { chainInfo } from "@/utils/constants/global";
 
 const useGetBalance = (tokenAddress: string) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const envChainId = useEnvChainId();
+  const envChainId = chainInfo.chainId;
   const {address} = useAccount();
   const {info: defaultToken} = useDefaultToken(address as unknown as `0x${string}`);
   const [balance, setBalance] = useState<string>("0");

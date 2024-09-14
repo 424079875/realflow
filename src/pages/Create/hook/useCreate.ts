@@ -22,15 +22,16 @@ import {useNavigate} from "react-router-dom";
 import errorMessage from "@/web3/methods/formateError";
 import {Message} from "@/utils/toast";
 import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
-import useEnvChainId from "@/Hook/common/useEnvChainId";
 import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
+import { chainInfo } from "@/utils/constants/global";
+import { setfollowAdmin } from "@/api";
 
 const strategyAddress = import.meta.env.VITE_STRATEGY_ADDRESS;
 const useCreate = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const {address} = useAccount();
-  const envChainId = useEnvChainId();
+  const envChainId = chainInfo.chainId;
   const contractAddress = useEnvFactoryAddress();
   const {getSignature} = useSignMessageHandler();
 
@@ -81,6 +82,7 @@ const useCreate = () => {
       await updateProfile();
       // step3
       await createGovContract();
+      
       navigate("/explore");
       Message.success("create.success");
       setTimeout(() => {
@@ -178,6 +180,11 @@ const useCreate = () => {
     newStep[2].hash = receipt.transactionHash;
     dispatch(setCreating(newStep));
     creatingStepRef.current = newStep;
+    setfollowAdmin({
+      sig: getSignature(),
+      space: receipt.transactionHash,
+      follower: address
+    })
   };
   return {
     createGov,

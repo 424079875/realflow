@@ -1,8 +1,8 @@
-import useEnvChain from "@/Hook/common/useEnvChain";
 import TranstionItem from "@/components/TranstionItem";
 import {ISendToken} from "@/feature/Modal/SendTokenModal";
 import {IChain} from "@/type/common";
 import {IContractCall, ITranstionItem, IValueInput} from "@/type/store/proposals/proposalsCreat";
+import { chainInfo } from "@/utils/constants/global";
 import callDataToErc20Method from "@/web3/methods/callDataToErc20Method";
 import callDataToMethod from "@/web3/methods/callDataToMethod";
 import {formatInput, formatValue} from "@/web3/methods/getContractMethods";
@@ -19,7 +19,6 @@ interface IExecution {
 const Execution = (props: IExecution) => {
   const {loading, calldatas, targets, values} = props;
   const [executions, setExecutions] = useState<ITranstionItem[]>([]);
-  const chainInfo = useEnvChain();
   const {t} = useTranslation();
   useEffect(() => {
     if (!loading && calldatas && targets && values) {

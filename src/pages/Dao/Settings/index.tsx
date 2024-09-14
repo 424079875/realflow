@@ -4,16 +4,16 @@ import AvatarAddress from "@/components/AvatarAddress";
 import {getAddressAvatar} from "@/utils/getAvatar";
 import useDaoBaseInfo from "../hook/useDaoBaseInfo";
 import {formatEther} from "viem";
-import useEnvScanBaseUrl from "@/Hook/common/useEnvScanBaseUrl";
 import {formatSeconds} from "@/utils/formate/formateDate";
 import {useMemo} from "react";
 import {useTranslation} from "react-i18next";
 import {convertSeconds} from "@/utils/formate/formateTime";
 import {addThousandSeparator} from "@/utils/formate/formateNumber";
 import StepBox from "@/pages/Create/components/body/StepBox";
+import { chainInfo } from "@/utils/constants/global";
 const Settings = () => {
   const {t} = useTranslation();
-  const baseUrl = useEnvScanBaseUrl();
+  const baseUrl = chainInfo.scan;
   const {overview} = useDaoBaseInfo();
   const formatI18n = (second: string) => {
     const {days, minutes, hours} = formatSeconds(second || "0");
