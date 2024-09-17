@@ -101,7 +101,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       calldatas,
       signatures,
     };
-  }, [transtionList, chainInfo.weth]);
+  }, [transtionList]);
   // const getProposeCost = async () => {
   //   //get proposeCost count
   //   const res = (await readContract({

@@ -14,11 +14,8 @@ import getTokenInfo from "@/web3/methods/getTokenInfo";
 import getMetadataInfo from "@/utils/getMetadataInfo";
 import {IProposalsMetadata} from "@/type/metadata";
 import {multicallStatusAndResult} from "@/web3/methods/multicallStatusAndResult";
-import {IChain} from "@/type/common";
-import {chainInfo} from "@/utils/constants/global";
 
 const useProposals = (isGetDelegatee: boolean = true) => {
-  const envChainId = chainInfo.chainId;
   const {id} = useParams();
   const {address} = useAccount();
   const {loading, overview} = useDaoBaseInfo();
@@ -137,11 +134,11 @@ const useProposals = (isGetDelegatee: boolean = true) => {
     try {
       //console.log("overview", overview);
       const tokenAddress = overview.currentStrategy.strategyReference;
-      //console.log("tokenAddress", tokenAddress);
+      // console.log("tokenAddress", tokenAddress);
       const vote = await getPastVotes(tokenAddress, address as `0x${string}`, "");
       //console.log("vote", vote);
       //get vote Name
-      const res = await getTokenInfo(tokenAddress, envChainId as IChain);
+      const res = await getTokenInfo(tokenAddress);
       setSymbol(res.symbol);
       setVoteCount(vote);
       setVoteLoading(false);

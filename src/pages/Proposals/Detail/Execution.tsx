@@ -1,6 +1,5 @@
 import TranstionItem from "@/components/TranstionItem";
 import {ISendToken} from "@/feature/Modal/SendTokenModal";
-import {IChain} from "@/type/common";
 import {IContractCall, ITranstionItem, IValueInput} from "@/type/store/proposals/proposalsCreat";
 import {chainInfo} from "@/utils/constants/global";
 import callDataToErc20Method from "@/web3/methods/callDataToErc20Method";
@@ -84,7 +83,7 @@ const Execution = (props: IExecution) => {
           // send erc20
           // get calldata
           const {args} = callDataToErc20Method(calldatas[i], targets[i]);
-          const tokenInfo = await getTokenInfo(targets[i], chainInfo.chainId as IChain);
+          const tokenInfo = await getTokenInfo(targets[i]);
           const transtionInfo: ISendToken = {
             amout: formatEther(args[1] as unknown as bigint),
             defaultToken: targets[i],

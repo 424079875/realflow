@@ -29,7 +29,7 @@ const Proposals = () => {
             onChange={changeSearch}
           />
           <div className=" flex items-center gap-2">
-            {/* <VoteButton loading={voteLoading} voteCount={voteCount} symbol={symbol} /> */}
+            {/* <VoteButton loading={voteLoading} voteCount={voteCount} symbol="" /> */}
             <CreateButton />
           </div>
         </div>

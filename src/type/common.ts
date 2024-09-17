@@ -1,4 +1,4 @@
-export type IChain = 1 | 5 | 20201022 | 123456 | 20240727;
+export type IChain = 8567 | 20201022 | 123456 | 20240727;
 export interface IExecution {
   method: string;
   value: string;

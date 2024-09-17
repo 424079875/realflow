@@ -21,10 +21,10 @@ const ProposalsItem = (props: IProposalsItem) => {
   const createTs = (() => {
     return formattedTime(time);
   })();
-  const getStatus = (status: string) => {
+  const getStatus = (_status: string) => {
     let text;
     let bg;
-    switch (status) {
+    switch (_status.toString()) {
       case "0":
         text = "dao.proposals.status.pending";
         bg = "bg-[#778BFF]";

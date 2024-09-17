@@ -1,7 +1,7 @@
 import apiClient from "@/utils/request";
 
 // 加入组织
-export const follow = async (data: any) => {
+export const follow = async (data: object) => {
   try {
     const response = await apiClient.post("follow", data);
     return response;
@@ -12,7 +12,7 @@ export const follow = async (data: any) => {
 };
 
 // 设置组织的管理员
-export const setfollowAdmin = async (data: any) => {
+export const setfollowAdmin = async (data: object) => {
   try {
     const response = await apiClient.post("follow/admin/set", data);
     return response;
@@ -22,7 +22,7 @@ export const setfollowAdmin = async (data: any) => {
   }
 };
 // 组织加入的人数
-export const getFollowCount = async (data: any) => {
+export const getFollowCount = async (data: object) => {
   try {
     const response = await apiClient.get("follow/count", {params: data});
     return response;
@@ -33,7 +33,7 @@ export const getFollowCount = async (data: any) => {
 };
 
 // 组织中所有的成员
-export const getFollowAllUser = async (data: any) => {
+export const getFollowAllUser = async (data: object) => {
   try {
     const response = await apiClient.get("follow/follower/list", {params: data});
     return response;
@@ -44,7 +44,7 @@ export const getFollowAllUser = async (data: any) => {
 };
 
 // 返回成员加入的所有组织
-export const getFollowList = async (data: any) => {
+export const getFollowList = async (data: object) => {
   try {
     const response = await apiClient.get("follow/list", {params: data});
     return response;
@@ -54,7 +54,7 @@ export const getFollowList = async (data: any) => {
   }
 };
 // 退出组织
-export const unfollow = async (data: any) => {
+export const unfollow = async (data: object) => {
   try {
     const response = await apiClient.post("follow/unfollow", data);
     return response;

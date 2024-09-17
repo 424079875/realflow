@@ -1,6 +1,3 @@
-import {IChain} from "@/type/common";
-import {chainInfo} from "../constants/global";
-
 export const formatNumber = (number: number | string, type: "separator" | "symbol") => {
   let num = number;
   if (typeof num === "string") {
@@ -41,12 +38,6 @@ export const formatePrice = (price: number | string, hasSign = true) => {
   return `${hasSign ? "$" : ""}${addThousandSeparator(String(price))}`;
 };
 
-export const formatePriceWithCurrency = (price: number | string, chain: IChain) => {
-  if (price) {
-    return `${parseFloat(price.toString()).toFixed(2)} ${chainInfo[chain].symbol}`;
-  }
-  return `0 ${chainInfo[chain].symbol}`;
-};
 export const reductionCurrencyPrice = (price: number | string) => {
   if (price) {
     return price.toString().split(" ")[0];
