@@ -4,11 +4,8 @@ import {useAccount} from "wagmi";
 import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
 import {formatEther} from "viem";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
-import {IChain} from "@/type/common";
-import {chainInfo} from "@/utils/constants/global";
 
 const useVote = (blockNumber: string) => {
-  const envChainId = chainInfo.chainId;
   const {address} = useAccount();
   const {loading, overview} = useDaoBaseInfo();
   const [voteCount, setVoteCount] = useState<string>("0");
@@ -31,7 +28,7 @@ const useVote = (blockNumber: string) => {
         //console.log("tokenAddress", tokenAddress);
         const vote = await getPastVotes(tokenAddress, address as `0x${string}`, blockNumber);
         //get vote Name
-        const res = await getTokenInfo(tokenAddress, envChainId as IChain);
+        const res = await getTokenInfo(tokenAddress);
         setSymbol(res.symbol);
         //console.log("vote", vote);
         setVoteCount(vote);
@@ -40,7 +37,7 @@ const useVote = (blockNumber: string) => {
       }
       setVoteLoading(false);
     },
-    [address, overview, envChainId],
+    [address, overview],
   );
   const isCreate = useMemo(() => {
     if (!overview?.currentStrategy) return false;

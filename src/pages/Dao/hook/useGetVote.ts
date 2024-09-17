@@ -3,7 +3,6 @@ import useDaoBaseInfo from "./useDaoBaseInfo";
 import {useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import getPastVotes from "@/web3/methods/proposals/getPastVotes";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
-import {IChain} from "@/type/common";
 import {chainInfo} from "@/utils/constants/global";
 
 const useGetVote = () => {
@@ -34,7 +33,7 @@ const useGetVote = () => {
       const vote = await getPastVotes(tokenAddress, address as `0x${string}`, "");
       //console.log("vote", vote);
       //get vote Name
-      const res = await getTokenInfo(tokenAddress, envChainId as IChain);
+      const res = await getTokenInfo(tokenAddress);
       setSymbol(res.symbol);
       setVoteCount(vote);
       setVoteLoading(false);
