@@ -46,7 +46,7 @@ const Strategies = () => {
   const getTokenBaseAndVoteInfo = async (address: string) => {
     setIsLoading(true);
     checkAddressIsVote(address);
-    const res = await getTokenInfo(address, network as IChain);
+    const res = await getTokenInfo(address);
     //console.log("getTokenBaseAndVoteInfo", res);
     res && dispatch(setStrategiesItem({symbol: res.symbol, decimals: res.decimals}));
     setIsLoading(false);

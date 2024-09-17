@@ -26,7 +26,7 @@ const getTokenInfo = async (contract: string) => {
 
   return {
     symbol: result[0].result ?? "",
-    decimals: result[1].result ?? "",
+    decimals: result[1].result?.toString() ?? "",
     name: result[2].result ?? "",
   };
 };
