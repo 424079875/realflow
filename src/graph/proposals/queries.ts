@@ -132,9 +132,26 @@ export const PERPOSALS_DETAIL_QUERY = gql`
       calldatas
       targets
       values
+      endBlock
+      votingDelay
       proposer {
         id
       }
+    }
+  }
+`;
+
+export const PERPOSALS_DETAIL_VOTES_QUERY = gql`
+  query MyQuery($id: ID = String) {
+    governorVotes(where: {proposal: $id}) {
+      id
+      proposal
+      voter {
+        id
+      }
+      power
+      support
+      reason
     }
   }
 `;

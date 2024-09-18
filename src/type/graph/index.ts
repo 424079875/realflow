@@ -33,6 +33,8 @@ export interface IGraphGovernoreItem {
   agreeVotes: string;
   startBlock: string;
   eta: string;
+  endBlock: string;
+  votingDelay: string;
   proposer: {
     id: string;
   };
@@ -68,4 +70,15 @@ export interface IGraphGovernorProposal extends IGraphGovernoreItem {
   targets: string[];
   values: string[];
   strategyReference: string;
+}
+
+export interface IGraphGovernorVoteItem {
+  id: string;
+  proposal: string;
+  voter: {
+    id: string;
+  };
+  power: string;
+  support: string;
+  reason: string;
 }

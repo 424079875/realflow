@@ -16,6 +16,7 @@ const Aside = (props: IAside) => {
   const {detail, voteStatus} = props;
   const {voteLoading, voteCount, symbol} = useVote(detail.startBlock);
   const agreeVotes = useMemo(() => {
+    console.log("detail", detail);
     return parseFloat(
       detail?.agreeVotes ? formatEther(detail?.agreeVotes as unknown as bigint) : "0",
     );
@@ -31,14 +32,15 @@ const Aside = (props: IAside) => {
     );
   }, [detail]);
   return (
-    <div className="w-full h-auto ">
+    <div className="h-auto w-[280px]">
       <VoteCount
         count={voteCount}
         symbol={symbol}
         loading={voteLoading}
-        blockNumber={detail.startBlock}
+        votingDelay={detail.votingDelay}
+        startBlock={detail.startBlock}
+        endBlock={detail.endBlock}
       />
-      {voteCount !== "0" && <CostVote state={voteStatus} />}
       <StatusBar
         agreeCount={agreeVotes}
         disagreeCount={againstVotes}
@@ -46,6 +48,7 @@ const Aside = (props: IAside) => {
         // vote={formatNumber(agreeVotes,"symbol")}
         voteSymbal={symbol}
       />
+      {voteCount !== "0" && <CostVote state={voteStatus} />}
       <Active
         voteStatus={voteStatus}
         owner={detail?.proposer?.id}

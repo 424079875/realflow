@@ -56,5 +56,7 @@ export default {
     yae: "同意",
     nay: "拒绝",
     abstain: "弃权",
+    startDate: "开始日期",
+    endDate: "结束日期",
   },
 };

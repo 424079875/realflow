@@ -56,5 +56,7 @@ export default {
     yae: "YAE",
     nay: "NAY",
     abstain: "Abstain",
+    startDate: "Start date",
+    endDate: "End date",
   },
 };

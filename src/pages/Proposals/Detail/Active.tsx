@@ -107,14 +107,13 @@ const Active = ({
         (voteStatus?.state !== 7 &&
           voteStatus?.state !== 2 &&
           owner === address?.toLocaleLowerCase())) && (
-        <div className="pt-8">
+        <div className="bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5">
           {!isShowQueue && eta !== "0" && (
             <>
               <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.eta")}</h2>
-              <div className="flex gap-3">
+              <div className="flex gap-3 mb-5">
                 <span>{timeStampToDate(eta)}</span>
               </div>
-              <br></br>
             </>
           )}
           <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.active")}</h2>
@@ -139,7 +138,7 @@ const Active = ({
               owner === address?.toLocaleLowerCase() && (
                 <Button
                   loading={loading.cancel}
-                  className="h-auto py-2 px-4 border-error !text-error"
+                  className="h-auto py-2 px-4 border-error !text-error  bg-nav-bg"
                   onClick={confirmCancel}
                 >
                   {t("proposals.detail.cancel")}

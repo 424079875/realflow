@@ -7,11 +7,11 @@ const CostVote = ({state}: {state: multicallResult}) => {
   const params = useParams();
   const {t} = useTranslation();
   return (
-    <div className="pt-8">
+    <div className="bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5">
       <h2 className="pb-3 text-sm tracking-wider">{t("proposals.castVote")}</h2>
       <div>
         {parseInt(state?.state) !== 1 && <span>{t("proposals.closeVote")}</span>}
-        {parseInt(state?.state) === 1 && !state?.getReceipt && (
+        {parseInt(state?.state) == 1 && !state?.getReceipt && (
           <CastVoteButons proposalsId={params.proposalsId || ""} />
         )}
         {parseInt(state?.state) === 1 && state?.getReceipt && <span>{t("proposals.voted")}</span>}

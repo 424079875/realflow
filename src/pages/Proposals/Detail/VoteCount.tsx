@@ -1,20 +1,58 @@
 import Loading from "@/components/library/Loading";
 import {addThousandSeparator} from "@/utils/formate/formateNumber";
-import {useMemo} from "react";
+import {useEffect, useMemo, useState} from "react";
 import {useTranslation} from "react-i18next";
+import {getEthersProvider} from "@/web3/ethersProvider";
+import {formattedTime} from "@/utils/formate/formateDate";
 interface IVoteCount {
   count: string;
   symbol: string;
   loading?: boolean;
-  blockNumber: string;
+  votingDelay: string;
+  startBlock: string;
+  endBlock: string;
 }
 const VoteCount = (props: IVoteCount) => {
-  const {count, symbol, loading = false, blockNumber} = props;
+  const {count, symbol, loading = false, votingDelay, startBlock, endBlock} = props;
   const {t} = useTranslation();
+  const [startDate, setStartDate] = useState<string | null>(null);
+  const [endDate, setEndDate] = useState<string | null>(null);
   const vote = useMemo(() => {
     const isInteger = Number.isInteger(count);
     return isInteger ? count : Number(count).toFixed(0);
   }, [count]);
+  useEffect(() => {
+    fetchBlockTime();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [startBlock, endBlock]);
+  const fetchBlockTime = async () => {
+    try {
+      let resultStartTime: number = 0;
+      let resultEndTime: number = 0;
+      const provider = getEthersProvider();
+      const _startBlockInfo = await provider.getBlock(parseInt(startBlock));
+      const _endBlockInfo = await provider.getBlock(parseInt(endBlock));
+      const block = await provider.getBlockNumber();
+      const currentTime = new Date().getTime();
+      if (_startBlockInfo) {
+        resultStartTime = _startBlockInfo.timestamp * 1000;
+      } else {
+        const seconds = (parseInt(startBlock) - block) * 3;
+        resultStartTime = currentTime + seconds * 1000; // seconds 为正值时，计算未来时间；为负值时，计算过去时间
+      }
+      setStartDate(formattedTime(new Date(resultStartTime).toString()));
+
+      if (_endBlockInfo) {
+        resultEndTime = _endBlockInfo.timestamp * 1000;
+      } else {
+        const seconds = (parseInt(endBlock) - block) * 3;
+        resultEndTime = currentTime + seconds * 1000; // seconds 为正值时，计算未来时间；为负值时，计算过去时间
+      }
+      setEndDate(formattedTime(new Date(resultEndTime).toString()));
+    } catch (err) {
+      console.log("获取区块信息失败", err);
+    }
+  };
   return (
     <div className="bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5">
       <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.info")}</h2>
@@ -28,9 +66,19 @@ const VoteCount = (props: IVoteCount) => {
               {addThousandSeparator(vote)} {symbol}
             </span>
           </div>
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center mb-3">
             <span>{t("proposals.snapshotAt")}</span>
-            <span className="text-text-color font-semibold">{blockNumber}</span>
+            <span className="text-text-color font-semibold">
+              {parseInt(startBlock) - parseInt(votingDelay)}
+            </span>
+          </div>
+          <div className="flex justify-between items-center  mb-3">
+            <span>{t("proposals.detail.startDate")}</span>
+            <span className="text-text-color font-semibold">{startDate}</span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span>{t("proposals.detail.endDate")}</span>
+            <span className="text-text-color font-semibold">{endDate}</span>
           </div>
         </>
       )}

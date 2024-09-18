@@ -49,7 +49,7 @@ const ProposalsItem = (props: IProposalsItem) => {
       className=" w-full text-lg flex-1 mb-5 p-5 block bg-nav-bg rounded-xl relative"
     >
       <div className="font-semibold">{title}</div>
-      <div className="text-sm font-normal pt-2.5 pb-5">{content}</div>
+      <div className="text-sm font-normal mt-2.5 mb-5 line-clamp-3 overflow-hidden">{content}</div>
       <div className="flex items-center justify-between text-xs text-heading">
         {/* <AvatarAddress avatar={avatar} address={address} rounded /> */}
         <span>

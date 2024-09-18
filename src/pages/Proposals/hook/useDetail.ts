@@ -27,7 +27,7 @@ const useDetail = () => {
     if (!params.proposalsId || !params.id) return;
     setLoading(true);
     const detail = await getProposalaDetail(params.proposalsId);
-    console.log("detail", detail);
+    console.log("detail1", detail);
     const metadataInfo = await getMetadataInfo(detail.description);
     const result = {
       ...detail,
@@ -48,6 +48,7 @@ const useDetail = () => {
     setDetail(result);
     setLoading(false);
   };
+
   return {
     loading,
     detail,

@@ -103,7 +103,7 @@ const Execution = (props: IExecution) => {
     setExecutions(list);
   };
   return (
-    <div className="bg-nav-bg rounded-xl p-5">
+    <div className="bg-nav-bg rounded-xl p-5 mb-5">
       <h3 className="pb-4">{t("proposals.create.execution")}</h3>
       <div className="flex flex-col gap-4">
         {executions?.map((item) => (
