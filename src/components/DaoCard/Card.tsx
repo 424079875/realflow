@@ -5,10 +5,10 @@ import {IExplore} from "@/type/explore";
 import "./style.css";
 import Button from "../library/Button";
 export interface IDaoCardAndFun extends IExplore {
-  onFavorite?: (id: string) => void;
+  onFavorite: (id: string) => void;
 }
 const DaoCard2 = (props: IDaoCardAndFun) => {
-  const {id, metadata, proposals} = props;
+  const {id, metadata, proposals, onFavorite} = props;
   console.log("proposals", proposals);
   console.log("proposals", proposals.length);
 
@@ -34,7 +34,14 @@ const DaoCard2 = (props: IDaoCardAndFun) => {
       </div>
       <div className="p-5 flex justify-between items-center">
         <span className="text-xs">149K成员</span>
-        <Button className="!h-[30px] min-w-[75px] border bg-transparent text-xs">加入</Button>
+        <Button
+          className="!h-[30px] min-w-[75px] border bg-transparent text-xs"
+          onClick={() => {
+            onFavorite(id);
+          }}
+        >
+          加入
+        </Button>
       </div>
 
       {/* <CountStatistics className="text-sm font-medium" proposals={proposals.length} votes={votes} /> */}

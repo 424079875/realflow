@@ -4,12 +4,28 @@ import Aside from "./Aside";
 import useDetail from "../hook/useDetail";
 import Loading from "@/components/library/Loading";
 import Execution from "./Execution";
-import {useMemo} from "react";
+import {useEffect, useMemo, useState} from "react";
 import {formatEther} from "viem";
 import VoteList from "./VoteList";
+import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
+import getTokenInfo from "@/web3/methods/getTokenInfo";
 
 const ProposalsDetail = () => {
   const {loading, detail, voteStatus} = useDetail();
+  const {overview} = useDaoBaseInfo();
+  const [symbol, setSymbol] = useState<string>("Vote");
+  const [decimals, setDecimals] = useState<string>("18");
+
+  useEffect(() => {
+    const getToken = async () => {
+      const tokenAddress = overview?.currentStrategy?.strategyReference;
+      if (!tokenAddress) return;
+      const res = await getTokenInfo(tokenAddress);
+      setSymbol(res.symbol);
+      setDecimals(res.decimals);
+    };
+    getToken();
+  }, [overview]);
   console.log("detail", detail);
   const agreeVotes = useMemo(() => {
     return parseFloat(
@@ -29,6 +45,7 @@ const ProposalsDetail = () => {
   const totalVote = useMemo(() => {
     return agreeVotes + againstVotes + abstainVotes;
   }, [agreeVotes, againstVotes, abstainVotes]);
+
   // const createTs = (() => {
   //   const r = formattedTimeDiff(timeStampToDate(detail?.createTimestamp || ""));
   //   return `${r.value} ${t("common." + r.unit)}`;
@@ -65,7 +82,7 @@ const ProposalsDetail = () => {
           calldatas={detail?.calldatas || []}
           values={detail?.values || []}
         />
-        <VoteList id={detail?.id} votes={totalVote} />
+        <VoteList id={detail?.id} votes={totalVote} symbol={symbol} decimals={decimals} />
         {/* <div className="flex items-center pt-6">
             <span className="pr-1">{formatNumber(totalVote, "symbol")}</span>
             <span>{t("proposals.detail.votes")}</span>
@@ -76,7 +93,7 @@ const ProposalsDetail = () => {
             </span>
           </div> */}
       </div>
-      <Aside loading={loading} detail={detail} voteStatus={voteStatus[0]} />
+      <Aside loading={loading} detail={detail} voteStatus={voteStatus[0]} symbol={symbol} />
     </div>
   );
 };

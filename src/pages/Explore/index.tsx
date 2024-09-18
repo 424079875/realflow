@@ -9,7 +9,6 @@ import {addFavorite, removeFavorite} from "@/store/module/favorite";
 import DaoCard2 from "@/components/DaoCard/Card";
 import Input from "@/components/library/Input";
 import {FiSearch} from "react-icons/fi";
-
 const Explore = () => {
   const dispatch = useAppDispatch();
   const {loading, isEmpty, list, getGraph} = useExploreData();
@@ -19,6 +18,7 @@ const Explore = () => {
       setDaoList(list);
     }
   }, [loading, list]);
+
   const onFavorite = (id: string) => {
     //console.log(id);
     const daoListTemp = JSON.parse(JSON.stringify(daoList)) as IExplore[];

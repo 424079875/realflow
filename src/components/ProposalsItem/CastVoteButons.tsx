@@ -33,7 +33,7 @@ const CastVoteButons = ({proposalsId}: {proposalsId: string}) => {
           }`}
           onClick={() => changeIndex(0, 1)}
         >
-          <span className=" flex items-center justify-center">{t("proposals.detail.yae")}</span>
+          <span className=" flex items-center justify-center">{t("proposals.detail.agree")}</span>
         </Button>
         <Button
           className={`bg-transparent rounded-md !w-[76px] !h-[32px] hover:!bg-[#ff7777] ${
@@ -41,7 +41,7 @@ const CastVoteButons = ({proposalsId}: {proposalsId: string}) => {
           }`}
           onClick={() => changeIndex(1, 0)}
         >
-          <span className=" flex items-center justify-center">{t("proposals.detail.nay")}</span>
+          <span className=" flex items-center justify-center">{t("proposals.detail.against")}</span>
         </Button>
         <Button
           className={`bg-transparent rounded-md !w-[76px] !h-[32px] hover:!bg-[#8571FF] ${

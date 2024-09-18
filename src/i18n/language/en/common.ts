@@ -9,6 +9,7 @@ export default {
   quorumMin: "Must be greater than or equal to {{minQuorum}}",
   timeDelyMin: "Timelock delay at least {{minTime}}",
   timeDelyMax: "Timelock delay Up to {{maxTime}}",
+  address: "Address",
   copyAddress: "Copy address",
   sendToken: "Send token",
   confirm: "Confirm",

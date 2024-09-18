@@ -9,6 +9,7 @@ export default {
   quorumMin: "必须大于或等于{{minQuorum}}",
   timeDelyMin: "时间锁定延迟至少{{minTime}}",
   timeDelyMax: "时间锁延迟最多{{maxTime}}",
+  address: "地址",
   copyAddress: "复制地址",
   sendToken: "发送Token",
   confirm: "确定",

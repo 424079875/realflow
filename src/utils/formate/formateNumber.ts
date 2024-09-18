@@ -73,3 +73,7 @@ export const calculateTotalSeconds = (
 
   return totalSeconds;
 };
+
+export const formatTokenAmount = (amount: string, decimals: number | string) => {
+  return parseInt(amount) / Math.pow(10, parseInt(decimals.toString()));
+};

@@ -11,10 +11,11 @@ interface IAside {
   detail: IProposalsDetail;
   loading: boolean;
   voteStatus: multicallResult;
+  symbol: string;
 }
 const Aside = (props: IAside) => {
-  const {detail, voteStatus} = props;
-  const {voteLoading, voteCount, symbol} = useVote(detail.startBlock);
+  const {detail, voteStatus, symbol} = props;
+  const {voteLoading, voteCount} = useVote(detail.startBlock);
   const agreeVotes = useMemo(() => {
     console.log("detail", detail);
     return parseFloat(

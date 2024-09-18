@@ -6,7 +6,10 @@ import {useMediaQuery} from "usehooks-ts";
 import classNames from "classnames";
 import "./style.css";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
-import {setAside} from "@/store/module/common";
+import {setAside, setFollowList} from "@/store/module/common";
+import {useAccount} from "wagmi";
+import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
+import {getFollowList} from "@/api";
 const Layout = () => {
   const dispatch = useAppDispatch();
   const location = useLocation();
@@ -15,6 +18,8 @@ const Layout = () => {
   // const [showAside, setShowAside] = useState<boolean>(true);
   const [showHeader, setShowHeader] = useState<boolean>(true);
   const isPc = useMediaQuery("(min-width: 1012px)");
+  const {address} = useAccount();
+  const {getSignature} = useSignMessageHandler();
   useEffect(() => {
     dispatch(setAside(isPc));
   }, [isPc, dispatch]);
@@ -28,6 +33,19 @@ const Layout = () => {
       setShowHeader(true);
     }
   }, [location, params]);
+
+  useEffect(() => {
+    if (address) {
+      getFollowList({
+        sig: getSignature(),
+        follower: address,
+      }).then((res) => {
+        dispatch(setFollowList(res.data.length > 0 ? res.data : []));
+      });
+    } else {
+      dispatch(setFollowList([]));
+    }
+  }, [address, getSignature, dispatch]);
 
   const changeAside = () => {
     dispatch(setAside(!showAside));

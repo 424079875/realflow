@@ -53,10 +53,11 @@ export default {
     queue: "Queue",
     eta: "TIME LOCK ENDING",
     info: "Information",
-    yae: "YAE",
-    nay: "NAY",
+    agree: "YAE",
+    against: "NAY",
     abstain: "Abstain",
     startDate: "Start date",
     endDate: "End date",
+    voteNum: "Votes",
   },
 };

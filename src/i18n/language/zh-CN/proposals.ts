@@ -53,10 +53,11 @@ export default {
     queue: "序列",
     eta: "锁定结束时间",
     info: "信息",
-    yae: "同意",
-    nay: "拒绝",
+    agree: "同意",
+    against: "拒绝",
     abstain: "弃权",
     startDate: "开始日期",
     endDate: "结束日期",
+    voteNum: "投票数",
   },
 };

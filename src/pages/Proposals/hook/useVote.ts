@@ -3,14 +3,12 @@ import getPastVotes from "@/web3/methods/proposals/getPastVotes";
 import {useAccount} from "wagmi";
 import useDaoBaseInfo from "@/pages/Dao/hook/useDaoBaseInfo";
 import {formatEther} from "viem";
-import getTokenInfo from "@/web3/methods/getTokenInfo";
 
 const useVote = (blockNumber: string) => {
   const {address} = useAccount();
   const {loading, overview} = useDaoBaseInfo();
   const [voteCount, setVoteCount] = useState<string>("0");
-  const [voteLoading, setVoteLoading] = useState<boolean>(true);
-  const [symbol, setSymbol] = useState<string>("Vote");
+  const [voteLoading, setVoteLoading] = useState<boolean>(false);
   useEffect(() => {
     if (!loading && overview.id && address) {
       //console.log("overview", overview);
@@ -28,12 +26,11 @@ const useVote = (blockNumber: string) => {
         //console.log("tokenAddress", tokenAddress);
         const vote = await getPastVotes(tokenAddress, address as `0x${string}`, blockNumber);
         //get vote Name
-        const res = await getTokenInfo(tokenAddress);
-        setSymbol(res.symbol);
+
         //console.log("vote", vote);
         setVoteCount(vote);
       } catch (err) {
-        //console.log("err", err);
+        console.log("err", err);
       }
       setVoteLoading(false);
     },
@@ -49,7 +46,6 @@ const useVote = (blockNumber: string) => {
   return {
     isCreate,
     voteLoading,
-    symbol,
     overview,
     voteCount,
   };

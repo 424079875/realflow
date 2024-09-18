@@ -24,7 +24,7 @@ const CustomButton = () => {
                 return (
                   <Button
                     onClick={openConnectModal}
-                    className="rounded-lg h-[36px]  bg-nav-bg dark:border-white/20"
+                    className="rounded-lg !h-[36px]  bg-nav-bg dark:border-white/20"
                   >
                     <span className="hidden sm:block text-sm">{t("header.connect")}</span>
                     <HiOutlineArrowLeftOnRectangle size={20} className="sm:hidden inline-block" />

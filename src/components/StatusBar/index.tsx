@@ -19,7 +19,7 @@ const StatusBar = ({agreeCount, disagreeCount, abstainCount, voteSymbal}: IStatu
     <div className="w-full bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5 text-[12px]">
       <h2 className=" text-sm tracking-wider">{t("proposals.results")}</h2>
       <div className="flex justify-between items-center gap-2 mt-3 mb-1">
-        <span>{t("proposals.detail.yae")}</span>
+        <span>{t("proposals.detail.agree")}</span>
         <span className="flex items-center gap-1 text-primary-color">
           <span className="pr-1 ">
             {formatNumber(agreeCount.toString(), "symbol")} {voteSymbal}
@@ -43,7 +43,7 @@ const StatusBar = ({agreeCount, disagreeCount, abstainCount, voteSymbal}: IStatu
       </div>
 
       <div className="flex justify-between items-center gap-2 mt-4 mb-1">
-        <span>{t("proposals.detail.nay")}</span>
+        <span>{t("proposals.detail.against")}</span>
         <span className="flex items-center gap-1 text-[#FF7777]">
           <span className="pr-1 ">
             {formatNumber(disagreeCount.toString(), "symbol")} {voteSymbal}
