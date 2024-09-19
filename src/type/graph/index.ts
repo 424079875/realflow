@@ -3,6 +3,7 @@ export type IExploreParams = {limit: number; skip?: number; name?: string};
 
 export interface IIExploreItem {
   id: string;
+  hash: string;
   metadata: string;
   proposals: {id: string}[];
   votes: string;

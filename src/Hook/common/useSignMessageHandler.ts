@@ -14,7 +14,7 @@ const useSignMessageHandler = () => {
         LOCAL_STORAGE_KEY_PREFIX + import.meta.env.VITE_SIGN_DATA,
       );
       if (cachedSignature) {
-        return;
+        return JSON.parse(cachedSignature);
       }
 
       // 否则进行签名
@@ -25,6 +25,7 @@ const useSignMessageHandler = () => {
         LOCAL_STORAGE_KEY_PREFIX + import.meta.env.VITE_SIGN_DATA,
         JSON.stringify(result),
       );
+      return result;
     } catch (err) {
       setError(err?.toString()); // 捕获并设置错误
       setSigning(false); // 重置签名状态

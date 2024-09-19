@@ -4,10 +4,12 @@ import TokenTab from "./TokenTab";
 import useDaoBaseInfo from "../hook/useDaoBaseInfo";
 import Loading from "@/components/library/Loading";
 import StepBox from "@/pages/Create/components/body/StepBox";
-import {t} from "i18next";
+import {useTranslation} from "react-i18next";
 
 const Treasury = () => {
   const {loading, overview} = useDaoBaseInfo();
+  const {t} = useTranslation();
+
   if (loading) {
     return (
       <div className="w-full p-6">

@@ -1,6 +1,6 @@
 import MarkdownRead from "@/components/Markdwon/MarkdownRead";
 import formateAddress from "@/utils/formate/formateAddress";
-import {t} from "i18next";
+import {useTranslation} from "react-i18next";
 interface IProposalsContext {
   title: string;
   address: string;
@@ -8,6 +8,8 @@ interface IProposalsContext {
 }
 const ProposalsContext = (props: IProposalsContext) => {
   const {title, content, address} = props;
+  const {t} = useTranslation();
+
   return (
     <div className=" pb-6 w-full overflow-auto">
       <h3 className="mb-2 px-5 text-[16px] leading-[1.3em]">{title}</h3>

@@ -30,6 +30,34 @@ export const GOVERNOR_OVWEVIEW = gql`
   query ($id: ID = String) {
     governorProject(id: $id) {
       id
+      hash
+      metadata
+      votes
+      proposals {
+        id
+      }
+      currentStrategy {
+        id
+        strategyReference
+        strategyAddr
+        proposalThreshold
+        quorumVotes
+        votingDelay
+        votingPeriod
+      }
+      timelock {
+        id
+        delay
+      }
+    }
+  }
+`;
+
+export const GOVERNOR_OVWEVIEW_BY_HASH = gql`
+  query ($hash: String) {
+    governorProject(hash: $hash) {
+      id
+      hash
       metadata
       votes
       proposals {
@@ -73,6 +101,7 @@ export const DAO_LIST_NAME_SEARCH = gql`
   query ($first: Int!, $skip: Int!, $name: String) {
     governorProjects(first: $first, skip: $skip, where: {name_contains: $name}) {
       id
+      hash
       metadata
       proposals {
         id

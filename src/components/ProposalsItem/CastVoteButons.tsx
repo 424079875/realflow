@@ -4,10 +4,11 @@ import {useState} from "react";
 import {Message} from "@/utils/toast";
 import {useNetwork, useSwitchNetwork} from "wagmi";
 import {chainInfo} from "@/utils/constants/global";
-import {t} from "i18next";
+import {useTranslation} from "react-i18next";
 
 const CastVoteButons = ({proposalsId}: {proposalsId: string}) => {
   const {chain} = useNetwork();
+  const {t} = useTranslation();
   const envChain = chainInfo.chainId;
   const {switchNetwork} = useSwitchNetwork();
   const {voteLoading, castVote, loading} = useCastVote();

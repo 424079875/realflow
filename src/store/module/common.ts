@@ -1,11 +1,13 @@
+import {IExplore} from "@/type/explore";
 import {createSlice} from "@reduxjs/toolkit";
-interface IFollowItem {
+export interface IFollowItem {
   is_admin: boolean;
   space: string;
+  icon_url: string;
 }
 interface IInit {
   showAside: boolean;
-  followList: IFollowItem[];
+  followList: IExplore[];
 }
 const init: IInit = {
   showAside: false,
@@ -18,7 +20,7 @@ export const CommonSlice = createSlice({
     setAside: (state, {payload}: {payload: boolean}) => {
       state.showAside = payload;
     },
-    setFollowList: (state, {payload}: {payload: IFollowItem[]}) => {
+    setFollowList: (state, {payload}: {payload: IExplore[]}) => {
       state.followList = payload;
     },
   },

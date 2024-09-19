@@ -2,9 +2,28 @@ import useDaoBaseInfo from "../hook/useDaoBaseInfo";
 import Loading from "@/components/library/Loading";
 import StepBox from "@/pages/Create/components/body/StepBox";
 import Avatar from "@/components/library/Avatar";
-
+import {getFollowAllUser} from "@/api";
+import {useEffect, useState} from "react";
+import {getAddressAvatar} from "@/utils/getAvatar";
+interface IMember {
+  follower: string;
+  is_admin: boolean;
+}
 const Member = () => {
-  const {loading} = useDaoBaseInfo();
+  const {loading, overview} = useDaoBaseInfo();
+  const [members, setMembers] = useState<IMember[]>([]);
+  useEffect(() => {
+    if (overview?.id) {
+      getFollowAllUser({
+        space: overview?.id,
+      }).then((res) => {
+        if (res.data) {
+          setMembers(res.data);
+          console.log(res.data);
+        }
+      });
+    }
+  }, [overview]);
 
   if (loading) {
     return (
@@ -17,10 +36,17 @@ const Member = () => {
     <div className="flex-1">
       <StepBox title="dao.aside.member">
         <div className="my-6 bg-nav-bg rounded-xl">
-          <div className="border-b last:border-none p-5 flex items-center">
-            <Avatar image={""} rounded={true} className=" flex-shrink-0" />
-            <span className="pl-3 text-xs">uwwq…wesa</span>
-          </div>
+          {members &&
+            members.map((item) => (
+              <div className="border-b last:border-none p-5 flex items-center" key={item.follower}>
+                <Avatar
+                  image={getAddressAvatar(item.follower)}
+                  rounded={true}
+                  className=" flex-shrink-0"
+                />
+                <span className="pl-3 text-xs">{item.follower}</span>
+              </div>
+            ))}
         </div>
       </StepBox>
     </div>

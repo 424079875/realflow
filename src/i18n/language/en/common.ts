@@ -21,4 +21,7 @@ export default {
   minute: "minutes",
   hour: "hours",
   day: "days",
+  join: "Join",
+  joined: "Joined",
+  leave: "Leave",
 };

@@ -8,14 +8,19 @@ import classNames from "classnames";
 import {IExplore} from "@/type/explore";
 import useOverview from "@/pages/Dao/hook/useOverview";
 import Avatar from "@/components/library/Avatar";
-import Button from "@/components/library/Button";
+import {formatNumber} from "@/utils/formate/formateNumber";
+import {getFollowCount} from "@/api";
+import JoinBtn from "@/components/DaoCard/JoinBtn";
+import {useTranslation} from "react-i18next";
 
 const Aside = () => {
+  const {t} = useTranslation();
   const params = useParams();
   const showAside = useAppSelector((state) => state.common.showAside);
   const isPc = useMediaQuery("(min-width: 1012px)");
   const {overview, loading} = useOverview();
   const [daoInfo, setDaoInfo] = useState<IExplore>({} as IExplore);
+  const [count, setCount] = useState<number>(0);
   useEffect(() => {
     if (!loading && overview) {
       //console.log("overview", overview);
@@ -51,6 +56,16 @@ const Aside = () => {
       },
     ];
   }, [params]);
+  useEffect(() => {
+    if (params.id)
+      getFollowCount({
+        spaces: params.id,
+      }).then((res) => {
+        if (res.data) {
+          setCount(res.data[0].count);
+        }
+      });
+  }, [params]);
   return (
     <div
       className={classNames(
@@ -68,12 +83,15 @@ const Aside = () => {
           />
           <div className="ml-3">
             <p className="text-base font-medium">{daoInfo?.metadata?.name}</p>
-            <p className="text-xs font-normal">149K成员</p>
+            <p className="text-xs font-normal">
+              {formatNumber(count ?? 0, "symbol")} {t("dao.member")}
+            </p>
           </div>
         </div>
-        <Button className="!h-[30px] min-w-[75px] border bg-transparent text-xs float-none">
+        <JoinBtn id={params.id ?? ""} hash={daoInfo?.hash} avatar={daoInfo?.metadata?.avatar} />
+        {/* <Button className="!h-[30px] min-w-[75px] border bg-transparent text-xs float-none">
           加入
-        </Button>
+        </Button> */}
       </div>
       <div className="py-6">
         {asideList.map((item) => (

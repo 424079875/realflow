@@ -3,10 +3,11 @@ import Erc20List from "./Erc20List";
 import getTokenList from "@/web3/methods/getTokenList";
 import {ResultItem} from "@/type/dao/token";
 import {formatEther} from "viem";
-import {t} from "i18next";
+import {useTranslation} from "react-i18next";
 
 const TokenTab = ({timelockAddress}: {timelockAddress: string}) => {
   const [tokenList, setTokenList] = useState<ResultItem[]>([]);
+  const {t} = useTranslation();
   useEffect(() => {
     const getTokens = async () => {
       const list = await getTokenList(timelockAddress);

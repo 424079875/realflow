@@ -16,6 +16,8 @@ const Button = (props: PropsWithChildren<IButton>) => {
     loading,
     children,
     onClick,
+    onMouseEnter,
+    onMouseLeave,
   } = props;
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled || loading) return;
@@ -37,6 +39,8 @@ const Button = (props: PropsWithChildren<IButton>) => {
   return (
     <button
       onClick={handleClick}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
       className={classNames(
         "rounded-full leading-[100%] border button h-[46px] outline-0 text-text-color hover:bg-primary-color hover:text-white focus-within:border-border-color bg-global-bg float-left text-center",
         padding,

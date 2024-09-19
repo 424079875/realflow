@@ -6,10 +6,13 @@ import {useMediaQuery} from "usehooks-ts";
 import classNames from "classnames";
 import "./style.css";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
-import {setAside, setFollowList} from "@/store/module/common";
+import {IFollowItem, setAside, setFollowList} from "@/store/module/common";
 import {useAccount} from "wagmi";
 import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
 import {getFollowList} from "@/api";
+import {IExplore} from "@/type/explore";
+import {getGovernorOverviewByHash} from "@/graph";
+import getMetadataInfo from "@/utils/getMetadataInfo";
 const Layout = () => {
   const dispatch = useAppDispatch();
   const location = useLocation();
@@ -37,10 +40,21 @@ const Layout = () => {
   useEffect(() => {
     if (address) {
       getFollowList({
-        sig: getSignature(),
         follower: address,
       }).then((res) => {
-        dispatch(setFollowList(res.data.length > 0 ? res.data : []));
+        if (res.data) {
+          const list: IExplore[] = [];
+          res.data.map(async (item: IFollowItem) => {
+            const followDetail = await getGovernorOverviewByHash(item.space);
+            const metadataInfo = await getMetadataInfo(followDetail.metadata);
+            const result = {
+              ...followDetail,
+              metadata: metadataInfo,
+            } as IExplore;
+            list.push(result);
+          });
+          dispatch(setFollowList(list));
+        }
       });
     } else {
       dispatch(setFollowList([]));

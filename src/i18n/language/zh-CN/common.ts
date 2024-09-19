@@ -21,4 +21,7 @@ export default {
   minute: "分钟",
   hour: "小时",
   day: "天",
+  join: "加入",
+  joined: "已加入",
+  leave: "离开",
 };

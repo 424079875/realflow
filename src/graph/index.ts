@@ -1,6 +1,12 @@
 import {IExploreParams, IIExploreItem, IProjectsItem} from "@/type/graph";
 import {ApolloClient, InMemoryCache} from "@apollo/client/core";
-import {DAO_LIST_NAME_SEARCH, EXPOLRE_QUERY, GOVERNOR_OVWEVIEW, MY_SAPCE_QUERY} from "./queries";
+import {
+  DAO_LIST_NAME_SEARCH,
+  EXPOLRE_QUERY,
+  GOVERNOR_OVWEVIEW,
+  GOVERNOR_OVWEVIEW_BY_HASH,
+  MY_SAPCE_QUERY,
+} from "./queries";
 //
 const baseUrl = import.meta.env.VITE_GRAPH_BASE_URL;
 export const apollo = new ApolloClient({
@@ -61,6 +67,19 @@ export const getGovernorOverview = async (id: string): Promise<IIExploreItem> =>
     const {data} = await apollo.query({
       query: GOVERNOR_OVWEVIEW,
       variables: {id},
+    });
+    //console.log("data", data);
+    return (data?.governorProject as IIExploreItem) || {};
+  } catch (err) {
+    return {} as IIExploreItem;
+  }
+};
+
+export const getGovernorOverviewByHash = async (hash: string): Promise<IIExploreItem> => {
+  try {
+    const {data} = await apollo.query({
+      query: GOVERNOR_OVWEVIEW_BY_HASH,
+      variables: {hash},
     });
     //console.log("data", data);
     return (data?.governorProject as IIExploreItem) || {};
