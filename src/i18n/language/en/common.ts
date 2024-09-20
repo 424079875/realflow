@@ -24,4 +24,5 @@ export default {
   join: "Join",
   joined: "Joined",
   leave: "Leave",
+  timeLine: "TimeLine",
 };

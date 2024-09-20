@@ -55,7 +55,7 @@ export const GOVERNOR_OVWEVIEW = gql`
 
 export const GOVERNOR_OVWEVIEW_BY_HASH = gql`
   query ($hash: String) {
-    governorProject(hash: $hash) {
+    governorProjects(where: {hash: $hash}) {
       id
       hash
       metadata

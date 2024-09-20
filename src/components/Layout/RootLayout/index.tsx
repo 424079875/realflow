@@ -41,19 +41,24 @@ const Layout = () => {
     if (address) {
       getFollowList({
         follower: address,
-      }).then((res) => {
+      }).then(async (res) => {
         if (res.data) {
-          const list: IExplore[] = [];
-          res.data.map(async (item: IFollowItem) => {
+          const promises = res.data.map(async (item: IFollowItem) => {
             const followDetail = await getGovernorOverviewByHash(item.space);
-            const metadataInfo = await getMetadataInfo(followDetail.metadata);
-            const result = {
-              ...followDetail,
+            console.log("followDetail", followDetail);
+
+            const metadataInfo = await getMetadataInfo(followDetail[0].metadata);
+            const result: IExplore = {
+              ...followDetail[0],
               metadata: metadataInfo,
-            } as IExplore;
-            list.push(result);
+            };
+            console.log("result", result);
+            return result; // 返回结果而不是推入 _list
           });
-          dispatch(setFollowList(list));
+
+          // 等待所有 promises 完成
+          const results = await Promise.all(promises);
+          dispatch(setFollowList(results)); // 使用结果数组进行 dispatch
         }
       });
     } else {

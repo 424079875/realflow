@@ -10,7 +10,9 @@ const CostVote = ({state}: {state: multicallResult}) => {
     <div className="bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5">
       <h2 className="pb-3 text-sm tracking-wider">{t("proposals.castVote")}</h2>
       <div>
-        {parseInt(state?.state) !== 1 && <span>{t("proposals.closeVote")}</span>}
+        {parseInt(state?.state) !== 1 && parseInt(state?.state) !== 0 && (
+          <span>{t("proposals.closeVote")}</span>
+        )}
         {parseInt(state?.state) == 1 && !state?.getReceipt && (
           <CastVoteButons proposalsId={params.proposalsId || ""} />
         )}

@@ -75,16 +75,16 @@ export const getGovernorOverview = async (id: string): Promise<IIExploreItem> =>
   }
 };
 
-export const getGovernorOverviewByHash = async (hash: string): Promise<IIExploreItem> => {
+export const getGovernorOverviewByHash = async (hash: string): Promise<IIExploreItem[]> => {
   try {
     const {data} = await apollo.query({
       query: GOVERNOR_OVWEVIEW_BY_HASH,
       variables: {hash},
     });
     //console.log("data", data);
-    return (data?.governorProject as IIExploreItem) || {};
+    return (data?.governorProjects as IIExploreItem[]) || [];
   } catch (err) {
-    return {} as IIExploreItem;
+    return [] as IIExploreItem[];
   }
 };
 

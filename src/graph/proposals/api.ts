@@ -13,6 +13,7 @@ import {
   PERPOSALS_FIRST_THREE_QUERY,
   PERPOSALS_DETAIL_QUERY,
   PERPOSALS_DETAIL_VOTES_QUERY,
+  PERPOSALS_ALL_TIMELINE,
 } from "./queries";
 
 export const getStatusFirstThreeProposals = async (gov: string, status: IProposalsStatus) => {
@@ -62,11 +63,11 @@ export const getStatusAllProposals = async (gov: string, status: IProposalsStatu
     return [] as IGraphGovernoreItem[];
   }
 };
-export const getStatusAllAnyProposals = async (gov: string) => {
+export const getStatusAllAnyProposals = async (gov?: string, title?: string) => {
   try {
     const {data} = await apollo.query({
-      query: PERPOSALS_ALL_ANY_QUERY,
-      variables: {gov},
+      query: gov ? PERPOSALS_ALL_ANY_QUERY : PERPOSALS_ALL_TIMELINE,
+      variables: {gov, title},
     });
     return (data?.governorProposals as IGraphGovernoreItem[]) || [];
   } catch (err) {

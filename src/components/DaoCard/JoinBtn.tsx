@@ -12,12 +12,11 @@ import {getGovernorOverviewByHash} from "@/graph";
 import getMetadataInfo from "@/utils/getMetadataInfo";
 import {IExplore} from "@/type/explore";
 export interface IJoinBtn {
-  id: string;
   hash: string;
   avatar: string;
 }
 const JoinBtn = (props: IJoinBtn) => {
-  const {id, avatar, hash} = props;
+  const {avatar, hash} = props;
   const {t} = useTranslation();
   const followList = useAppSelector((state) => state.common.followList);
   const {signData} = useSignMessageHandler();
@@ -26,8 +25,8 @@ const JoinBtn = (props: IJoinBtn) => {
   const {address} = useAccount();
   const dispatch = useAppDispatch();
   useEffect(() => {
-    setBtnText(followList.some((item) => item.id === id) ? "common.joined" : "common.join");
-  }, [followList, id]);
+    setBtnText(followList.some((item) => item.hash === hash) ? "common.joined" : "common.join");
+  }, [followList, hash]);
   const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     e.preventDefault();
@@ -60,39 +59,44 @@ const JoinBtn = (props: IJoinBtn) => {
     }
   };
   const handleMouseEnter = () => {
-    setBtnText(checkIfSpaceExists(id) ? "common.leave" : "common.join");
+    setBtnText(checkIfSpaceExists(hash) ? "common.leave" : "common.join");
   };
   const handleMouseLeave = () => {
-    setBtnText(checkIfSpaceExists(id) ? "common.joined" : "common.join");
+    setBtnText(checkIfSpaceExists(hash) ? "common.joined" : "common.join");
   };
   const upDateFollowList = () => {
     getFollowList({
       follower: address,
-    }).then((res) => {
+    }).then(async (res) => {
       if (res.data) {
-        const list: IExplore[] = [];
-        res.data.map(async (item: IFollowItem) => {
+        const promises = res.data.map(async (item: IFollowItem) => {
           const followDetail = await getGovernorOverviewByHash(item.space);
-          const metadataInfo = await getMetadataInfo(followDetail.metadata);
-          const result = {
-            ...followDetail,
+          console.log("followDetail", followDetail);
+
+          const metadataInfo = await getMetadataInfo(followDetail[0].metadata);
+          const result: IExplore = {
+            ...followDetail[0],
             metadata: metadataInfo,
-          } as IExplore;
-          list.push(result);
+          };
+          console.log("result", result);
+          return result; // 返回结果而不是推入 _list
         });
-        dispatch(setFollowList(list));
+
+        // 等待所有 promises 完成
+        const results = await Promise.all(promises);
+        dispatch(setFollowList(results)); // 使用结果数组进行 dispatch
       }
     });
   };
 
-  const checkIfSpaceExists = (id: string): boolean => {
-    return followList.some((item) => item.id === id);
+  const checkIfSpaceExists = (hash: string): boolean => {
+    return followList.some((item) => item.hash === hash);
   };
 
   return (
     <Button
       className={`!h-[30px] min-w-[75px] !px-2 flex float-none justify-center items-center border bg-transparent text-xs ${
-        checkIfSpaceExists(id) ? "!bg-primary-color text-white hover:!bg-error" : ""
+        checkIfSpaceExists(hash) ? "!bg-primary-color text-white hover:!bg-error" : ""
       } ${loading ? "hover:!bg-transparent hover:!text-text-color" : ""}`}
       loading={loading}
       disabled={loading}

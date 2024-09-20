@@ -59,7 +59,7 @@ const Settings = () => {
   }, [t]);
   return (
     <div className="flex-1">
-      <StepBox title="dao.aside.treasury"></StepBox>
+      <StepBox title="dao.aside.settings"></StepBox>
       <div className="bg-nav-bg rounded-xl my-5 p-5">
         <h3 className="pb-8">{t("dao.setting.voting")}</h3>
         <div className="grid gap-4 grid-cols-2">

@@ -49,7 +49,7 @@ const Aside = (props: IAside) => {
         // vote={formatNumber(agreeVotes,"symbol")}
         voteSymbal={symbol}
       />
-      {voteCount !== "0" && <CostVote state={voteStatus} />}
+      {voteCount !== "0" && parseInt(voteStatus?.state) !== 0 && <CostVote state={voteStatus} />}
       <Active
         voteStatus={voteStatus}
         owner={detail?.proposer?.id}

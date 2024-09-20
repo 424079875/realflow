@@ -34,15 +34,13 @@ const useDetail = () => {
       metadataInfo: metadataInfo,
     } as IProposalsDetail;
     // get state
-    const votStatusResult = await multicallStatusAndResult(
-      [
-        {
-          proposalId: params.proposalsId.split("|")[0],
-          userAddress: address as string,
-        },
-      ],
-      params.id,
-    );
+    const votStatusResult = await multicallStatusAndResult([
+      {
+        proposalId: params.proposalsId.split("|")[0],
+        userAddress: address as string,
+        contractAddress: params.proposalsId.split("|")[1],
+      },
+    ]);
     setVoteStatus(votStatusResult);
     // get vote result
     setDetail(result);

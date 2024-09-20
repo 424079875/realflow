@@ -57,15 +57,15 @@ const Aside = () => {
     ];
   }, [params]);
   useEffect(() => {
-    if (params.id)
+    if (overview.hash)
       getFollowCount({
-        spaces: params.id,
+        spaces: overview.hash,
       }).then((res) => {
         if (res.data) {
           setCount(res.data[0].count);
         }
       });
-  }, [params]);
+  }, [overview.hash]);
   return (
     <div
       className={classNames(
@@ -81,6 +81,7 @@ const Aside = () => {
             image={daoInfo?.metadata?.avatar}
             className="!rounded-full overflow-hidden !shadow-none"
           />
+
           <div className="ml-3">
             <p className="text-base font-medium">{daoInfo?.metadata?.name}</p>
             <p className="text-xs font-normal">
@@ -88,7 +89,7 @@ const Aside = () => {
             </p>
           </div>
         </div>
-        <JoinBtn id={params.id ?? ""} hash={daoInfo?.hash} avatar={daoInfo?.metadata?.avatar} />
+        <JoinBtn hash={daoInfo?.hash ?? ""} avatar={daoInfo?.metadata?.avatar} />
         {/* <Button className="!h-[30px] min-w-[75px] border bg-transparent text-xs float-none">
           加入
         </Button> */}

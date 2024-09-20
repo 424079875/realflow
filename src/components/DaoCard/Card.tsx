@@ -7,7 +7,6 @@ import {formatNumber} from "@/utils/formate/formateNumber";
 import JoinBtn from "./JoinBtn";
 import {useTranslation} from "react-i18next";
 export interface IDaoCardAndFun extends IExplore {
-  onFavorite: (id: string) => void;
   count?: number;
   hash: string;
 }
@@ -38,7 +37,7 @@ const DaoCard2 = (props: IDaoCardAndFun) => {
         <span className="text-xs">
           {formatNumber(count ?? 0, "symbol")} {t("dao.member")}
         </span>
-        <JoinBtn id={id} hash={hash} avatar={metadata.avatar} />
+        <JoinBtn hash={hash} avatar={metadata.avatar} />
       </div>
 
       {/* <CountStatistics className="text-sm font-medium" proposals={proposals.length} votes={votes} /> */}

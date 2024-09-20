@@ -66,7 +66,7 @@ const ProposalsDetail = () => {
           desc={`${t("common.proposalCreated")} ${createTs}${t("common.timeAgo")}`}
           value={detail?.proposer?.id || ""}
         /> */}
-      <div className="px-4 mx-auto max-w-[640px]">
+      <div className="px-4 mx-auto w-[640px]">
         <div className="bg-nav-bg rounded-xl pt-6 pb-5 mb-5">
           <ProposalsContext
             title={detail?.metadataInfo?.title || ""}

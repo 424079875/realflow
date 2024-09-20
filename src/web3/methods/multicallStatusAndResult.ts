@@ -3,10 +3,10 @@ import {getEthersProvider} from "../ethersProvider";
 import {GovernorAbi} from "@/utils/constants/assets";
 import {chainInfo} from "@/utils/constants/global";
 
-type IGovUser = {proposalId: string; userAddress: string}[];
+type IGovUser = {proposalId: string; userAddress: string; contractAddress: string}[];
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type multicallResult = {state: any; getReceipt: any};
-export const multicallStatusAndResult = async (addressList: IGovUser, govAddress: string) => {
+export const multicallStatusAndResult = async (addressList: IGovUser) => {
   const provider = getEthersProvider();
   const multicall = new Multicall({
     ethersProvider: provider,
@@ -15,8 +15,8 @@ export const multicallStatusAndResult = async (addressList: IGovUser, govAddress
   });
   console.log("1");
   const contractCall: ContractCallContext = {
-    reference: govAddress,
-    contractAddress: govAddress,
+    reference: "",
+    contractAddress: "",
     abi: GovernorAbi,
     calls: [],
   };
@@ -29,6 +29,8 @@ export const multicallStatusAndResult = async (addressList: IGovUser, govAddress
           methodParameters: [item.proposalId, item.userAddress],
         });
     }
+    contractCall.reference = item.contractAddress;
+    contractCall.contractAddress = item.contractAddress;
     contractCall.calls.push({
       reference: `${item.proposalId}`,
       methodName: "state",
@@ -41,9 +43,9 @@ export const multicallStatusAndResult = async (addressList: IGovUser, govAddress
   console.log("results", results);
   const list: multicallResult[] = [];
   if (results) {
-    const simpleResults = results.results[govAddress].callsReturnContext;
-
     addressList.map((address) => {
+      const simpleResults = results.results[address.contractAddress].callsReturnContext;
+
       const currentResults = simpleResults.filter((item) => item.reference === address.proposalId);
       const obj = {
         state: currentResults.find((item) => item.methodName === "state")?.returnValues[0],

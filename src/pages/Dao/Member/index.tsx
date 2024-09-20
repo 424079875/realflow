@@ -13,9 +13,9 @@ const Member = () => {
   const {loading, overview} = useDaoBaseInfo();
   const [members, setMembers] = useState<IMember[]>([]);
   useEffect(() => {
-    if (overview?.id) {
+    if (overview?.hash) {
       getFollowAllUser({
-        space: overview?.id,
+        space: overview?.hash,
       }).then((res) => {
         if (res.data) {
           setMembers(res.data);
@@ -23,7 +23,7 @@ const Member = () => {
         }
       });
     }
-  }, [overview]);
+  }, [overview.hash]);
 
   if (loading) {
     return (

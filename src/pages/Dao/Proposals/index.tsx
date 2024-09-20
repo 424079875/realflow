@@ -8,14 +8,14 @@ import Input from "@/components/library/Input";
 import {FiSearch} from "react-icons/fi";
 
 const Proposals = () => {
-  const {status, voteCount, voteLoading, proposalsList, proposalsLoading, setStatus} =
-    useProposals();
+  const {status, voteCount, voteLoading, proposalsList, proposalsLoading, setStatus, setSearch} =
+    useProposals(false);
   const changeStatua = (status: IStatus) => {
     setStatus(status);
   };
   const changeSearch = (e: React.FocusEvent<HTMLInputElement>) => {
     // e.target.value
-    console.log(e);
+    setSearch(e.target.value);
   };
   return (
     <div className="flex-1">

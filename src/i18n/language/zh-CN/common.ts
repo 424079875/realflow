@@ -24,4 +24,5 @@ export default {
   join: "加入",
   joined: "已加入",
   leave: "离开",
+  timeLine: "时间线",
 };

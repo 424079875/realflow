@@ -4,7 +4,6 @@ import Home from "@/pages/Home/Home2";
 import RootLayout from "@/components/Layout/RootLayout";
 import DaoLayout from "@/components/Layout/DaoLayout";
 import RouterLoading from "./Loading";
-import SettingLayout from "@/components/Layout/SettingLayout";
 interface IRoute {
   path: string;
   component: FC; // Use FC (FunctionComponent) type for component
@@ -28,6 +27,10 @@ const MyRoute: FC = () => {
         {
           path: "/create",
           component: lazy(() => import("@/pages/Create")),
+        },
+        {
+          path: "/timeline",
+          component: lazy(() => import("@/pages/Timeline")),
         },
         {
           path: "/:id",
@@ -55,20 +58,20 @@ const MyRoute: FC = () => {
             },
           ],
         },
-        {
-          path: "/setting",
-          component: SettingLayout,
-          children: [
-            {
-              path: "/setting",
-              component: lazy(() => import("@/pages/Setting")),
-            },
-            {
-              path: "/setting/contracts",
-              component: lazy(() => import("@/pages/Setting/Contacts")),
-            },
-          ],
-        },
+        // {
+        //   path: "/setting",
+        //   component: SettingLayout,
+        //   children: [
+        //     // {
+        //     //   path: "/setting",
+        //     //   component: lazy(() => import("@/pages/Setting")),
+        //     // },
+        //     {
+        //       path: "/setting/contracts",
+        //       component: lazy(() => import("@/pages/Setting/Contacts")),
+        //     },
+        //   ],
+        // },
 
         {
           path: "/:id/create",

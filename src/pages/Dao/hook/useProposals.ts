@@ -1,6 +1,5 @@
 import {useEffect, useState} from "react";
 import useDaoBaseInfo from "./useDaoBaseInfo";
-import {useParams} from "react-router-dom";
 import {IProposalsItem, IStatus} from "@/type/proposals";
 import {
   getStatusAllAnyProposals,
@@ -15,11 +14,11 @@ import getMetadataInfo from "@/utils/getMetadataInfo";
 import {IProposalsMetadata} from "@/type/metadata";
 import {multicallStatusAndResult} from "@/web3/methods/multicallStatusAndResult";
 
-const useProposals = (isGetDelegatee: boolean = true) => {
-  const {id} = useParams();
+const useProposals = (isGetDelegatee: boolean = true, isTimeLine: boolean = false) => {
   const {address} = useAccount();
   const {loading, overview} = useDaoBaseInfo();
   const [status, setStatus] = useState<IStatus>("Any");
+  const [seacrch, setSearch] = useState<string>("");
   const [originProposalsList, setOriginProposalsList] = useState<IProposalsItem[]>([]);
   const [proposalsLoading, setProposalsLoading] = useState<boolean>(false);
   const [voteLoading, setVoteLoading] = useState<boolean>(false);
@@ -28,11 +27,21 @@ const useProposals = (isGetDelegatee: boolean = true) => {
   const [symbol, setSymbol] = useState<string>("Vote");
   const [isEmpty, setIsEmpty] = useState<boolean>(false);
   useEffect(() => {
-    if (id) {
+    if (overview.id) {
       getData();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [overview.id]);
+  // useEffect(() => {
+  //   if (isTimeLine) {
+  //     getData();
+  //   }
+  // }, [isTimeLine]);
+  // useEffect(() => {
+  //   if (seacrch!= null) {
+  //     getData();
+  //   }
+  // }, [seacrch]);
   useEffect(() => {
     if (!loading && overview.id && address && isGetDelegatee) {
       // get vote;
@@ -72,10 +81,11 @@ const useProposals = (isGetDelegatee: boolean = true) => {
       return {
         proposalId: item.id.split("|")[0],
         userAddress: address as string,
+        contractAddress: item.id.split("|")[1],
       };
     });
     console.log("multicallList", multicallList);
-    const stateResult = await multicallStatusAndResult(multicallList, id as string);
+    const stateResult = await multicallStatusAndResult(multicallList);
     console.log("stateResult", stateResult);
     for (let i = 0; i < list.length; i++) {
       list[i].status = stateResult[i].state;
@@ -116,8 +126,10 @@ const useProposals = (isGetDelegatee: boolean = true) => {
   //   return result || [];
   // };
   const getAnyProposals = async () => {
-    if (!id) return;
-    const res = await getStatusAllAnyProposals(id);
+    const res = await getStatusAllAnyProposals(
+      isTimeLine ? overview.id : undefined,
+      seacrch.toString(),
+    );
     const result = (await Promise.all(
       res?.map(async (item) => {
         const metadataInfo = (await getMetadataInfo(item.description)) as IProposalsMetadata;
@@ -155,6 +167,7 @@ const useProposals = (isGetDelegatee: boolean = true) => {
     voteLoading,
     isEmpty,
     setStatus,
+    setSearch,
   };
 };
 

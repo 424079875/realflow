@@ -4,8 +4,7 @@ import useExploreData from "./hook/useExploreData";
 import {IExplore} from "@/type/explore";
 import Loading from "@/components/library/Loading";
 import Empty from "../../components/Empty";
-import {useAppDispatch, useAppSelector} from "@/store/hook";
-import {addFavorite, removeFavorite} from "@/store/module/favorite";
+import {useAppSelector} from "@/store/hook";
 import DaoCard2 from "@/components/DaoCard/Card";
 import Input from "@/components/library/Input";
 import {FiSearch} from "react-icons/fi";
@@ -16,7 +15,6 @@ interface ICountItem {
 }
 
 const Explore = () => {
-  const dispatch = useAppDispatch();
   const {loading, isEmpty, list, getGraph} = useExploreData();
   const [daoList, setDaoList] = useState<IExplore[]>([]);
   const [countList, setCountList] = useState<ICountItem[]>([]);
@@ -27,7 +25,7 @@ const Explore = () => {
       setDaoList(list);
       if (list.length > 0) {
         getFollowCount({
-          spaces: list.map((item) => item.id).join(","),
+          spaces: list.map((item) => item.hash).join(","),
         }).then((res) => {
           if (res.data) {
             setCountList(res.data);
@@ -36,19 +34,6 @@ const Explore = () => {
       }
     }
   }, [loading, list, followList]);
-  const onFavorite = (id: string) => {
-    //console.log(id);
-    const daoListTemp = JSON.parse(JSON.stringify(daoList)) as IExplore[];
-    const favorite = daoListTemp.find((item) => item.id === id);
-    if (favorite) {
-      favorite.isFavorite = !favorite.isFavorite;
-      setDaoList(daoListTemp);
-      if (favorite.isFavorite) {
-        return dispatch(addFavorite({id: favorite.id, avatar: favorite.metadata.avatar}));
-      }
-      dispatch(removeFavorite({id: favorite.id, avatar: favorite.metadata.avatar}));
-    }
-  };
   const changeSearch = (e: React.FocusEvent<HTMLInputElement>) => {
     getGraph(e.target.value);
   };
@@ -70,8 +55,7 @@ const Explore = () => {
             <DaoCard2
               key={item.id}
               {...item}
-              count={countList.find((element) => element.space === item.id)?.count}
-              onFavorite={onFavorite}
+              count={countList.find((element) => element.space === item.hash)?.count}
             />
           ))}
       </div>
