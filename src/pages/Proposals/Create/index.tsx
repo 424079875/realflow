@@ -12,9 +12,12 @@ import {useTranslation} from "react-i18next";
 import {useAccount, useNetwork, useSwitchNetwork} from "wagmi";
 import {useConnectModal} from "@rainbow-me/rainbowkit";
 import {chainInfo} from "@/utils/constants/global";
+import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
+import {follow} from "@/api";
+import {upDateFollowList} from "@/store/module/common";
 
 const CreateProposals = () => {
-  const {isDisconnected} = useAccount();
+  const {isDisconnected, address} = useAccount();
   const {chain} = useNetwork();
   const envChain = chainInfo.chainId;
   const {switchNetwork} = useSwitchNetwork();
@@ -34,6 +37,8 @@ const CreateProposals = () => {
     const isCan = !!(title && content);
     return isCan;
   }, [title, content, isCreate]);
+  const {signData} = useSignMessageHandler();
+  const followList = useAppSelector((state) => state.common.followList);
   const changeMarkdown = (value: string) => {
     dispatch(setContent(value));
   };
@@ -43,10 +48,25 @@ const CreateProposals = () => {
   const changeDiscustion = (e: React.FocusEvent<HTMLInputElement>) => {
     dispatch(setDiscustion(e.target.value));
   };
-  const onPublish = () => {
+  const onPublish = async () => {
     if (isDisconnected) {
       return openConnectModal && openConnectModal();
     }
+    if (!followList.some((item) => item.hash === overview.hash)) {
+      const sig = await signData();
+      if (sig) {
+        follow({
+          sig: sig,
+          space: overview.hash,
+          follower: address,
+        }).then(() => {
+          dispatch(upDateFollowList());
+        });
+      } else {
+        return;
+      }
+    }
+
     if (chain?.id !== envChain) {
       return switchNetwork && switchNetwork(envChain);
     }
@@ -62,14 +82,14 @@ const CreateProposals = () => {
           </span>
         )}
         <FormItem label={"proposals.create.title"}>
-          <Input defaultValue={title} onBlurCapture={changeTitle} />
+          <Input defaultValue={title} onChange={changeTitle} />
         </FormItem>
         <EditBox defaultValue={content} onChangeMarkdwon={changeMarkdown} />
         <FormItem className="pt-6" label={"proposals.create.discustion"}>
           <Input
-            placeholder="eg. https://t.me/pegoofficial"
+            placeholder="https://t.me/xxx"
             defaultValue={discustion}
-            onBlurCapture={changeDiscustion}
+            onChange={changeDiscustion}
           />
         </FormItem>
         <Excution overview={overview} />

@@ -18,9 +18,11 @@ import createUploadDark from "@/assets/images/create/upload_img_dark.svg";
 
 import ethereumIcon from "@/assets/images/chain/ethereum.svg";
 import pegoIcon from "@/assets/images/chain/pego.svg";
+import pdaIcon from "@/assets/images/chain/pda.png";
 import agreeIcon from "@/assets/images/agree.svg";
 
 import w3walletIcon from "@/assets/images/wallet/w3wallet.png";
+import athenaWalletIcon from "@/assets/images/wallet/athenaWallet.png";
 //abi
 import factotyAbi from "@/web3/abi/Factory.json";
 import votesCompAbi from "@/web3/abi/VotesComp.json";
@@ -58,8 +60,10 @@ export const CreateUploadDark = createUploadDark;
 // chain
 export const EthereumIcon = ethereumIcon;
 export const PegoIcon = pegoIcon;
+export const PdaIcon = pdaIcon;
 
 export const W3walletIcon = w3walletIcon;
+export const AthenaWalletIcon = athenaWalletIcon;
 
 //agree icon
 export const AgreeIcon = agreeIcon;

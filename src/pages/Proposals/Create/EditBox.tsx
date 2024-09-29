@@ -45,7 +45,7 @@ const EditBox = (props: IEditBox) => {
   return (
     <>
       <Tab
-        className="!px-0"
+        className="!px-0 !text-[12px] !font-normal"
         showBottomBorder={false}
         tabsList={editTab}
         defaultTab={currentTab}

@@ -1,7 +1,8 @@
-import {IContractCall, IValueInput} from "@/type/store/proposals/proposalsCreat";
+import {IContractCall} from "@/type/store/proposals/proposalsCreat";
 import classNames from "classnames";
 
 const TranstionItemMore = ({showMore, infoTemp}: {showMore: boolean; infoTemp: IContractCall}) => {
+  console.log(infoTemp);
   return (
     <div
       className={classNames(
@@ -19,21 +20,11 @@ const TranstionItemMore = ({showMore, infoTemp}: {showMore: boolean; infoTemp: I
           <span className=" text-text-color">{infoTemp.functionName}</span>
           <ul className="pt-2">
             {infoTemp.inputValues.map((i) => {
-              if (!Array.isArray(i.value)) {
-                return (
-                  <li className="pb-1 text-sm" key={i.label + i.value}>
-                    {i.label + ":" + i.value}
-                  </li>
-                );
-              } else {
-                return (i.value as IValueInput[]).map((ii) => {
-                  return (
-                    <li className="pb-1 text-sm" key={ii.label + ii.value}>
-                      {ii.label + ":" + ii.value}
-                    </li>
-                  );
-                });
-              }
+              return (
+                <li className="pb-1 text-sm" key={i.label + i.value}>
+                  {i.label + ": " + i.value}
+                </li>
+              );
             })}
           </ul>
         </div>

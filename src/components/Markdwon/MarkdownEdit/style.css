@@ -21,3 +21,6 @@
 .rc-md-editor .rc-md-navigation .button-wrap .button:hover {
   color: var(--link-color);
 }
+.rc-md-editor .editor-container .sec-md .input {
+  background: var(--nav-color);
+}

@@ -2,7 +2,6 @@ import FormItem from "@/components/Form/FormItem";
 import Input from "@/components/library/Input";
 import useTimeLock from "@/pages/Create/hook/useTimeLock";
 import {useAppSelector} from "@/store/hook";
-import classNames from "classnames";
 import {useEffect} from "react";
 import {useTranslation} from "react-i18next";
 const TimeLock = () => {
@@ -19,8 +18,14 @@ const TimeLock = () => {
   }, [errorMsg]);
   return (
     <div>
-      <span className={`text-xs`}>{t("create.execution.timelockDelay")} *</span>
-      <div className={classNames("flex mt-1")}>
+      <FormItem
+        className="mb-0"
+        label="create.execution.timelockDelay"
+        isRequire
+        tipText={"create.execution.timelockDelayTip"}
+      />
+      {/* <span className={`text-xs`}>{t("create.execution.timelockDelay")} *</span> */}
+      <div className="flex">
         <FormItem className="!mb-0 mr-3">
           <Input
             placeholder="0"

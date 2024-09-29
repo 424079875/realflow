@@ -27,11 +27,16 @@ const LinkItem = (props: ILinkItem) => {
       to={path}
       onClick={changeRouter}
       className={classNames(
-        "flex items-center py-3 space-x-3",
+        "flex items-center md:py-3 max-md:pt-3 md:space-x-3 max-md:px-3 max-md:flex-col-reverse",
         isActive ? "font-medium" : "font-normal",
       )}
     >
-      <div className={classNames("trapezoid", !isActive ? "!bg-transparent" : "")}></div>
+      <span
+        className={classNames(
+          "trapezoid items-center max-md:-rotate-90 ",
+          !isActive ? "!bg-transparent" : "",
+        )}
+      ></span>
       <span>{t(name)}</span>
     </Link>
   );

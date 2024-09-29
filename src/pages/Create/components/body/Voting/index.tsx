@@ -30,8 +30,14 @@ const Voting = () => {
   const isErros = useMemo(() => {
     //console.log(errors);
     //console.log(errors.delay && errors.maxDuration && errors.minDuration);
-    return !errors.delay && !errors.minDuration && !isRangeError;
-  }, [errors, isRangeError]);
+    return (
+      votings.delay.length > 0 &&
+      votings.maxDuration.length > 0 &&
+      !errors.delay &&
+      !errors.minDuration &&
+      !isRangeError
+    );
+  }, [errors, isRangeError, votings.delay, votings.maxDuration]);
 
   const changeValue = (type: IType, e: React.ChangeEvent<HTMLInputElement>) => {
     console.log(type, e.target.value);
@@ -56,6 +62,8 @@ const Voting = () => {
         error={errors["delay"]}
         label={t("create.voting.delay")}
         errorMsg={errorMessage}
+        isRequire
+        tipText="create.voting.delayTip"
       >
         <Input defaultValue={votings.delay} onChange={(e) => changeValue("delay", e)} />
       </FormItem>
@@ -93,6 +101,8 @@ const Voting = () => {
         error={errors["maxDuration"]}
         label={t("create.voting.maxDuration")}
         errorMsg={isRangeError ? rangeErrorMessage : errorMessage}
+        isRequire
+        tipText="create.voting.maxDurationTip"
       >
         <Input defaultValue={votings.maxDuration} onChange={(e) => changeValue("maxDuration", e)} />
       </FormItem>

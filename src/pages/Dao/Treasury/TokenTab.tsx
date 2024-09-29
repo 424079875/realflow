@@ -4,10 +4,24 @@ import getTokenList from "@/web3/methods/getTokenList";
 import {ResultItem} from "@/type/dao/token";
 import {formatEther} from "viem";
 import {useTranslation} from "react-i18next";
+import useDefaultToken from "@/Hook/common/useDefaultToken";
+import {IListItem} from "@/feature/Modal/ListItem";
 
 const TokenTab = ({timelockAddress}: {timelockAddress: string}) => {
-  const [tokenList, setTokenList] = useState<ResultItem[]>([]);
+  const {info} = useDefaultToken(timelockAddress);
+  const toResultItemType = (item: IListItem) => {
+    return {
+      decimals: "18",
+      balance: item.balance ?? "0",
+      contractAddress: item.value,
+      name: item.desc,
+      symbol: item.label,
+      type: "ERC-20",
+    } as ResultItem;
+  };
+  const [tokenList, setTokenList] = useState<ResultItem[]>([toResultItemType(info)]);
   const {t} = useTranslation();
+
   useEffect(() => {
     const getTokens = async () => {
       const list = await getTokenList(timelockAddress);
@@ -18,12 +32,12 @@ const TokenTab = ({timelockAddress}: {timelockAddress: string}) => {
             item.type === "ERC-20" ? formatEther(item.balance as unknown as bigint) : item.balance,
         };
       });
-      setTokenList(newList);
+      setTokenList([toResultItemType(info), ...newList]);
     };
     if (timelockAddress) {
       getTokens();
     }
-  }, [timelockAddress]);
+  }, [info, timelockAddress]);
   const erc20List = useMemo(() => {
     return tokenList.filter((item) => item.type === "ERC-20");
   }, [tokenList]);

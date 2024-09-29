@@ -47,11 +47,7 @@ const TranstionItem = (props: ITranstionItempProps) => {
       <ExcutionItem
         showBorder={false}
         useTrasnlation={false}
-        className={classNames(
-          "!rounded-none !mt-0 border-t ",
-          showEdit && "first:border-none",
-          className,
-        )}
+        className={classNames("!mt-0 border", showEdit && "first:border-none", className)}
         icon={
           <div className=" text-secourd-text-color">
             <HiOutlineCash size={20} />
@@ -100,11 +96,16 @@ const TranstionItem = (props: ITranstionItempProps) => {
   // }
   const infoTemp = info as IContractCall;
   return (
-    <div className={classNames(showType === "detail" && "flex flex-col border rounded-lg")}>
+    <div
+      className={classNames(
+        showType === "detail" && "flex flex-col border rounded-lg",
+        showType === "create" && " border-t first-of-type:border-t-0",
+      )}
+    >
       <ExcutionItem
         useTrasnlation={false}
         showBorder={false}
-        className={classNames("!rounded-none !mt-0", className)}
+        className={classNames("!rounded-none !mt-0 ", className)}
         icon={
           <div>
             <HiOutlineCode size={20} />

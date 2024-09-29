@@ -20,10 +20,10 @@ import {
 } from "@/store/module/proposals";
 import ContractCallModal, {IContractCallModalRef} from "@/feature/Modal/ContractCallModal";
 import {IContractCall, ISendTokenStore} from "@/type/store/proposals/proposalsCreat";
-import {IIExploreItem} from "@/type/graph";
 import SendNftModal, {ISendNftModalRef} from "@/feature/Modal/SendNftModal";
+import {IExplore} from "@/type/explore";
 
-const Excution = ({overview}: {overview: IIExploreItem}) => {
+const Excution = ({overview}: {overview: IExplore}) => {
   //console.log("Excution -->overview", overview);
 
   const {t} = useTranslation();
@@ -48,8 +48,8 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
     console.log(item);
   };
   const onEditTranstion = (type: ITranstionType, info: ISendTokenStore | IContractCall) => {
-    //console.log(type);
-    //console.log(info);
+    // console.log(type);
+    // console.log(info);
     if (type === "token") {
       const infoTemp = info as ISendTokenStore;
       dispatch(
@@ -79,9 +79,9 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
     }
   };
 
-  const onDeleteTranstion = (type: ITranstionType, info: ISendTokenStore | IContractCall) => {
-    console.log(type);
-    //console.log(info);
+  const onDeleteTranstion = (info: ISendTokenStore | IContractCall) => {
+    // console.log(transtionList);
+    // console.log(info);
     dispatch(setTranstionList(transtionList.filter((transtion) => transtion.id !== info.id)));
   };
 
@@ -91,7 +91,7 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
   };
   return (
     <div className="bg-nav-bg p-5 rounded-xl">
-      <h3>{t("proposals.create.execution")}</h3>
+      <div className="text-[12px]">{t("proposals.create.execution")}</div>
       <ExcutionItem
         icon={<HiOutlineChip size={20} />}
         lab={"proposals.create.timeExcution"}
@@ -133,7 +133,7 @@ const Excution = ({overview}: {overview: IIExploreItem}) => {
                     showEdit
                     key={index}
                     {...item}
-                    onDelete={() => onDeleteTranstion(item.type, item.info)}
+                    onDelete={() => onDeleteTranstion(item.info)}
                     onEdit={() => onEditTranstion(item.type, item.info)}
                   />
                 );

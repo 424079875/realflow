@@ -22,8 +22,8 @@ export default {
     statusDescription: "提案状态",
     status: {
       any: "全部",
-      active: "投票中",
-      close: "投票结束",
+      active: "活跃",
+      close: "已关闭",
       pending: "公示期",
     },
   },

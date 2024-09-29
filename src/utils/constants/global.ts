@@ -1,4 +1,4 @@
-import {PegoIcon} from "./assets";
+import {PdaIcon, PegoIcon} from "./assets";
 export enum SupportedChainId {
   PEGO = 20201022,
   PEGO_TESTNET = 123456,
@@ -29,7 +29,7 @@ const _chainList = {
   [SupportedChainId.PDA_TESTNET]: {
     name: "Pandora Testnet",
     chainId: SupportedChainId.PDA_TESTNET,
-    icon: PegoIcon,
+    icon: PdaIcon,
     symbol: "PDA",
     weth: "0xa1B5135e7c91fb0177Cb111096E44AE53a01d6d1", // TODO - Wrapped PDA (WPDA) contract address
     scan: "https://scan-testnet.pandorachain.org",

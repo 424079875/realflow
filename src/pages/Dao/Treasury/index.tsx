@@ -5,10 +5,13 @@ import useDaoBaseInfo from "../hook/useDaoBaseInfo";
 import Loading from "@/components/library/Loading";
 import StepBox from "@/pages/Create/components/body/StepBox";
 import {useTranslation} from "react-i18next";
+import {useMediaQuery} from "usehooks-ts";
+import formateAddress from "@/utils/formate/formateAddress";
 
 const Treasury = () => {
   const {loading, overview} = useDaoBaseInfo();
   const {t} = useTranslation();
+  const isPc = useMediaQuery("(min-width: 768px)");
 
   if (loading) {
     return (
@@ -27,8 +30,8 @@ const Treasury = () => {
         <div className="mt-6 mb-5 p-5 bg-nav-bg rounded-xl flex items-center justify-between">
           <div>
             <div className="font-semibold">{t("dao.treasuryAddress")}</div>
-            <div className="flex items-center">
-              {overview?.timelock?.id}{" "}
+            <div className="flex items-center ">
+              {isPc ? overview?.timelock?.id : formateAddress(overview?.timelock?.id)}{" "}
               <CopyButton
                 text={overview?.timelock?.id}
                 className="border-none !w-8 !h-8 !bg-transparent hover:!text-primary-color"

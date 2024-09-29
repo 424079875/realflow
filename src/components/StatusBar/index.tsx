@@ -16,9 +16,9 @@ const StatusBar = ({agreeCount, disagreeCount, abstainCount, voteSymbal}: IStatu
   const disagreePercentage = (disagreeCount / totalVotes) * 100 || 0;
   const abstainPercentage = (abstainCount / totalVotes) * 100 || 0;
   return (
-    <div className="w-full bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5 text-[12px]">
-      <h2 className=" text-sm tracking-wider">{t("proposals.results")}</h2>
-      <div className="flex justify-between items-center gap-2 mt-3 mb-1">
+    <div className="w-full bg-nav-bg text-sm rounded-xl p-4 shadow-cardShow mb-5 text-[12px]">
+      <h2 className=" text-base tracking-wider">{t("proposals.results")}</h2>
+      <div className="flex justify-between items-center gap-2 mt-4 mb-1">
         <span>{t("proposals.detail.agree")}</span>
         <span className="flex items-center gap-1 text-primary-color">
           <span className="pr-1 ">

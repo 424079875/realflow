@@ -10,7 +10,9 @@ interface ICopyButton extends AnchorHTMLAttributes<HTMLDivElement> {
 const CopyButton = (props: ICopyButton) => {
   const {t} = useTranslation();
   const {text, className = ""} = props;
-  const copyText = () => {
+  const copyText = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    e.preventDefault();
     copy(text);
   };
   return (

@@ -11,6 +11,7 @@ import {Message} from "@/utils/toast";
 import {formatInput, formatValue, getContractMethods} from "@/web3/methods/getContractMethods";
 import {forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
+import checkAddress from "@/utils/checkAddress";
 export interface IContractCallModalRef {
   open: () => void;
   close: () => void;
@@ -88,25 +89,38 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
     dispatch(setContractCallItem({functionName: value.value}));
   };
   const changeContractAddress = (address: string) => {
-    dispatch(
-      setContractCallItem({
-        contractAddress: address,
-      }),
-    );
+    if (checkAddress(address)) {
+      dispatch(
+        setContractCallItem({
+          contractAddress: address,
+        }),
+      );
+    } else {
+      dispatch(
+        setContractCallItem({
+          abi: [],
+          originAbi: [],
+          contractAddress: "",
+        }),
+      );
+      setIsEmpty(true);
+    }
   };
   const confirmContractCall = () => {
     //console.log("inputValues", inputValues);
+    if (abiList.length == 0) return Message.error(t("proposals.create.notAbi"));
+    if (!functionName) return Message.error(t("proposals.create.notMethod"));
     if (inputList.length !== inputValues.length) return Message.error(t("create.reuqire"));
     const transtionListTemp = JSON.parse(JSON.stringify(transtionList)) as ITranstionItem[];
-    const id = trasntionId
-      ? trasntionId
-      : contractAddress + functionName + inputValues.map((item) => item.value).join("");
+    const newId = contractAddress + functionName + inputValues.map((item) => item.value).join("");
+    const id = trasntionId ?? newId;
     //console.log("id", id);
     const index = transtionListTemp.findIndex((transtion) => transtion.id === id);
     //console.log("index", index);
     if (index !== -1) {
+      transtionListTemp[index].id = newId;
       transtionListTemp[index].info = {
-        id: contractAddress + functionName + inputValues.map((item) => item.value).join(""),
+        id: newId,
         abi: abiList,
         originAbi: originAbi,
         contractAddress,
@@ -116,10 +130,10 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
       };
     } else {
       transtionListTemp.push({
-        id: id,
+        id: newId,
         type: "contract",
         info: {
-          id: id,
+          id: newId,
           originAbi: originAbi,
           abi: abiList,
           contractAddress,
@@ -192,10 +206,10 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
           onChange={changeContractAddress}
         />
         {abiList.length > 0 && (
-          <div className="max-h-[300px] overflow-y-auto">
+          <div className="max-h-[500px] overflow-y-auto">
             <FormItem label={"proposals.create.method"}>
               <Select
-                className=" !pl-0"
+                className="!p-4"
                 list={methodList}
                 defaultSelect={functionName}
                 onChange={changeSelect}
@@ -212,7 +226,7 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
           </div>
         )}
         <div className="h-[46px]">
-          <Button className="w-full" onClick={confirmContractCall}>
+          <Button className="w-full" loading={isLoading} onClick={confirmContractCall}>
             {t("common.confirm")}
           </Button>
         </div>

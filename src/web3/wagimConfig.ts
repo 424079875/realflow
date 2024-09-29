@@ -4,14 +4,14 @@ import {publicProvider} from "wagmi/providers/public";
 import {
   injectedWallet,
   metaMaskWallet,
-  bitKeepWallet,
   okxWallet,
-  walletConnectWallet,
+  // walletConnectWallet,
 } from "@rainbow-me/rainbowkit/wallets";
 import {w3wallet} from "@components/CustomWallet/W3Wallet";
 import {pandoraTestnetChain} from "./pegoChainInfo";
+import {athenaWallet} from "@/components/CustomWallet/AthenaWallet";
 export const {chains, publicClient} = configureChains([pandoraTestnetChain], [publicProvider()]);
-const projectId = "ff4de61f63230b6490dc1dbdfe2db063"; // TODO - relavant projectId in cloud.walletconnect.com
+const projectId = "f4b8af81d7f1e5c79ce171505fc86fe1"; // TODO - relavant projectId in cloud.walletconnect.com
 
 const connectors = connectorsForWallets([
   {
@@ -26,15 +26,12 @@ const connectors = connectorsForWallets([
         projectId,
         chains,
       }),
-      bitKeepWallet({
-        projectId,
-        chains,
-      }),
       okxWallet({
         projectId,
         chains,
       }),
-      walletConnectWallet({projectId, chains}),
+      // walletConnectWallet({projectId, chains}),
+      athenaWallet({projectId, chains}),
     ],
   },
 ]);

@@ -7,17 +7,18 @@ import {useMemo} from "react";
 import {formatEther} from "viem";
 import {multicallResult} from "@/web3/methods/multicallStatusAndResult";
 import Active from "./Active";
+import {IExplore} from "@/type/explore";
 interface IAside {
   detail: IProposalsDetail;
   loading: boolean;
   voteStatus: multicallResult;
   symbol: string;
+  overview: IExplore;
 }
 const Aside = (props: IAside) => {
-  const {detail, voteStatus, symbol} = props;
+  const {detail, voteStatus, symbol, overview} = props;
   const {voteLoading, voteCount} = useVote(detail.startBlock);
   const agreeVotes = useMemo(() => {
-    console.log("detail", detail);
     return parseFloat(
       detail?.agreeVotes ? formatEther(detail?.agreeVotes as unknown as bigint) : "0",
     );
@@ -33,8 +34,9 @@ const Aside = (props: IAside) => {
     );
   }, [detail]);
   return (
-    <div className="h-auto w-[280px]">
+    <div className="h-auto md:w-[280px] max-md:p-4">
       <VoteCount
+        overview={overview}
         count={voteCount}
         symbol={symbol}
         loading={voteLoading}
@@ -49,7 +51,9 @@ const Aside = (props: IAside) => {
         // vote={formatNumber(agreeVotes,"symbol")}
         voteSymbal={symbol}
       />
-      {voteCount !== "0" && parseInt(voteStatus?.state) !== 0 && <CostVote state={voteStatus} />}
+      {voteCount !== "0" && voteStatus && parseInt(voteStatus?.state) !== 0 && (
+        <CostVote state={voteStatus} overview={overview} />
+      )}
       <Active
         voteStatus={voteStatus}
         owner={detail?.proposer?.id}

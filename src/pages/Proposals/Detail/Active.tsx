@@ -37,13 +37,18 @@ const Active = ({
   });
   console.log("Active-->voteStatus", voteStatus);
   const isShowQueue = useMemo(() => {
-    return voteStatus?.state === 4;
-  }, [voteStatus?.state]);
+    return address && voteStatus?.state === 4;
+  }, [voteStatus?.state, address]);
 
   const isShowExecution = useMemo(() => {
     const currentTimeStamp = dayjs().valueOf();
-    return voteStatus?.state === 5 && parseInt(eta || "0") < currentTimeStamp / 1000;
-  }, [voteStatus?.state, eta]);
+    return (
+      address &&
+      eta !== "0" &&
+      voteStatus?.state === 5 &&
+      parseInt(eta || "0") < currentTimeStamp / 1000
+    );
+  }, [voteStatus?.state, eta, address]);
 
   const confirmCancel = async () => {
     try {
@@ -103,20 +108,20 @@ const Active = ({
     <>
       {(isShowExecution ||
         isShowQueue ||
-        eta !== "0" ||
-        (voteStatus?.state !== 7 &&
+        (voteStatus &&
+          voteStatus?.state !== 7 &&
           voteStatus?.state !== 2 &&
           owner === address?.toLocaleLowerCase())) && (
         <div className="bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5">
           {!isShowQueue && eta !== "0" && (
             <>
-              <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.eta")}</h2>
+              <h2 className="pb-3 text-base tracking-wider">{t("proposals.detail.eta")}</h2>
               <div className="flex gap-3 mb-5">
                 <span>{timeStampToDate(eta)}</span>
               </div>
             </>
           )}
-          <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.active")}</h2>
+          <h2 className="pb-3 text-base tracking-wider">{t("proposals.detail.active")}</h2>
           <div className="flex gap-3 gap-03">
             {isShowExecution && (
               <Button

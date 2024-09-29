@@ -11,37 +11,45 @@ const useDetail = () => {
   const params = useParams();
   const {address} = useAccount();
   const isReloadDetail = useAppSelector((state) => state.proposals.isReloadDetail);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [detail, setDetail] = useState<IProposalsDetail>({} as IProposalsDetail);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [voteStatus, setVoteStatus] = useState<any[]>([]);
-  useEffect(() => {
+  const getVotStatusResult = async () => {
     if (params.proposalsId) {
-      console.log("params.proposalsId", params.proposalsId);
+      const votStatusResult = await multicallStatusAndResult([
+        {
+          proposalId: params.proposalsId.split("|")[0],
+          userAddress: address as string,
+          contractAddress: params.proposalsId.split("|")[1],
+        },
+      ]);
+      setVoteStatus(votStatusResult);
+    }
+  };
+  useEffect(() => {
+    if (params.proposalsId || isReloadDetail) {
       getProposalsDetail();
+      getVotStatusResult();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params, isReloadDetail]);
+  // useEffect(() => {
+  //   if (address != "0x0000000000000000000000000000000000000000") {
+  //     setVoteStatus([]);
+  //     getVotStatusResult();
+  //   }
+  // }, [address]);
   const getProposalsDetail = async () => {
-    console.log("params.proposalsId", params.proposalsId);
     if (!params.proposalsId || !params.id) return;
     setLoading(true);
     const detail = await getProposalaDetail(params.proposalsId);
-    console.log("detail1", detail);
     const metadataInfo = await getMetadataInfo(detail.description);
     const result = {
       ...detail,
       metadataInfo: metadataInfo,
     } as IProposalsDetail;
     // get state
-    const votStatusResult = await multicallStatusAndResult([
-      {
-        proposalId: params.proposalsId.split("|")[0],
-        userAddress: address as string,
-        contractAddress: params.proposalsId.split("|")[1],
-      },
-    ]);
-    setVoteStatus(votStatusResult);
     // get vote result
     setDetail(result);
     setLoading(false);

@@ -16,11 +16,11 @@ export const apollo = new ApolloClient({
   cache: new InMemoryCache({
     addTypename: false,
   }),
-  // defaultOptions: {
-  //   query: {
-  //     fetchPolicy: "no-cache",
-  //   },
-  // },
+  defaultOptions: {
+    query: {
+      fetchPolicy: "no-cache",
+    },
+  },
 });
 // get explore list
 export const getExploreNoSearch = async (

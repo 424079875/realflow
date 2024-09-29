@@ -32,7 +32,7 @@ const Select = (props: ISelectProps) => {
   return (
     <Listbox value={selected} onChange={handleChange}>
       {({open}) => (
-        <div className="relative">
+        <div className={classNames("relative", open ? "h-64" : "")}>
           <Listbox.Button
             className={classNames(
               "relative w-full cursor-default rounded-md pb-1 pl-3 pr-10 text-left text-text-color font-normal shadow-sm ring-1 ring-inset ring-border-color focus:outline-none",
@@ -40,7 +40,7 @@ const Select = (props: ISelectProps) => {
             )}
           >
             <span className="block truncate">{selected?.name || "Please select"}</span>
-            <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center">
+            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
               <HiChevronDown className="h-5 w-5 text-navbarsIcon" aria-hidden="true" />
             </span>
           </Listbox.Button>
@@ -51,7 +51,7 @@ const Select = (props: ISelectProps) => {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Listbox.Options className="absolute z-10 mt-1 bg-global-bg max-h-60 w-full overflow-auto rounded-lg py-1 text-base shadow-lg focus:outline-none border">
+            <Listbox.Options className="absolute z-10 mt-1 bg-global-bg max-h-52 w-full overflow-auto rounded-lg py-1 text-base shadow-lg focus:outline-none border">
               {list?.map((type) => (
                 <Listbox.Option
                   key={type.id}

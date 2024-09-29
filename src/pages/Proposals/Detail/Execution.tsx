@@ -35,7 +35,7 @@ const Execution = (props: IExecution) => {
           defaultToken: chainInfo.weth,
           id: chainInfo.weth + values[i],
           recipient: targets[i],
-          symboal: "PG",
+          symboal: "PDA",
         };
         list.push({
           type: "token",

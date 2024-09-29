@@ -155,7 +155,7 @@ const SendTokenModal = forwardRef<ISendTokenModalRef, PropsWithChildren<ISendTok
           />
           <TokenSelect
             label="proposals.create.token"
-            listLabel={"proposals.create.sendToken"}
+            listLabel={"proposals.create.selectToken"}
             list={tokenList}
             defaultSelectAddress={defaultToken}
             onSelect={changeSelectToken}
@@ -167,13 +167,7 @@ const SendTokenModal = forwardRef<ISendTokenModalRef, PropsWithChildren<ISendTok
               error={amoutError.error}
               errorMsg={amoutError.errorMsg}
             >
-              <Input defaultValue={amout} onBlurCapture={changeAmout} />
-              <span
-                className=" absolute top-[8px] right-4 cursor-pointer text-text-color"
-                onClick={maxValue}
-              >
-                Max
-              </span>
+              <Input defaultValue={amout} onChange={changeAmout} unit="Max" unitClick={maxValue} />
             </FormItem>
           </div>
           <div className="h-[46px]">

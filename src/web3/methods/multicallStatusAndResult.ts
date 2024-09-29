@@ -6,7 +6,10 @@ import {chainInfo} from "@/utils/constants/global";
 type IGovUser = {proposalId: string; userAddress: string; contractAddress: string}[];
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type multicallResult = {state: any; getReceipt: any};
-export const multicallStatusAndResult = async (addressList: IGovUser) => {
+export const multicallStatusAndResult = async (
+  addressList: IGovUser,
+  getReceipt: boolean = true,
+) => {
   const provider = getEthersProvider();
   const multicall = new Multicall({
     ethersProvider: provider,
@@ -14,32 +17,42 @@ export const multicallStatusAndResult = async (addressList: IGovUser) => {
     tryAggregate: true,
   });
   console.log("1");
-  const contractCall: ContractCallContext = {
-    reference: "",
-    contractAddress: "",
-    abi: GovernorAbi,
-    calls: [],
-  };
+  const contractCallList: ContractCallContext[] = [];
+
   addressList?.map((item) => {
+    const contractCallItem: ContractCallContext = {
+      reference: item.contractAddress,
+      contractAddress: item.contractAddress,
+      abi: GovernorAbi,
+      calls: [],
+    };
     {
       item.userAddress &&
-        contractCall.calls.push({
+        getReceipt &&
+        contractCallItem.calls.push({
           reference: `${item.proposalId}`,
           methodName: "getReceipt",
           methodParameters: [item.proposalId, item.userAddress],
         });
     }
-    contractCall.reference = item.contractAddress;
-    contractCall.contractAddress = item.contractAddress;
-    contractCall.calls.push({
+    contractCallItem.calls.push({
       reference: `${item.proposalId}`,
       methodName: "state",
       methodParameters: [item.proposalId],
     });
+    let isExists = false;
+    contractCallList.map((callItem) => {
+      if (callItem.contractAddress === item.contractAddress) {
+        isExists = true;
+        callItem.calls = [...callItem.calls, ...contractCallItem.calls];
+        return;
+      }
+    });
+    if (!isExists) contractCallList.push(contractCallItem);
   });
-  console.log("3", contractCall);
-  if (contractCall.calls.length === 0) return [];
-  const results: ContractCallResults = await multicall.call([contractCall]);
+  if (contractCallList.length === 0) return [];
+  console.log("contractCallList", contractCallList);
+  const results: ContractCallResults = await multicall.call(contractCallList);
   console.log("results", results);
   const list: multicallResult[] = [];
   if (results) {

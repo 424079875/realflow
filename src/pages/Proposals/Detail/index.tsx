@@ -24,6 +24,7 @@ const ProposalsDetail = () => {
       setSymbol(res.symbol);
       setDecimals(res.decimals);
     };
+    console.log("overview", overview);
     getToken();
   }, [overview]);
   console.log("detail", detail);
@@ -58,7 +59,7 @@ const ProposalsDetail = () => {
     );
   }
   return (
-    <div className="h-full max-w-[980px] flex justify-center overflow-hidden mx-auto p-5">
+    <div className="h-full md:max-w-[980px] md:flex justify-center overflow-hidden mx-auto md:p-5 max-md:py-4">
       {/* <ListItem
           className="border-b pb-4"
           avatar={getAddressAvatar(detail?.proposer?.id || "")}
@@ -66,7 +67,7 @@ const ProposalsDetail = () => {
           desc={`${t("common.proposalCreated")} ${createTs}${t("common.timeAgo")}`}
           value={detail?.proposer?.id || ""}
         /> */}
-      <div className="px-4 mx-auto w-[640px]">
+      <div className="px-4 mx-auto md:w-[640px]">
         <div className="bg-nav-bg rounded-xl pt-6 pb-5 mb-5">
           <ProposalsContext
             title={detail?.metadataInfo?.title || ""}
@@ -93,7 +94,13 @@ const ProposalsDetail = () => {
             </span>
           </div> */}
       </div>
-      <Aside loading={loading} detail={detail} voteStatus={voteStatus[0]} symbol={symbol} />
+      <Aside
+        loading={loading}
+        detail={detail}
+        overview={overview}
+        voteStatus={voteStatus[0]}
+        symbol={symbol}
+      />
     </div>
   );
 };

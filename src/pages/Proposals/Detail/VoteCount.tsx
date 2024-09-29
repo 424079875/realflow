@@ -4,6 +4,8 @@ import {useEffect, useMemo, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {getEthersProvider} from "@/web3/ethersProvider";
 import {formattedTime} from "@/utils/formate/formateDate";
+import {IExplore} from "@/type/explore";
+import {Link} from "react-router-dom";
 interface IVoteCount {
   count: string;
   symbol: string;
@@ -11,9 +13,10 @@ interface IVoteCount {
   votingDelay: string;
   startBlock: string;
   endBlock: string;
+  overview: IExplore;
 }
 const VoteCount = (props: IVoteCount) => {
-  const {count, symbol, loading = false, votingDelay, startBlock, endBlock} = props;
+  const {count, symbol, loading = false, votingDelay, startBlock, endBlock, overview} = props;
   const {t} = useTranslation();
   const [startDate, setStartDate] = useState<string | null>(null);
   const [endDate, setEndDate] = useState<string | null>(null);
@@ -54,12 +57,21 @@ const VoteCount = (props: IVoteCount) => {
     }
   };
   return (
-    <div className="bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5">
-      <h2 className="pb-3 text-sm tracking-wider">{t("proposals.detail.info")}</h2>
+    <div className="bg-nav-bg rounded-xl text-sm p-4 shadow-cardShow mb-5">
+      <h2 className="pb-4 text-base tracking-wider">{t("proposals.detail.info")}</h2>
       {loading ? (
         <Loading />
       ) : (
         <>
+          <div className="flex justify-between items-center mb-3">
+            <span>{t("proposals.rule")}</span>
+            <Link
+              className="text-text-color font-semibold text-right"
+              to={`/${overview?.id}/settings`}
+            >
+              {overview?.metadata?.name}
+            </Link>
+          </div>
           <div className="flex justify-between items-center mb-3">
             <span>{t("proposals.votePower")}</span>
             <span className="text-text-color font-semibold">
@@ -69,7 +81,7 @@ const VoteCount = (props: IVoteCount) => {
           <div className="flex justify-between items-center mb-3">
             <span>{t("proposals.snapshotAt")}</span>
             <span className="text-text-color font-semibold">
-              {parseInt(startBlock) - parseInt(votingDelay)}
+              {startBlock && votingDelay ? parseInt(startBlock) - parseInt(votingDelay) : ""}
             </span>
           </div>
           <div className="flex justify-between items-center  mb-3">

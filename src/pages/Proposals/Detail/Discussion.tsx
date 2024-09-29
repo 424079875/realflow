@@ -14,7 +14,7 @@ const Discussion = ({url}: IDiscussion) => {
   useEffect(() => {
     const getInfo = async () => {
       const res = await getUrlmetadata(url);
-      //console.log("res", res);
+      console.log("setWebsiteInfo", res);
       setWebsiteInfo(res);
     };
     if (url) {
@@ -31,16 +31,20 @@ const Discussion = ({url}: IDiscussion) => {
         <span className="px-5">{t("proposals.discussion")}</span>
       </h3>
       <a href={url} target="_bank" className="flex items-center gap-6 p-4 mx-5 border rounded-lg">
-        <img
-          width={32}
-          height={32}
-          className=" bg-white rounded w-8 h-8 flex-shrink-0"
-          src={websiteInfo.logo}
-          alt=""
-        />
+        {websiteInfo.logo && (
+          <img
+            width={32}
+            height={32}
+            className=" bg-white rounded w-8 h-8 flex-shrink-0"
+            src={websiteInfo.logo}
+            alt=""
+          />
+        )}
         <div className="flex flex-col truncate">
-          <span className="truncate block">{websiteInfo.name}</span>
-          <span className=" block text-secourd-text-color truncate">{websiteInfo.descript}</span>
+          <span className="truncate block">{websiteInfo?.name || ""}</span>
+          <span className=" block text-secourd-text-color truncate">
+            {websiteInfo?.descript || url}
+          </span>
         </div>
       </a>
     </div>

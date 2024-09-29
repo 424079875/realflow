@@ -17,7 +17,7 @@ const StepItem = (props: IStepItem) => {
     <li
       onClick={click}
       className={classNames(
-        // isSelect ? "bg-border-color" : "",
+        isSelect ? "bg-border-color" : "",
         "mt-14 flex items-center font-medium font text-[14px] lg:w-full rounded text-left scroll-mr-3 first:ml-auto last:mr-auto whitespace-nowrap hover:text-primary-color cursor-pointer relative z-10",
       )}
     >

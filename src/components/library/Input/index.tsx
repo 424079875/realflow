@@ -12,6 +12,8 @@ interface IInput extends AnchorHTMLAttributes<HTMLInputElement> {
   unit?: string;
   prepend?: React.ReactNode;
   append?: React.ReactNode;
+  maxLength?: number;
+  unitClick?: React.MouseEventHandler<HTMLSpanElement>;
 }
 const Input = (props: IInput) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,8 +28,10 @@ const Input = (props: IInput) => {
     disabled = false,
     error = false,
     unit = "",
+    unitClick,
     prepend,
     append,
+    maxLength = 9999999,
     onBlurCapture,
     ...reset
   } = props;
@@ -61,11 +65,13 @@ const Input = (props: IInput) => {
         type={type}
         name={name}
         disabled={disabled}
+        maxLength={maxLength}
         ref={inputRef}
         {...reset}
         className={classNames(
           `block p-4 ring-0 outline-none w-full border-transparent`,
           unit ? "pr-2" : "",
+          disabled ? "cursor-not-allowed" : "cursor-auto",
         )}
         placeholder={placeholder}
         onBlurCapture={handleBlurCapture}
@@ -73,7 +79,17 @@ const Input = (props: IInput) => {
         onChange={handleChange}
       />
       {append}
-      {unit && <span className="pr-3 text-xs float-right whitespace-nowrap">{unit}</span>}
+      {unit && (
+        <span
+          className={classNames(
+            "pr-3 text-xs float-right whitespace-nowrap",
+            unitClick ? "cursor-pointer" : "",
+          )}
+          onClick={unitClick}
+        >
+          {unit}
+        </span>
+      )}
     </div>
   );
 };

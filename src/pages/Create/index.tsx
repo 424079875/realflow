@@ -52,7 +52,7 @@ const Create = () => {
   }, [currentStep]);
   return (
     <div className="sm:max-w-screen-sm md:max-w-screen-md sm:mx-auto px-6">
-      <div className="w-full flex gap-8">
+      <div className="w-full md:flex gap-8">
         {isCreading ? (
           <StepBox title="create.creating.title" desc="create.creating.tips">
             <Creading />

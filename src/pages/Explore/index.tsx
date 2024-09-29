@@ -9,12 +9,14 @@ import DaoCard2 from "@/components/DaoCard/Card";
 import Input from "@/components/library/Input";
 import {FiSearch} from "react-icons/fi";
 import {getFollowCount} from "@/api";
+import {useTranslation} from "react-i18next";
 interface ICountItem {
   count: number;
   space: string;
 }
 
 const Explore = () => {
+  const {t} = useTranslation();
   const {loading, isEmpty, list, getGraph} = useExploreData();
   const [daoList, setDaoList] = useState<IExplore[]>([]);
   const [countList, setCountList] = useState<ICountItem[]>([]);
@@ -43,7 +45,7 @@ const Explore = () => {
       <Input
         className="max-w-[350px] h-[52px] mb-6"
         prepend={<FiSearch className="ml-4" size={20} />}
-        placeholder="Search"
+        placeholder={t("common.search")}
         onChange={changeSearch}
       />
       {loading && <Loading className=" text-text-color" size={24} />}

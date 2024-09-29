@@ -44,7 +44,7 @@ const Proposal = () => {
     }
     setError(errorTemp);
     setErrorMsg(errorMsgTemp);
-    !errorTemp && dispatch(setProposal(valueInt));
+    !errorTemp && dispatch(setProposal(e.target.value));
   };
 
   const [quorumError, setQuorumError] = useState<boolean>(false);
@@ -81,9 +81,10 @@ const Proposal = () => {
         isTranslation={minMessage.current}
         error={error}
         errorMsg={errorMsg}
+        tipText={"create.proposal.thresholdTip"}
       >
         <Input
-          defaultValue={proposal === 0 ? "" : proposal.toString()}
+          defaultValue={proposal === "0" ? "" : proposal.toString()}
           placeholder="1"
           onChange={changeProposal}
         />
@@ -93,6 +94,7 @@ const Proposal = () => {
         isRequire
         error={quorumError}
         errorMsg={quorumErrorMsg}
+        tipText={"create.execution.quorumTip"}
       >
         <Input defaultValue={quorum} placeholder="1" onChange={changQuorum} />
       </FormItem>

@@ -13,7 +13,7 @@ interface ICreateInit {
   profile: IProfile;
   network: number;
   strategies: IStrategies;
-  proposal: number;
+  proposal: string;
   execution: IExecution;
   voting: IVotings;
   controller: string;
@@ -31,7 +31,7 @@ const initialState: ICreateInit = {
   profile: profileDefaultValue,
   network: 20240727,
   strategies: strategiesDefaultValue,
-  proposal: 0,
+  proposal: "0",
   execution: executionDefaultValue,
   voting: votingsDefaultValue,
   controller: import.meta.env.VITE_STRATEGY_ADDRESS,
@@ -70,7 +70,7 @@ export const CreateSlice = createSlice({
       state.strategies = {...state.strategies, ...payload};
     },
     //step4
-    setProposal: (state, {payload}: {payload: number}) => {
+    setProposal: (state, {payload}: {payload: string}) => {
       state.proposal = payload;
     },
     //step5

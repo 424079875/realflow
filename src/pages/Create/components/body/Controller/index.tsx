@@ -48,7 +48,7 @@ const Controller = () => {
   return (
     <div>
       <FormItem error={error} label={t("create.controller.title")} errorMsg={errorMessage}>
-        <Input defaultValue={controller} onBlurCapture={changeValue} />
+        <Input defaultValue={controller} onChange={changeValue} />
       </FormItem>
       <FormButton nextText="create.createButton" isNext={!error} handleNext={createDao} />
     </div>

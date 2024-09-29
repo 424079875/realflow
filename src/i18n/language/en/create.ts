@@ -4,10 +4,14 @@ export default {
     label: "Profile",
     name: "Name",
     about: "About",
+    daoName: "DAO Name",
+    daoAbout: "DAO About",
     website: "Website",
     telegram: "Telegram",
     twitter: "Twitter",
     discord: "Discord",
+    websiteErr: "Wrong URL",
+    websiteErr1: "Must start with {{website}}",
   },
   network: {
     title: "Space network",
@@ -34,13 +38,19 @@ export default {
     label: "Proposal",
     desc: "Proposal validation strategies are used to determine if a user is allowed to create a proposal.",
     threshold: "Proposal threshold",
+    thresholdTip:
+      "To initiate a proposal, you must hold a certain number of tokens and pay the tokens when proposing",
   },
   execution: {
     title: "Execution strategies",
     label: "Execution",
     desc: "Execution strategies are used to determine the status of a proposal and execute its payload if it's accepted.",
     quorum: "Quorum",
+    quorumTip:
+      "If the number of votes in favor is greater than this value and the number of votes in favor is greater than the number of votes against, the proposal is passed.",
     timelockDelay: "Timelock delay",
+    timelockDelayTip:
+      "The time is locked after the voting ends. If the voting is successful, you need to wait for this time after entering the queue before you can execute it.",
     days: "Days",
     hours: "Hours",
     min: "Minutes",
@@ -53,6 +63,8 @@ export default {
     maxDuration: "Voting duration in blocks",
     time: "about {{time}}",
     range: "Must be greater than {{minDuration}} and less than {{maxDuration}}",
+    delayTip: "After the proposal is initiated, the voting time starts",
+    maxDurationTip: "The time from the start of voting to the end of voting",
   },
   controller: {
     title: "Controller",

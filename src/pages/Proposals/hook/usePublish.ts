@@ -75,8 +75,8 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
           if (item.type === "uint256") {
             return item.value as string;
           }
-          if (item.type === "uint256[]") {
-            const list = item.value as string[];
+          if (item.type === "uint256[]" || item.type === "address[]") {
+            const list = item.value.toString().trim().split(",") as string[];
             return list.map((valueItem) => valueItem);
           }
           if (item.type === "tuple" && Array.isArray(item.value)) {
@@ -95,6 +95,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
         signatures.push("");
       }
     });
+    console.log("calldatas", calldatas);
     return {
       targets,
       values,
@@ -161,7 +162,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       //step3 upload to ipfs
       //console.log("start upload ipfs");
       const description = await uploadMatadata();
-      //console.log("ipfs", description);
+      console.log("ipfs", description);
       //step4 start send transtion
       //console.log("start write contract ");
       const receipt = await writeContractUtil({
@@ -185,7 +186,7 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
     }
     setIsLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contractData, factoryAddress, vtokenAddress, address]);
+  }, [contractData, factoryAddress, vtokenAddress, address, title, discustion, content]);
   return {
     isLoading,
     createProposals,

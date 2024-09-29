@@ -95,7 +95,11 @@ export const PERPOSALS_ALL_QUERY = gql`
 
 export const PERPOSALS_ALL_ANY_QUERY = gql`
   query MyQuery($gov: String, $status: String, $title: String) {
-    governorProposals(where: {gov: $gov, title_contains: $title}) {
+    governorProposals(
+      orderBy: createTimestamp
+      orderDirection: desc
+      where: {gov: $gov, title_contains: $title}
+    ) {
       id
       description
       status
@@ -116,7 +120,11 @@ export const PERPOSALS_ALL_ANY_QUERY = gql`
 
 export const PERPOSALS_ALL_TIMELINE = gql`
   query MyQuery($title: String) {
-    governorProposals(where: {title_contains: $title}) {
+    governorProposals(
+      orderBy: createTimestamp
+      orderDirection: desc
+      where: {title_contains: $title}
+    ) {
       id
       description
       status
@@ -164,7 +172,7 @@ export const PERPOSALS_DETAIL_QUERY = gql`
 
 export const PERPOSALS_DETAIL_VOTES_QUERY = gql`
   query MyQuery($id: ID = String) {
-    governorVotes(where: {proposal: $id}) {
+    governorVotes(orderBy: power, orderDirection: desc, where: {proposal: $id}) {
       id
       proposal
       voter {

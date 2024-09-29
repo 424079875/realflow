@@ -6,10 +6,12 @@ import ProposalList from "../Components/ProposalList";
 import StepBox from "@/pages/Create/components/body/StepBox";
 import Input from "@/components/library/Input";
 import {FiSearch} from "react-icons/fi";
+import {useTranslation} from "react-i18next";
 
 const Proposals = () => {
-  const {status, voteCount, voteLoading, proposalsList, proposalsLoading, setStatus, setSearch} =
-    useProposals(false);
+  const {t} = useTranslation();
+  const {status, voteLoading, proposalsList, proposalsLoading, setStatus, setSearch} =
+    useProposals();
   const changeStatua = (status: IStatus) => {
     setStatus(status);
   };
@@ -18,14 +20,14 @@ const Proposals = () => {
     setSearch(e.target.value);
   };
   return (
-    <div className="flex-1">
+    <div className="flex-1 w-full">
       <StepBox title="dao.aside.proposals">
-        <div className="flex justify-between items-center pl-2 pt-4 pb-6">
+        <div className="flex justify-between items-center pl-2 pt-4 pb-6 gap-2">
           <Input
-            className="w-[350px] h-[52px]"
+            className="md:w-[350px] h-[52px]"
             prepend={<FiSearch className="ml-4" size={28} />}
             append={<Filter status={status} changeStatua={changeStatua} />}
-            placeholder="Search"
+            placeholder={t("common.search")}
             onChange={changeSearch}
           />
           <div className=" flex items-center gap-2">
@@ -34,12 +36,7 @@ const Proposals = () => {
           </div>
         </div>
         {/* <Tab tab="dao.proposalsTitle"> */}
-        <ProposalList
-          voteCount={voteCount}
-          voteLoading={voteLoading}
-          loading={proposalsLoading}
-          list={proposalsList}
-        />
+        <ProposalList voteLoading={voteLoading} loading={proposalsLoading} list={proposalsList} />
         {/* </Tab> */}
       </StepBox>
     </div>

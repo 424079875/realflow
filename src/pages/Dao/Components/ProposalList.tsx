@@ -6,14 +6,13 @@ import {timeStampToDate} from "@/utils/formate/formateTime";
 import {getAddressAvatar} from "@/utils/getAvatar";
 
 interface IProposalaList {
-  voteCount?: string;
   voteLoading?: boolean;
   loading: boolean;
   list: IProposalsItem[];
   isEmpty?: boolean;
 }
 const ProposalList = (props: IProposalaList) => {
-  const {loading, list, voteCount, voteLoading} = props;
+  const {loading, list, voteLoading} = props;
   if (loading || voteLoading) {
     return (
       <div className="mx-6 py-3">
@@ -40,10 +39,10 @@ const ProposalList = (props: IProposalaList) => {
             avatar={getAddressAvatar(item.proposer.id)}
             address={item.proposer.id}
             status={item.status}
+            againstVotes={item.againstVotes}
+            agreeVotes={item.agreeVotes}
+            abstainVotes={item.abstainVotes}
             time={timeStampToDate(item.createTimestamp)}
-            isShowButton={
-              item.isShowButton && item.status === "1" && parseFloat(voteCount || "0") > 0
-            }
             // isShowButton={true}
           />
         );

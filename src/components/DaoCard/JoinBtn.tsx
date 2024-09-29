@@ -2,15 +2,12 @@ import {useEffect, useState} from "react";
 import "./style.css";
 import Button from "../library/Button";
 import {useAppSelector, useAppDispatch} from "@/store/hook";
-import {follow, getFollowList, unfollow} from "@/api";
+import {follow, unfollow} from "@/api";
 import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
 import {useAccount} from "wagmi";
-import {IFollowItem, setFollowList} from "@/store/module/common";
+import {upDateFollowList} from "@/store/module/common";
 import {FaCheck} from "react-icons/fa6";
 import {useTranslation} from "react-i18next";
-import {getGovernorOverviewByHash} from "@/graph";
-import getMetadataInfo from "@/utils/getMetadataInfo";
-import {IExplore} from "@/type/explore";
 export interface IJoinBtn {
   hash: string;
   avatar: string;
@@ -42,12 +39,13 @@ const JoinBtn = (props: IJoinBtn) => {
         };
         if (!followList.some((item) => item.hash === hash)) {
           follow(data).then(() => {
-            upDateFollowList();
+            dispatch(upDateFollowList());
+            // upDateFollowList();
             setLoading(false);
           });
         } else {
           unfollow(data).then(() => {
-            upDateFollowList();
+            dispatch(upDateFollowList());
             setLoading(false);
           });
         }
@@ -64,30 +62,28 @@ const JoinBtn = (props: IJoinBtn) => {
   const handleMouseLeave = () => {
     setBtnText(checkIfSpaceExists(hash) ? "common.joined" : "common.join");
   };
-  const upDateFollowList = () => {
-    getFollowList({
-      follower: address,
-    }).then(async (res) => {
-      if (res.data) {
-        const promises = res.data.map(async (item: IFollowItem) => {
-          const followDetail = await getGovernorOverviewByHash(item.space);
-          console.log("followDetail", followDetail);
+  // const upDateFollowList = () => {
+  //   getFollowList({
+  //     follower: address,
+  //   }).then(async (res) => {
+  //     if (res.data) {
+  //       const promises = res.data.map(async (item: IFollowItem) => {
+  //         const followDetail = await getGovernorOverviewByHash(item.space);
 
-          const metadataInfo = await getMetadataInfo(followDetail[0].metadata);
-          const result: IExplore = {
-            ...followDetail[0],
-            metadata: metadataInfo,
-          };
-          console.log("result", result);
-          return result; // 返回结果而不是推入 _list
-        });
+  //         const metadataInfo = await getMetadataInfo(followDetail[0].metadata);
+  //         const result: IExplore = {
+  //           ...followDetail[0],
+  //           metadata: metadataInfo,
+  //         };
+  //         return result; // 返回结果而不是推入 _list
+  //       });
 
-        // 等待所有 promises 完成
-        const results = await Promise.all(promises);
-        dispatch(setFollowList(results)); // 使用结果数组进行 dispatch
-      }
-    });
-  };
+  //       // 等待所有 promises 完成
+  //       const results = await Promise.all(promises);
+  //       dispatch(setFollowList(results)); // 使用结果数组进行 dispatch
+  //     }
+  //   });
+  // };
 
   const checkIfSpaceExists = (hash: string): boolean => {
     return followList.some((item) => item.hash === hash);

@@ -3,6 +3,7 @@ import {Link} from "react-router-dom";
 import {IoAddOutline} from "react-icons/io5";
 import Button from "@/components/library/Button";
 import {BiTimeFive} from "react-icons/bi";
+import Avatar from "@/components/library/Avatar";
 const AsideFavoriteList = () => {
   const followList = useAppSelector((state) => state.common.followList);
   return (
@@ -16,10 +17,11 @@ const AsideFavoriteList = () => {
       {followList.map((item) => (
         <div key={`${item.id}-link`}>
           <Link to={`/${item.id}`}>
-            <img
-              className="w-[46px] h-[46px] rounded-full overflow-hidden"
-              src={item.metadata?.avatar}
-              alt=""
+            <Avatar
+              width={46}
+              height={46}
+              image={item.metadata?.avatar}
+              className="filter !rounded-full overflow-hidden !shadow-none"
             />
           </Link>
         </div>

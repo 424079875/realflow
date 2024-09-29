@@ -12,7 +12,7 @@ const Erc20List = (props: IERC20List) => {
   return (
     <div>
       {list.map((item) => (
-        <Erc20TokenItem {...item} />
+        <Erc20TokenItem key={item.contractAddress} {...item} />
       ))}
     </div>
   );

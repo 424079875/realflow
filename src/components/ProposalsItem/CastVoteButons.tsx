@@ -5,13 +5,14 @@ import {Message} from "@/utils/toast";
 import {useNetwork, useSwitchNetwork} from "wagmi";
 import {chainInfo} from "@/utils/constants/global";
 import {useTranslation} from "react-i18next";
+import {IExplore} from "@/type/explore";
 
-const CastVoteButons = ({proposalsId}: {proposalsId: string}) => {
+const CastVoteButons = ({proposalsId, overview}: {proposalsId: string; overview: IExplore}) => {
   const {chain} = useNetwork();
   const {t} = useTranslation();
   const envChain = chainInfo.chainId;
   const {switchNetwork} = useSwitchNetwork();
-  const {voteLoading, castVote, loading} = useCastVote();
+  const {voteLoading, castVote, loading} = useCastVote(overview);
   const [index, setIndex] = useState<number | undefined>();
   const [type, setType] = useState<0 | 1 | 2>(1);
   const changeIndex = (index: number, type: 0 | 1 | 2) => {
@@ -27,7 +28,7 @@ const CastVoteButons = ({proposalsId}: {proposalsId: string}) => {
   };
   return (
     <div className="flex flex-col">
-      <div className="flex items-center flex-shrink-0 gap-3 gap-03 mb-6">
+      <div className="flex items-center flex-shrink-0 gap-3 gap-03 mb-6 text-sm">
         <Button
           className={`bg-transparent rounded-md !w-[76px] !h-[32px] ${
             index == 0 ? "!bg-primary-color text-white" : ""

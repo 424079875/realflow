@@ -2,8 +2,6 @@ import {useMemo, useState, useEffect} from "react";
 import {HiOutlineCash, HiOutlineCog, HiOutlineGlobeAlt} from "react-icons/hi";
 import {useParams} from "react-router-dom";
 import LinkItem from "./LinkItem";
-import {useAppSelector} from "@/store/hook";
-import {useMediaQuery} from "usehooks-ts";
 import classNames from "classnames";
 import {IExplore} from "@/type/explore";
 import useOverview from "@/pages/Dao/hook/useOverview";
@@ -16,8 +14,6 @@ import {useTranslation} from "react-i18next";
 const Aside = () => {
   const {t} = useTranslation();
   const params = useParams();
-  const showAside = useAppSelector((state) => state.common.showAside);
-  const isPc = useMediaQuery("(min-width: 1012px)");
   const {overview, loading} = useOverview();
   const [daoInfo, setDaoInfo] = useState<IExplore>({} as IExplore);
   const [count, setCount] = useState<number>(0);
@@ -69,11 +65,11 @@ const Aside = () => {
   return (
     <div
       className={classNames(
-        "bg-nav-bg rounded-xl overflow-hidden mt-5 mr-5",
-        showAside || isPc ? "w-[200px] h-[450px] width_transtion shadow-cardShow" : "w-0",
+        "md:bg-nav-bg rounded-xl overflow-hidden md:mt-5 md:w-[200px] md:h-[450px] width_transtion shadow-cardShow md:mr-5",
+        // showAside || isPc ? "w-[200px] h-[450px] width_transtion shadow-cardShow mr-5" : "w-0",
       )}
     >
-      <div className="p-5 border-b">
+      <div className="p-5 max-md:px-0 border-b max-md:flex items-center justify-between">
         <div className="flex items-center mb-4">
           <Avatar
             width={46}
@@ -82,8 +78,8 @@ const Aside = () => {
             className="!rounded-full overflow-hidden !shadow-none"
           />
 
-          <div className="ml-3">
-            <p className="text-base font-medium">{daoInfo?.metadata?.name}</p>
+          <div className="ml-3 overflow-hidden">
+            <p className="text-base font-medium truncate">{daoInfo?.metadata?.name}</p>
             <p className="text-xs font-normal">
               {formatNumber(count ?? 0, "symbol")} {t("dao.member")}
             </p>
@@ -94,7 +90,7 @@ const Aside = () => {
           加入
         </Button> */}
       </div>
-      <div className="py-6">
+      <div className="md:py-6 flex md:flex-col overflow-auto">
         {asideList.map((item) => (
           <LinkItem key={item.path} {...item} />
         ))}
