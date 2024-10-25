@@ -29,7 +29,10 @@ const initialState: ICreateInit = {
   isCreading: false,
   maxNextStep: 0,
   profile: profileDefaultValue,
-  network: 20240727,
+  network:
+    import.meta.env.VITE_ENV == "dev"
+      ? import.meta.env.VITE_TESTNET_CHAIN_ID
+      : import.meta.env.VITE_MAINNET_CHAIN_ID,
   strategies: strategiesDefaultValue,
   proposal: "0",
   execution: executionDefaultValue,
