@@ -121,43 +121,41 @@ const Active = ({
               </div>
             </>
           )}
-          {isShowExecution ||
-            isShowQueue ||
-            (isShowCancel && (
-              <>
-                <h2 className="pb-3 text-base tracking-wider">{t("proposals.detail.active")}</h2>
-                <div className="flex gap-3 gap-03">
-                  {isShowExecution && (
-                    <Button
-                      loading={loading.execution}
-                      className="h-auto py-2 px-4"
-                      onClick={confirmExecution}
-                    >
-                      {t("proposals.create.execute")}
-                    </Button>
-                  )}
-                  {isShowQueue && (
-                    <Button
-                      loading={loading.queue}
-                      className="h-auto py-2 px-4"
-                      onClick={confirmQueue}
-                    >
-                      {t("proposals.detail.queue")}
-                    </Button>
-                  )}
+          {(isShowExecution || isShowQueue || isShowCancel) && (
+            <>
+              <h2 className="pb-3 text-base tracking-wider">{t("proposals.detail.active")}</h2>
+              <div className="flex gap-3 gap-03">
+                {isShowExecution && (
+                  <Button
+                    loading={loading.execution}
+                    className="h-auto py-2 px-4"
+                    onClick={confirmExecution}
+                  >
+                    {t("proposals.create.execute")}
+                  </Button>
+                )}
+                {isShowQueue && (
+                  <Button
+                    loading={loading.queue}
+                    className="h-auto py-2 px-4"
+                    onClick={confirmQueue}
+                  >
+                    {t("proposals.detail.queue")}
+                  </Button>
+                )}
 
-                  {isShowCancel && (
-                    <Button
-                      loading={loading.cancel}
-                      className="h-auto py-2 px-4 border-error !text-error  bg-nav-bg"
-                      onClick={confirmCancel}
-                    >
-                      {t("proposals.detail.cancel")}
-                    </Button>
-                  )}
-                </div>
-              </>
-            ))}
+                {isShowCancel && (
+                  <Button
+                    loading={loading.cancel}
+                    className="h-auto py-2 px-4 border-error !text-error  bg-nav-bg"
+                    onClick={confirmCancel}
+                  >
+                    {t("proposals.detail.cancel")}
+                  </Button>
+                )}
+              </div>
+            </>
+          )}
         </div>
       )}
     </>
