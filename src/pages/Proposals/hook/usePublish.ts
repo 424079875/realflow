@@ -162,7 +162,6 @@ const usePublish = (govnenorAddress: string, vtokenAddress: string) => {
       //step3 upload to ipfs
       //console.log("start upload ipfs");
       const description = await uploadMatadata();
-      console.log("ipfs", description);
       //step4 start send transtion
       //console.log("start write contract ");
       const receipt = await writeContractUtil({

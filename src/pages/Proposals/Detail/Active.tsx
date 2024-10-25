@@ -35,7 +35,6 @@ const Active = ({
     execution: false,
     cancel: false,
   });
-  console.log("Active-->voteStatus", voteStatus);
   const isShowQueue = useMemo(() => {
     return address && voteStatus?.state === 4;
   }, [voteStatus?.state, address]);
@@ -49,6 +48,12 @@ const Active = ({
       parseInt(eta || "0") < currentTimeStamp / 1000
     );
   }, [voteStatus?.state, eta, address]);
+
+  const isShowCancel = useMemo(() => {
+    return (
+      owner === address?.toLocaleLowerCase() && voteStatus?.state !== 2 && voteStatus?.state !== 7
+    );
+  }, [voteStatus?.state, address, owner]);
 
   const confirmCancel = async () => {
     try {
@@ -106,12 +111,7 @@ const Active = ({
   }
   return (
     <>
-      {(isShowExecution ||
-        isShowQueue ||
-        (voteStatus &&
-          voteStatus?.state !== 7 &&
-          voteStatus?.state !== 2 &&
-          owner === address?.toLocaleLowerCase())) && (
+      {(isShowExecution || isShowQueue || isShowCancel || (!isShowQueue && eta !== "0")) && (
         <div className="bg-nav-bg rounded-xl p-4 shadow-cardShow mb-5">
           {!isShowQueue && eta !== "0" && (
             <>
@@ -121,35 +121,43 @@ const Active = ({
               </div>
             </>
           )}
-          <h2 className="pb-3 text-base tracking-wider">{t("proposals.detail.active")}</h2>
-          <div className="flex gap-3 gap-03">
-            {isShowExecution && (
-              <Button
-                loading={loading.execution}
-                className="h-auto py-2 px-4"
-                onClick={confirmExecution}
-              >
-                {t("proposals.create.execute")}
-              </Button>
-            )}
-            {isShowQueue && (
-              <Button loading={loading.queue} className="h-auto py-2 px-4" onClick={confirmQueue}>
-                {t("proposals.detail.queue")}
-              </Button>
-            )}
+          {isShowExecution ||
+            isShowQueue ||
+            (isShowCancel && (
+              <>
+                <h2 className="pb-3 text-base tracking-wider">{t("proposals.detail.active")}</h2>
+                <div className="flex gap-3 gap-03">
+                  {isShowExecution && (
+                    <Button
+                      loading={loading.execution}
+                      className="h-auto py-2 px-4"
+                      onClick={confirmExecution}
+                    >
+                      {t("proposals.create.execute")}
+                    </Button>
+                  )}
+                  {isShowQueue && (
+                    <Button
+                      loading={loading.queue}
+                      className="h-auto py-2 px-4"
+                      onClick={confirmQueue}
+                    >
+                      {t("proposals.detail.queue")}
+                    </Button>
+                  )}
 
-            {voteStatus?.state !== 7 &&
-              voteStatus?.state !== 2 &&
-              owner === address?.toLocaleLowerCase() && (
-                <Button
-                  loading={loading.cancel}
-                  className="h-auto py-2 px-4 border-error !text-error  bg-nav-bg"
-                  onClick={confirmCancel}
-                >
-                  {t("proposals.detail.cancel")}
-                </Button>
-              )}
-          </div>
+                  {isShowCancel && (
+                    <Button
+                      loading={loading.cancel}
+                      className="h-auto py-2 px-4 border-error !text-error  bg-nav-bg"
+                      onClick={confirmCancel}
+                    >
+                      {t("proposals.detail.cancel")}
+                    </Button>
+                  )}
+                </div>
+              </>
+            ))}
         </div>
       )}
     </>

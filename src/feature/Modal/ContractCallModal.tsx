@@ -12,6 +12,7 @@ import {formatInput, formatValue, getContractMethods} from "@/web3/methods/getCo
 import {forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import checkAddress from "@/utils/checkAddress";
+import classNames from "classnames";
 export interface IContractCallModalRef {
   open: () => void;
   close: () => void;
@@ -225,11 +226,19 @@ const ContractCallModal = forwardRef<IContractCallModalRef, IContractCallModal>(
             })}
           </div>
         )}
-        <div className="h-[46px]">
-          <Button className="w-full" loading={isLoading} onClick={confirmContractCall}>
-            {t("common.confirm")}
-          </Button>
-        </div>
+        <Button
+          className={classNames(
+            "w-full h-[56px] rounded-xl bg-primary-color border-none text-white mb-5",
+            isEmpty || !contractAddress
+              ? "!bg-btn-disabled-color md:hover:!bg-btn-disabled-color"
+              : "",
+          )}
+          disabled={isEmpty || !contractAddress}
+          loading={isLoading}
+          onClick={confirmContractCall}
+        >
+          {t("common.confirm")}
+        </Button>
       </div>
     </Modal>
   );

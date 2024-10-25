@@ -42,6 +42,7 @@ const ProposalList = (props: IProposalaList) => {
             againstVotes={item.againstVotes}
             agreeVotes={item.agreeVotes}
             abstainVotes={item.abstainVotes}
+            symbol={item.symbol}
             time={timeStampToDate(item.createTimestamp)}
             // isShowButton={true}
           />

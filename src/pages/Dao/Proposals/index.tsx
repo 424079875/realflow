@@ -20,7 +20,7 @@ const Proposals = () => {
     setSearch(e.target.value);
   };
   return (
-    <div className="flex-1 w-full">
+    <div className="flex-1 w-full max-w-[720px]">
       <StepBox title="dao.aside.proposals">
         <div className="flex justify-between items-center pl-2 pt-4 pb-6 gap-2">
           <Input

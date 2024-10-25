@@ -10,9 +10,7 @@ interface IStatusBar {
 const StatusBar = ({agreeCount, disagreeCount, abstainCount, voteSymbal}: IStatusBar) => {
   const {t} = useTranslation();
   const totalVotes = agreeCount + disagreeCount + abstainCount;
-  console.log("totalVotes", totalVotes);
   const agreePercentage = (agreeCount / totalVotes) * 100 || 0;
-  console.log("agreePercentage", agreePercentage);
   const disagreePercentage = (disagreeCount / totalVotes) * 100 || 0;
   const abstainPercentage = (abstainCount / totalVotes) * 100 || 0;
   return (

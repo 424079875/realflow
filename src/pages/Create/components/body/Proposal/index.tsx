@@ -84,6 +84,7 @@ const Proposal = () => {
         tipText={"create.proposal.thresholdTip"}
       >
         <Input
+          error={error}
           defaultValue={proposal === "0" ? "" : proposal.toString()}
           placeholder="1"
           onChange={changeProposal}
@@ -96,7 +97,7 @@ const Proposal = () => {
         errorMsg={quorumErrorMsg}
         tipText={"create.execution.quorumTip"}
       >
-        <Input defaultValue={quorum} placeholder="1" onChange={changQuorum} />
+        <Input defaultValue={quorum} placeholder="1" error={quorumError} onChange={changQuorum} />
       </FormItem>
       <TimeLock />
       <FormButton

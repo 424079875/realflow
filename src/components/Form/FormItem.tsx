@@ -30,6 +30,7 @@ const FormItem = (props: PropsWithChildren<IFormItem>) => {
         {label && <p className="text-[12px]">{`${t(label)} ${isRequire ? "*" : ""}`}</p>}
         {tipText && (
           <ToolTip
+            className="max-w-xs"
             anchor={`.faRegCircleQuestion_${tipText.replace(/./g, "_")}`}
             content={t(tipText)}
           >

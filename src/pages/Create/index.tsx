@@ -54,7 +54,7 @@ const Create = () => {
     <div className="sm:max-w-screen-sm md:max-w-screen-md sm:mx-auto px-6">
       <div className="w-full md:flex gap-8">
         {isCreading ? (
-          <StepBox title="create.creating.title" desc="create.creating.tips">
+          <StepBox title="create.creating.title" show desc="create.creating.tips">
             <Creading />
           </StepBox>
         ) : (

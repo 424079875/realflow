@@ -8,6 +8,7 @@ interface IModalInput {
   loading?: boolean;
   placeholder?: string;
   defaultValue?: string;
+  error?: boolean;
   onInputBlurCapture?: React.FocusEventHandler<HTMLInputElement>;
   onInputChange?: React.ChangeEventHandler<HTMLInputElement>;
   onSelect?: (value: IListItem) => void;
@@ -19,8 +20,9 @@ const ModalInput = (props: IModalInput) => {
     title,
     placeholder,
     defaultValue,
+    error,
     onInputBlurCapture,
-    onInputChange,
+    // onInputChange,
     onSelect,
     onChange,
   } = props;
@@ -31,9 +33,9 @@ const ModalInput = (props: IModalInput) => {
     handleChange(value.value);
     addressModalRef.current?.close();
   };
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onInputChange && onInputChange(e);
-  };
+  // const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   onInputChange && onInputChange(e);
+  // };
   const handleInputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     onInputBlurCapture && onInputBlurCapture(e);
     handleChange(e.target.value);
@@ -46,8 +48,9 @@ const ModalInput = (props: IModalInput) => {
       <Input
         defaultValue={defaultValue}
         placeholder={placeholder}
-        onChange={handleInputChange}
-        onBlurCapture={handleInputBlur}
+        error={error}
+        onChange={handleInputBlur}
+        // onBlurCapture={handleInputBlur}
       />
       {/* <span
         className="absolute right-[15px] top-1/2 -translate-y-1/2 cursor-pointer"

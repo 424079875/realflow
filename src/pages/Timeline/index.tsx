@@ -16,12 +16,11 @@ const Timeline = () => {
   };
   const changeSearch = (e: React.FocusEvent<HTMLInputElement>) => {
     // e.target.value
-    console.log(e);
     setSearch(e.target.value);
   };
   return (
-    <div className="md:w-[720px] mx-auto flex flex-col md:pt-12 max-md:px-4">
-      <StepBox title="common.timeLine">
+    <div className="md:w-[720px] mx-auto flex flex-col md:pt-12 max-md:p-4">
+      <StepBox show title="common.timeLine">
         <div className="flex justify-between items-center pl-2 pt-4 pb-6">
           <Input
             className="w-[350px] h-[52px]"

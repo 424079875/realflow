@@ -24,12 +24,10 @@ export const multicallStatus = async (proposalsIdList: string[], govAddress: str
   });
 
   const results: ContractCallResults = await multicall.call([contractCall]);
-  console.log("results", results);
   if (results) {
     const simpleResults = results.results[govAddress].callsReturnContext.map((item) => {
       return item.returnValues[0];
     });
-    console.log("simpleResults", simpleResults);
     return simpleResults;
   }
   return [];

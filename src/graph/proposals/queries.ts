@@ -102,11 +102,11 @@ export const PERPOSALS_ALL_ANY_QUERY = gql`
     ) {
       id
       description
-      status
       agreeVotes
       againstVotes
       abstainVotes
       quorumVotes
+      strategyReference
       createTimestamp
       proposer {
         id
@@ -127,11 +127,11 @@ export const PERPOSALS_ALL_TIMELINE = gql`
     ) {
       id
       description
-      status
       agreeVotes
       againstVotes
       abstainVotes
       quorumVotes
+      strategyReference
       createTimestamp
       proposer {
         id

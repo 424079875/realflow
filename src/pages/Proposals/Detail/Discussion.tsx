@@ -14,7 +14,6 @@ const Discussion = ({url}: IDiscussion) => {
   useEffect(() => {
     const getInfo = async () => {
       const res = await getUrlmetadata(url);
-      console.log("setWebsiteInfo", res);
       setWebsiteInfo(res);
     };
     if (url) {

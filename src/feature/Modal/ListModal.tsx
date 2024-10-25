@@ -26,7 +26,9 @@ const ListModal = forwardRef<IListModalRef, IListModal>((props, ref) => {
   const debouncedQueryValue = useDebounce<string>(query, 500);
   const showList = useMemo(() => {
     if (debouncedQueryValue) {
-      return list.filter((item) => item.label.includes(debouncedQueryValue));
+      return list.filter((item) =>
+        item.label.toLocaleLowerCase().includes(debouncedQueryValue.toLocaleLowerCase()),
+      );
     }
     return list;
   }, [list, debouncedQueryValue]);

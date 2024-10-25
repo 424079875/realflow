@@ -26,14 +26,16 @@ const useProposals = (isTimeLine: boolean = false) => {
   const [proposalsList, setProposalsList] = useState<IProposalsItem[]>([]);
   const [symbol, setSymbol] = useState<string>("Vote");
   const [isEmpty, setIsEmpty] = useState<boolean>(false);
-  const debounceText = useDebounceHook(seacrch, 200);
-  const seacrchRef = useRef(seacrch);
+  const currentId = useRef(params.id);
+
   useEffect(() => {
-    if (params.id || isTimeLine || debounceText != null) {
-      getData();
+    const id = params.id;
+    currentId.current = id;
+    if (params.id || isTimeLine) {
+      getData(id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.id, isTimeLine, debounceText]);
+  }, [params.id, isTimeLine]);
   useEffect(() => {
     if (params.id) {
       getToken();
@@ -41,51 +43,38 @@ const useProposals = (isTimeLine: boolean = false) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.id]);
   useEffect(() => {
-    if (status === "Any") {
-      setProposalsList(originProposalsList);
-    } else if (status === "Pending") {
-      const list = originProposalsList.filter((item) => item.status === "0");
-      setProposalsList(list);
+    let list = originProposalsList.filter((item) =>
+      item.metadataInfo.title.includes(seacrch ?? ""),
+    );
+    if (status === "Pending") {
+      list = list.filter((item) => item.status === "0");
     } else if (status === "Active") {
-      const list = originProposalsList.filter(
-        (item) => item.status !== "0" && item.status !== "2" && item.status !== "7",
+      list = list.filter(
+        (item) =>
+          item.status == "1" || item.status == "3" || item.status == "4" || item.status == "5",
       );
-      setProposalsList(list);
     } else if (status === "Closed") {
       console.log("originProposalsList", originProposalsList);
-      const list = originProposalsList.filter((item) => item.status === "2" || item.status === "7");
-      setProposalsList(list);
+      list = list.filter(
+        (item) => item.status === "2" || item.status === "6" || item.status === "7",
+      );
     }
-  }, [status, originProposalsList]);
-  function useDebounceHook(value: string | null, delay: number) {
-    const [debounceValue, setDebounceValue] = useState(value);
-    useEffect(() => {
-      const timer = setTimeout(() => setDebounceValue(value), delay);
-      return () => clearTimeout(timer);
-    }, [value, delay]);
-    return debounceValue;
-  }
-  const getData = async () => {
+    setProposalsList(list);
+  }, [status, originProposalsList, seacrch]);
+  const getData = async (id: string | undefined) => {
     setProposalsLoading(true);
-    seacrchRef.current = seacrch;
     const list = (await getAnyProposals()) || [];
-    if (list.length == 0 || seacrchRef.current !== seacrch) {
-      setIsEmpty(true);
+    if (currentId.current == id) {
+      setIsEmpty(list.length === 0);
       setProposalsList(list);
       setOriginProposalsList(list);
+      getStatusProposals(list, id);
+      getListSymbo(list, id);
       setProposalsLoading(false);
-      return;
     }
+  };
 
-    // let list: IProposalsItem[] = [];
-    // //get proposal
-    // if (status === "Closed") {
-    //   list = (await getCloseProposals()) || [];
-    // } else if (status === "Any") {
-    //   list = (await getAnyProposals()) || [];
-    // } else {
-    //   list = (await getStatusProposals()) || [];
-    // }
+  const getStatusProposals = async (list: IProposalsItem[], id: string | undefined) => {
     const multicallList = list.map((item) => {
       return {
         proposalId: item.id.split("|")[0],
@@ -93,34 +82,24 @@ const useProposals = (isTimeLine: boolean = false) => {
         contractAddress: item.id.split("|")[1],
       };
     });
-    console.log("multicallList", multicallList);
     const stateResult = await multicallStatusAndResult(multicallList, false);
-    console.log("stateResult", stateResult);
     for (let i = 0; i < list.length; i++) {
       list[i].status = stateResult[i].state.toString();
-      // list[i].isShowButton = !stateResult[i].getReceipt;
     }
-    console.log("for->list", list);
-    setIsEmpty(list.length === 0);
-    setProposalsList(list);
-    setOriginProposalsList(list);
-    setProposalsLoading(false);
+    if (currentId.current == id) {
+      setProposalsList([...list]);
+    }
   };
 
-  // const getStatusProposals = async () => {
-  //   if (!id) return;
-  //   const res = await getStatusAllProposals(id, status as IProposalsStatus);
-  //   const result = (await Promise.all(
-  //     res?.map(async (item) => {
-  //       const metadataInfo = (await getMetadataInfo(item.description)) as IProposalsMetadata;
-  //       return {
-  //         ...item,
-  //         metadataInfo: metadataInfo,
-  //       };
-  //     }),
-  //   )) as IProposalsItem[];
-  //   return result || [];
-  // };
+  const getListSymbo = async (list: IProposalsItem[], id: string | undefined) => {
+    list.forEach(async (item) => {
+      const res = await getTokenInfo(item.strategyReference);
+      item.symbol = res.symbol;
+    });
+    if (currentId.current == id) {
+      setProposalsList([...list]);
+    }
+  };
   // const getCloseProposals = async () => {
   //   if (!id) return;
   //   const res = await getStatusCloseAllProposals(id);
@@ -146,7 +125,6 @@ const useProposals = (isTimeLine: boolean = false) => {
         };
       }),
     )) as IProposalsItem[];
-    console.log("getAnyProposals", result);
     return result || [];
   };
   const getToken = async () => {

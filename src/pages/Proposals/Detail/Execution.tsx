@@ -79,10 +79,9 @@ const Execution = (props: IExecution) => {
             info: transtionInfo as IContractCall,
           });
         } else {
-          console.log("erc20", targets[i], values[i], calldatas[i]);
           // send erc20
           // get calldata
-          const {args} = callDataToErc20Method(calldatas[i], targets[i]);
+          const {args} = callDataToErc20Method(calldatas[i]);
           const tokenInfo = await getTokenInfo(targets[i]);
           const transtionInfo: ISendToken = {
             amout: formatEther(args[1] as unknown as bigint),
@@ -99,7 +98,6 @@ const Execution = (props: IExecution) => {
         }
       }
     }
-    console.log("list", list);
     setExecutions(list);
   };
   return (

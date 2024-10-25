@@ -23,8 +23,8 @@ const ProposalsContext = (props: IProposalsContext) => {
         <div>
           <Button
             buttonType="circle"
-            className="w-auto h-auto border-none !bg-transparent hover:!text-primary-color"
-            onClick={() => copy(window.location.href)}
+            className="w-auto h-auto border-none !bg-transparent md:hover:!text-primary-color"
+            onClick={() => copy(window.location.href, t("common.copySuc"))}
           >
             <span className="flex items-center justify-center gap-2">
               <IoShareSocial size={20} />

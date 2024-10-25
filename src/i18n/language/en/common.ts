@@ -24,6 +24,8 @@ export default {
   join: "Join",
   joined: "Joined",
   leave: "Leave",
-  timeLine: "TimeLine",
+  timeLine: "Timeline",
   search: "Search",
+  copySuc: "Copy successfully!",
+  uploadLimit: "The maximum supported file size is 512KB",
 };

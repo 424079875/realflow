@@ -37,7 +37,7 @@ const VoteList = (props: IVotteList) => {
             <tr>
               <th className="min-w-[190px]">{t("common.address")}</th>
               <th className="min-w-[130px]">{t("proposals.castVote")}</th>
-              <th>{t("proposals.create.amount")}</th>
+              <th className="min-w-[50px]">{t("proposals.create.amount")}</th>
             </tr>
           </thead>
           <tbody className="text-sm">
@@ -51,7 +51,7 @@ const VoteList = (props: IVotteList) => {
                   </ToolTip>
                   <CopyButton
                     text={item.voter.id}
-                    className="border-none !w-8 !h-8 !bg-transparent hover:!text-primary-color"
+                    className="border-none !w-8 !h-8 !bg-transparent  md:hover:!text-primary-color"
                   />
                 </td>
                 <td>{t(`proposals.detail.${item.support}`)}</td>

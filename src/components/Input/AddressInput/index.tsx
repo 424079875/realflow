@@ -43,6 +43,7 @@ const AddressInput = (props: IAddressInput) => {
         placeholder={placeholder}
         list={list ? list : accountList}
         title={modalTitle}
+        error={error}
       />
     </FormItem>
   );

@@ -61,7 +61,7 @@ export default function Filter({status, changeStatua}: IFilter) {
                 <div className="relative grid gap-2 bg-global-bg border lg:grid-cols-1 p-2 rounded-lg">
                   {statusList.map((item) => (
                     <Popover.Button
-                      className=" text-sm cursor-pointer rounded-md text-center p-1.5 hover:bg-hover-bg"
+                      className=" text-sm cursor-pointer rounded-md text-center p-1.5 md:hover:bg-hover-bg"
                       onClick={() => changeStatus(item)}
                       key={item.value}
                     >

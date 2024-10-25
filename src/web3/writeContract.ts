@@ -1,4 +1,12 @@
-import {prepareWriteContract, writeContract, waitForTransaction} from "@wagmi/core";
+import {
+  prepareWriteContract,
+  writeContract,
+  waitForTransaction,
+  getPublicClient,
+  getAccount,
+} from "@wagmi/core";
+import {parseGwei} from "viem";
+
 export interface IWriteContact {
   contractAddress: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -15,13 +23,22 @@ const writeContractUtil = async ({
   args,
   errorMessage = "Transaction failed",
 }: IWriteContact) => {
+  const gas = await getPublicClient().estimateContractGas({
+    address: contractAddress as `0x${string}`,
+    abi: abi,
+    functionName: functionName,
+    args: args,
+    account: getAccount().address as `0x${string}`,
+  });
   const {request} = await prepareWriteContract({
     address: contractAddress as `0x${string}`,
     abi: abi,
     functionName: functionName,
     args: args,
+    gas: gas,
+    maxFeePerGas: parseGwei("800"),
+    maxPriorityFeePerGas: parseGwei("50"),
   });
-  console.log(request);
   const {hash} = await writeContract(request);
   const receipt = await waitForTransaction({hash});
   //console.log("receipt", receipt);

@@ -1,6 +1,6 @@
 import {Message} from "./toast";
 
-export default (text: string) => {
+export default (text: string, msg?: string) => {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text);
   } else {
@@ -14,5 +14,5 @@ export default (text: string) => {
     document.execCommand("copy", true);
     document.body.removeChild(textarea);
   }
-  Message.success("Copy successfully!");
+  Message.success(msg ?? "Copy successfully!");
 };

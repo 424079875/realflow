@@ -12,14 +12,6 @@ const Treasury = () => {
   const {loading, overview} = useDaoBaseInfo();
   const {t} = useTranslation();
   const isPc = useMediaQuery("(min-width: 768px)");
-
-  if (loading) {
-    return (
-      <div className="w-full p-6">
-        <Loading />
-      </div>
-    );
-  }
   return (
     <div className="flex-1">
       <StepBox title="dao.aside.treasury">
@@ -31,10 +23,12 @@ const Treasury = () => {
           <div>
             <div className="font-semibold">{t("dao.treasuryAddress")}</div>
             <div className="flex items-center ">
-              {isPc ? overview?.timelock?.id : formateAddress(overview?.timelock?.id)}{" "}
+              {loading && <Loading className="w-40" min />}
+              {!loading &&
+                (isPc ? overview?.timelock?.id : formateAddress(overview?.timelock?.id))}{" "}
               <CopyButton
                 text={overview?.timelock?.id}
-                className="border-none !w-8 !h-8 !bg-transparent hover:!text-primary-color"
+                className="border-none !w-8 !h-8 !bg-transparent md:hover:!text-primary-color"
               />
             </div>
           </div>

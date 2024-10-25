@@ -2,7 +2,6 @@ import {IContractCall} from "@/type/store/proposals/proposalsCreat";
 import classNames from "classnames";
 
 const TranstionItemMore = ({showMore, infoTemp}: {showMore: boolean; infoTemp: IContractCall}) => {
-  console.log(infoTemp);
   return (
     <div
       className={classNames(

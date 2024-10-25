@@ -41,7 +41,7 @@ const Profile = () => {
         <div className="w-4"></div>
         <ProfileTelegram />
       </div>
-      <FormButton classNmae="mt-8" isNext={profileIsNext} disabled={!profileIsNext} />
+      <FormButton classNmae=" my-8" isNext={profileIsNext} disabled={!profileIsNext} />
     </div>
   );
 };

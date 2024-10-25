@@ -10,7 +10,7 @@ const Aside = ({showAside}: {showAside: boolean}) => {
         showAside ? "w-[72px]" : "",
       )}
     >
-      <div className="w-full h-full  bg-nav-bg">
+      <div className="w-full h-full bg-nav-bg flex flex-col">
         <a
           href="/"
           className="inline-flex w-full h-[60px] justify-center items-center bg-primary-color"

@@ -54,7 +54,7 @@ const Input = (props: IInput) => {
     <div
       className={classNames(
         "flex items-center border text-text-color font-normal rounded-xl bg-nav-bg shadow-orange-50 border-transparent",
-        isFocus ? "!border-primary-color" : "",
+        isFocus && !error ? "!border-primary-color" : "",
         error ? "!border-border-error focus:!border-border-error !text-error" : "",
         disabled ? "cursor-not-allowed" : "cursor-auto",
         className,

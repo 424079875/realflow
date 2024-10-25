@@ -21,7 +21,12 @@ const ProfileWebsite = () => {
       error={error}
       errorMsg={t("create.profile.websiteErr1", {website: "http"})}
     >
-      <Input placeholder="https://xxx" defaultValue={website} onChange={changeWebsite} />
+      <Input
+        placeholder="https://xxx"
+        error={error}
+        defaultValue={website}
+        onChange={changeWebsite}
+      />
     </FormItem>
   );
 };

@@ -1,5 +1,6 @@
 import {getProposalaDetail} from "@/graph/proposals/api";
-import {useAppSelector} from "@/store/hook";
+import {useAppDispatch, useAppSelector} from "@/store/hook";
+import {setIsReloadDetail} from "@/store/module/proposals";
 import {IProposalsDetail} from "@/type/proposals";
 import getMetadataInfo from "@/utils/getMetadataInfo";
 import {multicallStatusAndResult} from "@/web3/methods/multicallStatusAndResult";
@@ -15,6 +16,7 @@ const useDetail = () => {
   const [detail, setDetail] = useState<IProposalsDetail>({} as IProposalsDetail);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [voteStatus, setVoteStatus] = useState<any[]>([]);
+  const dispatch = useAppDispatch();
   const getVotStatusResult = async () => {
     if (params.proposalsId) {
       const votStatusResult = await multicallStatusAndResult([
@@ -31,9 +33,10 @@ const useDetail = () => {
     if (params.proposalsId || isReloadDetail) {
       getProposalsDetail();
       getVotStatusResult();
+      dispatch(setIsReloadDetail(false));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params, isReloadDetail]);
+  }, [params, isReloadDetail, address]);
   // useEffect(() => {
   //   if (address != "0x0000000000000000000000000000000000000000") {
   //     setVoteStatus([]);

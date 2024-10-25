@@ -25,7 +25,7 @@ export default function LanguageButton() {
         {() => (
           <>
             <Popover.Button className="outline-none">
-              <div className="flex items-center justify-center w-[36px] h-[36px] border rounded-lg hover:bg-primary-color hover:text-white dark:border-white/20">
+              <div className="flex items-center justify-center w-[36px] h-[36px] border rounded-lg md:hover:bg-primary-color md:hover:text-white dark:border-white/20">
                 <HiOutlineGlobeAlt size={14} />
               </div>
             </Popover.Button>
@@ -42,7 +42,7 @@ export default function LanguageButton() {
                 <div className="relative grid gap-2 bg-global-bg border lg:grid-cols-1 p-2 rounded-lg">
                   {languageList.map((item) => (
                     <Popover.Button
-                      className=" text-sm cursor-pointer rounded-md text-center p-1 py-1.5 hover:bg-hover-bg"
+                      className=" text-sm cursor-pointer rounded-md text-center p-1 py-1.5 md:hover:bg-hover-bg"
                       onClick={() => changeLanguate(item.value)}
                       key={item.value}
                     >

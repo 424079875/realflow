@@ -7,7 +7,6 @@ const getAllProposalsState = async (addressList: {govAddress: string; proposalId
 
   const results = await Promise.all(
     addressList.map(async (item) => {
-      console.log("item", item);
       const res = (await readContract({
         address: item.govAddress as `0x${string}`,
         abi: GovernorAbi,
@@ -18,7 +17,6 @@ const getAllProposalsState = async (addressList: {govAddress: string; proposalId
       return res;
     }),
   );
-  //  //console.log("results",results);
   return results;
 };
 

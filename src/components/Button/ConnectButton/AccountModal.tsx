@@ -4,6 +4,8 @@ import Button from "../../library/Button";
 import UserButton from "./UserButton";
 import {useDisconnect} from "wagmi";
 import {useTranslation} from "react-i18next";
+import {chainInfo} from "@/utils/constants/global";
+
 // import {useNavigate} from "react-router-dom";
 export interface IAccountModalRef {
   open: () => void;
@@ -25,7 +27,7 @@ const AccountModal = forwardRef<IAccountModalRef, PropsWithChildren<IAccountModa
       close: () => modalRef.current?.refsetOpen(false),
     }));
     const openUserDetail = () => {
-      window.open(`https://scan.pegotest.net/address/${address}`);
+      window.open(`${chainInfo.scan}/address/${address}`);
     };
     // const openSettings = () => {
     //   navigate("/setting");

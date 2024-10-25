@@ -16,7 +16,6 @@ export const multicallStatusAndResult = async (
     multicallCustomContractAddress: chainInfo.multicall,
     tryAggregate: true,
   });
-  console.log("1");
   const contractCallList: ContractCallContext[] = [];
 
   addressList?.map((item) => {
@@ -51,9 +50,7 @@ export const multicallStatusAndResult = async (
     if (!isExists) contractCallList.push(contractCallItem);
   });
   if (contractCallList.length === 0) return [];
-  console.log("contractCallList", contractCallList);
   const results: ContractCallResults = await multicall.call(contractCallList);
-  console.log("results", results);
   const list: multicallResult[] = [];
   if (results) {
     addressList.map((address) => {
@@ -67,7 +64,6 @@ export const multicallStatusAndResult = async (
       };
       list.push(obj);
     });
-    console.log("list", list);
 
     return list;
   }

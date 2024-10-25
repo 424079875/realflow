@@ -26,4 +26,6 @@ export default {
   leave: "离开",
   timeLine: "时间线",
   search: "搜索",
+  copySuc: "复制成功!",
+  uploadLimit: "文件最高支持512KB",
 };

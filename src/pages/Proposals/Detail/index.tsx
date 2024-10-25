@@ -24,10 +24,8 @@ const ProposalsDetail = () => {
       setSymbol(res.symbol);
       setDecimals(res.decimals);
     };
-    console.log("overview", overview);
     getToken();
   }, [overview]);
-  console.log("detail", detail);
   const agreeVotes = useMemo(() => {
     return parseFloat(
       detail?.agreeVotes ? formatEther(detail?.agreeVotes as unknown as bigint) : "0",

@@ -12,7 +12,6 @@ const getVoteResult = async (govAddress: string, proposalsId: string, userAddres
     functionName: "getReceipt",
     args: [proposalsId, userAddress],
   })) as {hasVoted: boolean; support: boolean; votes: string};
-  console.log("getVoteResult", res.hasVoted);
   return res;
 };
 

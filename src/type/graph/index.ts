@@ -36,6 +36,7 @@ export interface IGraphGovernoreItem {
   eta: string;
   endBlock: string;
   votingDelay: string;
+  symbol: string;
   proposer: {
     id: string;
   };

@@ -8,7 +8,7 @@ const useVote = (blockNumber: string) => {
   const {address} = useAccount();
   const {loading, overview} = useDaoBaseInfo();
   const [voteCount, setVoteCount] = useState<string>("0");
-  const [voteLoading, setVoteLoading] = useState<boolean>(false);
+  const [voteLoading, setVoteLoading] = useState<boolean>(true);
   useEffect(() => {
     if (!loading && overview.id && address) {
       //console.log("overview", overview);

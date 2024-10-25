@@ -1,3 +1,4 @@
+import Loading from "@/components/library/Loading";
 import ListItem from "@/feature/Modal/ListItem";
 import IToken from "@/type/dao/token";
 import {formatePrice} from "@/utils/formate/formateNumber";
@@ -16,7 +17,10 @@ const Erc20TokenItem = (props: IErc20TokenItem) => {
       desc={name}
       value={contractAddress}
     >
-      <span className=" text-xl text-text-color">{formatePrice(balance, hasSign)}</span>
+      <span className=" text-xl text-text-color">
+        {!balance && <Loading min></Loading>}
+        {balance && formatePrice(balance, hasSign)}
+      </span>
     </ListItem>
   );
 };

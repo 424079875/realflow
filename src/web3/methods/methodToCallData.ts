@@ -15,7 +15,6 @@ const methodToCallData = (
       functionName: functionName,
       args: args,
     });
-    console.log(data);
     return data;
   } catch (err) {
     console.log("err", err);

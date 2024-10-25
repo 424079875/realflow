@@ -17,7 +17,7 @@ export default {
   timelock: "时间锁",
   vote: "票",
   transfer: "转账",
-  member: "成员",
+  member: "名成员",
   proposals: {
     statusDescription: "提案状态",
     status: {

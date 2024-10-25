@@ -65,7 +65,11 @@ const Voting = () => {
         isRequire
         tipText="create.voting.delayTip"
       >
-        <Input defaultValue={votings.delay} onChange={(e) => changeValue("delay", e)} />
+        <Input
+          defaultValue={votings.delay}
+          error={errors["delay"]}
+          onChange={(e) => changeValue("delay", e)}
+        />
       </FormItem>
       {!errors["delay"] && votings.delay && (
         <div className="pb-4 pt-1 text-sm">
@@ -104,7 +108,11 @@ const Voting = () => {
         isRequire
         tipText="create.voting.maxDurationTip"
       >
-        <Input defaultValue={votings.maxDuration} onChange={(e) => changeValue("maxDuration", e)} />
+        <Input
+          defaultValue={votings.maxDuration}
+          error={errors["maxDuration"]}
+          onChange={(e) => changeValue("maxDuration", e)}
+        />
       </FormItem>
       {!errors["maxDuration"] && votings.maxDuration && (
         <div className="pb-4 pt-1 text-sm">

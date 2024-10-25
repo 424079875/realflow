@@ -64,9 +64,9 @@ const VoteCount = (props: IVoteCount) => {
       ) : (
         <>
           <div className="flex justify-between items-center mb-3">
-            <span>{t("proposals.rule")}</span>
+            <div className="whitespace-pre mr-2">{t("proposals.rule")}</div>
             <Link
-              className="text-text-color font-semibold text-right"
+              className="text-text-color font-semibold text-right line-clamp-1 text-ellipsis"
               to={`/${overview?.id}/settings`}
             >
               {overview?.metadata?.name}

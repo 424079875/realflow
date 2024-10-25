@@ -10,7 +10,6 @@ import {useTranslation} from "react-i18next";
 import FormButton from "../../Form/FormButton";
 import getTokenInfo from "@/web3/methods/getTokenInfo";
 import {IChain} from "@/type/common";
-import checkNumber from "@/utils/checkNumber";
 import checkIsVote from "@/web3/methods/checkIsVote";
 
 const Strategies = () => {
@@ -24,10 +23,16 @@ const Strategies = () => {
   const {t} = useTranslation();
   const [error, setError] = useState<boolean>(false);
   const [errorMessage] = useState<string>("common.notAddress");
-  const [decimalsError, setDecimalsError] = useState<boolean>(false);
+  const [decimalsError] = useState<boolean>(false);
   const [decimalsErrorMessage] = useState<string>("common.vaildNumber");
   const [showNotSupport, setShowNotSupport] = useState<boolean>(false);
   const isNext = useMemo(() => {
+    console.log(
+      "strategiesIsNext, isLoading, showNotSupport",
+      strategiesIsNext,
+      isLoading,
+      showNotSupport,
+    );
     return strategiesIsNext && !isLoading && !showNotSupport;
   }, [strategiesIsNext, isLoading, showNotSupport]);
   const onChangeAddress = (address: string) => {
@@ -63,16 +68,6 @@ const Strategies = () => {
       setShowNotSupport(true);
     }
   };
-  const changeDecimals = (e: React.FocusEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    //console.log(value);
-    const isNumber = checkNumber(value);
-    setDecimalsError(!isNumber);
-    dispatch(setStrategiesItem({decimals: e.target.value}));
-  };
-  const changeSymbol = (e: React.FocusEvent<HTMLInputElement>) => {
-    dispatch(setStrategiesItem({symbol: e.target.value}));
-  };
   return (
     <div>
       <div>
@@ -106,10 +101,10 @@ const Strategies = () => {
         error={decimalsError}
         errorMsg={decimalsErrorMessage}
       >
-        <Input defaultValue={decimals} disabled placeholder="18" onBlurCapture={changeDecimals} />
+        <Input defaultValue={decimals} disabled placeholder="18" />
       </FormItem>
       <FormItem label={t("create.strategies.symbol")}>
-        <Input defaultValue={symbol} placeholder="" disabled onBlurCapture={changeSymbol} />
+        <Input defaultValue={symbol} placeholder="" disabled />
       </FormItem>
       <FormButton isNext={isNext} />
     </div>

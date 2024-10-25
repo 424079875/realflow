@@ -8,25 +8,32 @@ import {useAccount} from "wagmi";
 import {upDateFollowList} from "@/store/module/common";
 import {FaCheck} from "react-icons/fa6";
 import {useTranslation} from "react-i18next";
+import {useConnectModal} from "@rainbow-me/rainbowkit";
 export interface IJoinBtn {
   hash: string;
   avatar: string;
+  className?: string;
 }
 const JoinBtn = (props: IJoinBtn) => {
-  const {avatar, hash} = props;
+  const {className, avatar, hash} = props;
   const {t} = useTranslation();
   const followList = useAppSelector((state) => state.common.followList);
   const {signData} = useSignMessageHandler();
   const [loading, setLoading] = useState(false);
   const [btnText, setBtnText] = useState("common.join");
-  const {address} = useAccount();
   const dispatch = useAppDispatch();
+  const {address, isConnected} = useAccount();
+  const {openConnectModal} = useConnectModal();
   useEffect(() => {
     setBtnText(followList.some((item) => item.hash === hash) ? "common.joined" : "common.join");
   }, [followList, hash]);
   const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     e.preventDefault();
+    if (!isConnected) {
+      openConnectModal && openConnectModal();
+      return;
+    }
     setLoading(true);
     try {
       const sig = await signData();
@@ -38,14 +45,14 @@ const JoinBtn = (props: IJoinBtn) => {
           iconUrl: avatar,
         };
         if (!followList.some((item) => item.hash === hash)) {
-          follow(data).then(() => {
-            dispatch(upDateFollowList());
+          follow(data).then(async () => {
+            await dispatch(upDateFollowList());
             // upDateFollowList();
             setLoading(false);
           });
         } else {
-          unfollow(data).then(() => {
-            dispatch(upDateFollowList());
+          unfollow(data).then(async () => {
+            await dispatch(upDateFollowList());
             setLoading(false);
           });
         }
@@ -91,9 +98,11 @@ const JoinBtn = (props: IJoinBtn) => {
 
   return (
     <Button
-      className={`!h-[30px] min-w-[75px] !px-2 flex float-none justify-center items-center border bg-transparent text-xs ${
-        checkIfSpaceExists(hash) ? "!bg-primary-color text-white hover:!bg-error" : ""
-      } ${loading ? "hover:!bg-transparent hover:!text-text-color" : ""}`}
+      className={`!h-[30px] min-w-[75px] !px-2 flex float-none justify-center items-center border bg-transparent text-xs rounded-lg dark:border-[#E2E2E3] ${
+        checkIfSpaceExists(hash)
+          ? "!bg-primary-color border-none text-white md:hover:!bg-error"
+          : ""
+      } ${loading ? "md:hover:!bg-transparent md:hover:!text-text-color" : ""} ${className}`}
       loading={loading}
       disabled={loading}
       onClick={handleClick}

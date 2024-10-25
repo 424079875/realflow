@@ -16,11 +16,11 @@ const Creading = () => {
   }, []);
   return (
     <div>
-      <div className="pt-4 pl-1.5 flex flex-col gap-4">
+      <div className="pt-4 pl-1.5 flex flex-col gap-4 overflow-hidden">
         {creatingStep.map((item) => {
           return (
             <div key={item.id} className="flex items-center gap-6">
-              {item.state === 0 && <Loading className="text-text-color" />}
+              {item.state === 0 && <Loading min className="text-text-color" />}
               {item.state === 1 && (
                 <span className="flex justify-center items-center">
                   <HiOutlineClock size={20} />
@@ -36,10 +36,14 @@ const Creading = () => {
                   <HiOutlineExclamationCircle size={20} />
                 </span>
               )}
-              <div className="flex flex-col">
-                <h4>{t(item.label)}</h4>
+              <div className="flex flex-col flex-1 w-1">
+                <h4 className="break-words">{t(item.label)}</h4>
                 {item.hash && (
-                  <a className="text-sm" href={`${href}/tx/${item.hash}`} target="_bank">
+                  <a
+                    className="text-sm break-words"
+                    href={`${href}/tx/${item.hash}`}
+                    target="_bank"
+                  >
                     {item.hash}
                   </a>
                 )}

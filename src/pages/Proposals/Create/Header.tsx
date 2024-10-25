@@ -4,7 +4,7 @@ import DraftModal, {IDarftModalRef} from "@/feature/Modal/DraftModal";
 import classNames from "classnames";
 import {useRef} from "react";
 import {useTranslation} from "react-i18next";
-import {HiOutlineCollection, HiOutlinePaperAirplane} from "react-icons/hi";
+import {HiOutlinePaperAirplane} from "react-icons/hi";
 interface IHeader {
   publish?: boolean;
   isLoading?: boolean;
@@ -28,12 +28,12 @@ const Header = (props: IHeader) => {
           <h4>{t("proposals.create.headerTitle")}</h4>
         </div>
         <div className="border rounded-full flex  items-center h-[46px] text-text-color">
-          <span
+          {/* <span
             className="px-4 h-full flex items-center border-r cursor-pointer"
             onClick={() => draftModal.current?.open()}
           >
             <HiOutlineCollection size={20} />
-          </span>
+          </span> */}
           <div
             className={classNames(
               "flex items-center px-4",

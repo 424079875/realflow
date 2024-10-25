@@ -5,7 +5,7 @@ interface IMarkdownRead {
 }
 const MarkdownRead = (props: IMarkdownRead) => {
   const {markdown} = props;
-  return <ReactMarkdown className="markdown_read" children={markdown} />;
+  return <ReactMarkdown className="markdown_read break-words" children={markdown} />;
 };
 
 export default MarkdownRead;

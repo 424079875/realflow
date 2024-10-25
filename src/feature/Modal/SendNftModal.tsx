@@ -21,6 +21,7 @@ import {ITranstionItem} from "@/type/store/proposals/proposalsCreat";
 import NftSelect from "../NftSelect";
 import {ResultItem} from "@/type/dao/token";
 import {getAddressAvatar} from "@/utils/getAvatar";
+import classNames from "classnames";
 export interface ISendNft {
   recipient: string;
   amout: string;
@@ -134,11 +135,16 @@ const SendNftModal = forwardRef<ISendNftModalRef, PropsWithChildren<ISendNftModa
             onChange={changeRecipient}
           />
           <NftSelect list={[]} defaultSelectAddress={defaultToken} onSelect={changeSelectToken} />
-          <div className="h-[46px]">
-            <Button className="w-full" onClick={confirmSend}>
-              {t("common.confirm")}
-            </Button>
-          </div>
+          <Button
+            className={classNames(
+              "w-full h-[56px] rounded-xl bg-primary-color border-none text-white mb-5",
+              recipientError.error ? "!bg-btn-disabled-color md:hover:!bg-btn-disabled-color" : "",
+            )}
+            disabled={recipientError.error}
+            onClick={confirmSend}
+          >
+            {t("common.confirm")}
+          </Button>
         </div>
       </Modal>
     );

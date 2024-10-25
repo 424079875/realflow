@@ -10,7 +10,7 @@ const useDefaultToken = (address: string) => {
     label: chainInfo.symbol,
     desc: chainInfo.name,
     value: chainInfo.weth,
-    balance: "0",
+    balance: undefined,
   });
   useEffect(() => {
     const getBalance = async () => {

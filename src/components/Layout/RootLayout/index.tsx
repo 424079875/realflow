@@ -45,14 +45,12 @@ const Layout = () => {
         if (res.data) {
           const promises = res.data.map(async (item: IFollowItem) => {
             const followDetail = await getGovernorOverviewByHash(item.space);
-            console.log("followDetail", followDetail);
 
             const metadataInfo = await getMetadataInfo(followDetail[0].metadata);
             const result: IExplore = {
               ...followDetail[0],
               metadata: metadataInfo,
             };
-            console.log("result", result);
             return result; // 返回结果而不是推入 _list
           });
 

@@ -25,6 +25,7 @@ import {Message} from "@/utils/toast";
 import {useAppDispatch, useAppSelector} from "@/store/hook";
 import {setSendTokeItem, setTranstionList} from "@/store/module/proposals";
 import {ITranstionItem} from "@/type/store/proposals/proposalsCreat";
+import classNames from "classnames";
 export interface ISendToken {
   recipient: string;
   amout: string;
@@ -167,14 +168,27 @@ const SendTokenModal = forwardRef<ISendTokenModalRef, PropsWithChildren<ISendTok
               error={amoutError.error}
               errorMsg={amoutError.errorMsg}
             >
-              <Input defaultValue={amout} onChange={changeAmout} unit="Max" unitClick={maxValue} />
+              <Input
+                defaultValue={amout}
+                onChange={changeAmout}
+                error={amoutError.error}
+                unit="Max"
+                unitClick={maxValue}
+              />
             </FormItem>
           </div>
-          <div className="h-[46px]">
-            <Button className="w-full" onClick={confirmSend}>
-              {t("common.confirm")}
-            </Button>
-          </div>
+          <Button
+            className={classNames(
+              "w-full h-[56px] rounded-xl bg-primary-color border-none text-white mb-5",
+              recipientError.error || amoutError.error || !amout || !recipient
+                ? "!bg-btn-disabled-color md:hover:!bg-btn-disabled-color"
+                : "",
+            )}
+            disabled={recipientError.error || amoutError.error || !amout || !recipient}
+            onClick={confirmSend}
+          >
+            {t("common.confirm")}
+          </Button>
         </div>
       </Modal>
     );

@@ -7,6 +7,7 @@ import {useEffect, useState} from "react";
 import {getAddressAvatar} from "@/utils/getAvatar";
 import formateAddress from "@/utils/formate/formateAddress";
 import {useMediaQuery} from "usehooks-ts";
+import {useAppSelector} from "@/store/hook";
 interface IMember {
   follower: string;
   is_admin: boolean;
@@ -15,6 +16,7 @@ const Member = () => {
   const {loading, overview} = useDaoBaseInfo();
   const [members, setMembers] = useState<IMember[]>([]);
   const isPc = useMediaQuery("(min-width: 768px)");
+  const followList = useAppSelector((state) => state.common.followList);
   useEffect(() => {
     if (overview?.hash) {
       getFollowAllUser({
@@ -26,20 +28,15 @@ const Member = () => {
         }
       });
     }
-  }, [overview.hash]);
+  }, [overview.hash, followList]);
 
-  if (loading) {
-    return (
-      <div className="w-full p-6">
-        <Loading />
-      </div>
-    );
-  }
   return (
     <div className="flex-1">
       <StepBox title="dao.aside.member">
         <div className="my-6 bg-nav-bg rounded-xl">
-          {members &&
+          {loading && <Loading />}
+          {!loading &&
+            members &&
             members.map((item) => (
               <div
                 className="border-b relative last:border-none p-5 flex items-center"

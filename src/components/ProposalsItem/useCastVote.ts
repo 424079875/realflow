@@ -10,9 +10,11 @@ import {Message} from "@/utils/toast";
 import errorMessage from "@/web3/methods/formateError";
 import writeContractUtil from "@/web3/writeContract";
 import {useCallback, useState} from "react";
+import {useTranslation} from "react-i18next";
 import {useAccount} from "wagmi";
 
 const useCastVote = (overview: IExplore) => {
+  const {t} = useTranslation();
   const {voteCount, voteLoading, governorAddress} = useGetVote();
   const {address} = useAccount();
   const [loading, setLoading] = useState<boolean>(false);
@@ -44,7 +46,7 @@ const useCastVote = (overview: IExplore) => {
           abi: GovernorAbi,
           args: [proposalId, type],
         });
-        Message.success("proposals.voteSuccess");
+        Message.success(t("proposals.voteSuccess"));
         setLoading(false);
         dispatch(setIsReloadDetail(true));
       } catch (err) {
@@ -52,7 +54,7 @@ const useCastVote = (overview: IExplore) => {
         setLoading(false);
       }
     },
-    [voteCount, governorAddress, overview, address, followList, dispatch, signData],
+    [voteCount, governorAddress, overview, address, followList, dispatch, signData, t],
   );
   return {
     castVote,

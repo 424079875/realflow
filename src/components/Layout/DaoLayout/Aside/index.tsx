@@ -10,7 +10,10 @@ import {formatNumber} from "@/utils/formate/formateNumber";
 import {getFollowCount} from "@/api";
 import JoinBtn from "@/components/DaoCard/JoinBtn";
 import {useTranslation} from "react-i18next";
-
+import {RiTwitterXFill} from "react-icons/ri";
+import {FaTelegram, FaDiscord} from "react-icons/fa";
+import {RiGlobalLine} from "react-icons/ri";
+import Button from "@/components/library/Button";
 const Aside = () => {
   const {t} = useTranslation();
   const params = useParams();
@@ -65,12 +68,12 @@ const Aside = () => {
   return (
     <div
       className={classNames(
-        "md:bg-nav-bg rounded-xl overflow-hidden md:mt-5 md:w-[200px] md:h-[450px] width_transtion shadow-cardShow md:mr-5",
+        "md:bg-nav-bg rounded-xl overflow-hidden md:mt-5 md:w-[200px] md:max-h-max width_transtion md:shadow-cardShow md:mr-5",
         // showAside || isPc ? "w-[200px] h-[450px] width_transtion shadow-cardShow mr-5" : "w-0",
       )}
     >
       <div className="p-5 max-md:px-0 border-b max-md:flex items-center justify-between">
-        <div className="flex items-center mb-4">
+        <div className="flex items-center md:mb-4 flex-1">
           <Avatar
             width={46}
             height={46}
@@ -78,7 +81,7 @@ const Aside = () => {
             className="!rounded-full overflow-hidden !shadow-none"
           />
 
-          <div className="ml-3 overflow-hidden">
+          <div className="ml-3 overflow-hidden flex-1 w-1 max-md:mr-3">
             <p className="text-base font-medium truncate">{daoInfo?.metadata?.name}</p>
             <p className="text-xs font-normal">
               {formatNumber(count ?? 0, "symbol")} {t("dao.member")}
@@ -94,6 +97,44 @@ const Aside = () => {
         {asideList.map((item) => (
           <LinkItem key={item.path} {...item} />
         ))}
+      </div>
+      <div className="flex gap-2 px-4 pb-4 max-md:hidden">
+        {daoInfo?.metadata?.website && (
+          <Button
+            buttonType="circle"
+            onClick={() => open(daoInfo.metadata.website)}
+            className="border-none float-none !w-6 !h-6 !bg-transparent md:hover:!text-primary-color"
+          >
+            <RiGlobalLine size={18} />
+          </Button>
+        )}
+        {daoInfo?.metadata?.twitter && (
+          <Button
+            buttonType="circle"
+            onClick={() => open(daoInfo.metadata.twitter)}
+            className="border-none float-none !w-6 !h-6 !bg-transparent md:hover:!text-primary-color"
+          >
+            <RiTwitterXFill size={18} />
+          </Button>
+        )}
+        {daoInfo?.metadata?.discord && (
+          <Button
+            buttonType="circle"
+            onClick={() => open(daoInfo.metadata.discord)}
+            className="border-none float-none !w-6 !h-6 !bg-transparent md:hover:!text-primary-color"
+          >
+            <FaDiscord size={18} />
+          </Button>
+        )}
+        {daoInfo?.metadata?.telegram && (
+          <Button
+            buttonType="circle"
+            onClick={() => open(daoInfo.metadata.telegram)}
+            className="border-none float-none !w-6 !h-6 !bg-transparent md:hover:!text-primary-color"
+          >
+            <FaTelegram size={18} />
+          </Button>
+        )}
       </div>
     </div>
   );

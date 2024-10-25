@@ -10,7 +10,7 @@ const LearMore2 = () => {
       {/* <span className=" text-sm">{t("home.learnMore")}</span> */}
       <div
         onClick={openDoc}
-        className="text-base sm:text-sm cursor-pointer hover:text-primary-color"
+        className="text-base sm:text-sm cursor-pointer md:hover:text-primary-color"
       >
         {t("home.documentation")}
       </div>

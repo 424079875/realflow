@@ -25,6 +25,8 @@ import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
 import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
 import {chainInfo} from "@/utils/constants/global";
 import {setfollowAdmin} from "@/api";
+import {upDateFollowList} from "@/store/module/common";
+import {useTranslation} from "react-i18next";
 
 const strategyAddress = import.meta.env.VITE_STRATEGY_ADDRESS;
 const useCreate = () => {
@@ -34,6 +36,7 @@ const useCreate = () => {
   const envChainId = chainInfo.chainId;
   const contractAddress = useEnvFactoryAddress();
   const {getSignature} = useSignMessageHandler();
+  const {t} = useTranslation();
 
   // const payAddress = usePayTokenAddress();
   const {payAddress} = usePayTokenAddress2();
@@ -84,7 +87,7 @@ const useCreate = () => {
       await createGovContract();
 
       navigate("/explore");
-      Message.success("create.success");
+      Message.success(t("create.success"));
       setTimeout(() => {
         dispatch(resetAll());
         dispatch(setisCreateding(false));
@@ -184,6 +187,8 @@ const useCreate = () => {
       sig: getSignature(),
       space: receipt.transactionHash,
       follower: address,
+    }).then(() => {
+      dispatch(upDateFollowList());
     });
   };
   return {

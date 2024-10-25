@@ -42,7 +42,7 @@ const Button = (props: PropsWithChildren<IButton>) => {
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className={classNames(
-        "rounded-full leading-[100%] border button h-[46px] outline-0 text-text-color hover:bg-primary-color hover:text-white hover:border-transparent focus-within:border-border-color bg-global-bg float-left text-center",
+        "rounded-full leading-[100%] border button h-[46px] outline-0 text-text-color md:hover:bg-primary-color md:hover:text-white md:hover:border-transparent focus-within:border-border-color bg-global-bg float-left text-center",
         padding,
         width,
         className,

@@ -4,12 +4,15 @@ import {CreateUpload, CreateUploadDark} from "@/utils/constants/assets";
 import Loading from "../../components/library/Loading";
 import {useMemo, useState} from "react";
 import useTheme from "@/Hook/common/useTheme";
+import {Message} from "@/utils/toast";
+import {useTranslation} from "react-i18next";
 interface IUploadBox {
   imageUrl: string;
   prevent?: boolean;
   onSuccess?: (url: string) => void;
 }
 const UploadBox = (props: IUploadBox) => {
+  const {t} = useTranslation();
   const {imageUrl, onSuccess, prevent = false} = props;
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const {theme} = useTheme();
@@ -17,9 +20,12 @@ const UploadBox = (props: IUploadBox) => {
     return theme === "dark" ? CreateUploadDark : CreateUpload;
   }, [theme]);
   const onUpload = async (file: File | FileList) => {
-    //console.log(file);
+    const _file = file as File;
+    if (_file.size > 512000) {
+      return Message.error(t("common.uploadLimit"));
+    }
     setIsLoading(true);
-    const res = await uploadIPFS(file as File);
+    const res = await uploadIPFS(_file);
     onSuccess && onSuccess(res);
     setIsLoading(false);
   };
