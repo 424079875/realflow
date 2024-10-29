@@ -80,6 +80,33 @@ export const pandoraTestnetChain: Chain = {
   testnet: true,
 };
 
+export const pandoraChain: Chain = {
+  id: 140705,
+  name: "Pandora",
+  network: "Pandora",
+  // iconUrl: '	https://pioneer.etmscan.network/images/ETMP-1b80e103d94f4abdaa25463dc0d9702f.svg?vsn=d',
+  iconBackground: "#000",
+  nativeCurrency: {
+    name: "PDA",
+    symbol: "PDA",
+    decimals: 18,
+  },
+  rpcUrls: {
+    default: {
+      http: ["https://rpc.pandorachain.org"],
+      webSocket: undefined,
+    },
+    public: {
+      http: ["https://rpc.pandorachain.org"],
+      webSocket: undefined,
+    },
+  },
+  blockExplorers: {
+    default: {name: "Pandora Scan", url: "https://scan.pandorachain.org"},
+  },
+  testnet: false,
+};
+
 export const rocChain: Chain = {
   id: 8567,
   name: "Roc Testnet",
