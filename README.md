@@ -42,6 +42,11 @@ VITE_MAX_TIMELOCK_SECOND= # TODO - Follow MAXIMUM_DELAY of 'Timelock.sol'
 VITE_GRACE_DAY= # TODO - Follow GRACE_PERIOD of 'Timelock.sol'
 VITE_GRACE_HOUR= # TODO - Follow GRACE_PERIOD of 'Timelock.sol'
 VITE_GRACE_MINUTE= # TODO - Follow GRACE_PERIOD of 'Timelock.sol'
+VITE_SIGN_DATA="Welcome to SN! Click to sign in and accept the SN Terms of Service and Privacy Policy This request will not trigger a blockchain transaction or cost any gas fees."
+VITE_TESTNET_CHAIN_ID="20240727" # TODO - Testnet Chain Id
+VITE_MAINNET_CHAIN_ID="140705" # TODO - Mainnet Chain Id
+VITE_TESTNET_BASE_URL="http://52.77.129.217:8200/api/v1/" # TODO - testnet api
+VITE_MAINNET_BASE_URL="http://52.77.129.217:8200/api/v1/" # TODO - mainnet api
 ```
 
 - Go to file `src/utils/constants/global.ts`, under `chainInfo` search for related chain and provide value accordingly.

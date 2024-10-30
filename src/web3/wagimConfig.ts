@@ -8,9 +8,9 @@ import {
   walletConnectWallet,
 } from "@rainbow-me/rainbowkit/wallets";
 // import {w3wallet} from "@components/CustomWallet/W3Wallet";
-import {pandoraTestnetChain} from "./pegoChainInfo";
+import {pandoraChain} from "./pegoChainInfo";
 // import {athenaWallet} from "@/components/CustomWallet/AthenaWallet";
-export const {chains, publicClient} = configureChains([pandoraTestnetChain], [publicProvider()]);
+export const {chains, publicClient} = configureChains([pandoraChain], [publicProvider()]);
 const projectId = "f4b8af81d7f1e5c79ce171505fc86fe1"; // TODO - relavant projectId in cloud.walletconnect.com
 
 const connectors = connectorsForWallets([

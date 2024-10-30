@@ -2,8 +2,8 @@ import {PdaIcon, PegoIcon} from "./assets";
 export enum SupportedChainId {
   PEGO = 20201022,
   PEGO_TESTNET = 123456,
-  PDA = 140705,
   PDA_TESTNET = 20240727,
+  PDA_MAINNET = 140705,
   ROC = 8567,
 }
 const _chainList = {
@@ -27,16 +27,6 @@ const _chainList = {
     rpc: "https://rpc.pegotest.net",
     multicall: "0x8DC273F3BBC8F50c96c44B744499A94d91853878", // TODO - 'Multicall3.sol' contract address
   },
-  [SupportedChainId.PDA]: {
-    name: "Pandora",
-    chainId: SupportedChainId.PDA,
-    icon: PdaIcon,
-    symbol: "PDA",
-    weth: "0x367fbbb9eee044dd457199162c19e52a29fd1784", // TODO - Wrapped PDA (WPDA) contract address
-    scan: "https://scan.pandorachain.org",
-    rpc: "https://rpc.pandorachain.org",
-    multicall: "0x12362787E72cD8067660D837F40feB792e307C2b", // TODO - 'Multicall3.sol' contract address
-  },
   [SupportedChainId.PDA_TESTNET]: {
     name: "Pandora Testnet",
     chainId: SupportedChainId.PDA_TESTNET,
@@ -46,6 +36,16 @@ const _chainList = {
     scan: "https://scan-testnet.pandorachain.org",
     rpc: "https://rpc-testnet.pandorachain.org",
     multicall: "0x12362787E72cD8067660D837F40feB792e307C2b", // TODO - 'Multicall3.sol' contract address
+  },
+  [SupportedChainId.PDA_MAINNET]: {
+    name: "Pandora",
+    chainId: SupportedChainId.PDA_MAINNET,
+    icon: PdaIcon,
+    symbol: "PDA",
+    weth: "0x367FBbB9EeE044DD457199162C19e52a29fD1784", // TODO - Wrapped PDA (WPDA) contract address
+    scan: "https://scan.pandorachain.org",
+    rpc: "https://rpc.pandorachain.org",
+    multicall: "0xB76c48a60f125d57C734A0b1a871F7067a541DC6", // TODO - 'Multicall3.sol' contract address
   },
   [SupportedChainId.ROC]: {
     name: "ROC",
