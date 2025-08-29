@@ -6,6 +6,8 @@ import dao from "./dao";
 import proposals from "./proposals";
 import setting from "./setting";
 import explore from "./explore";
+import trade from "./trade";
+import mine from "./mine";
 export default {
   header,
   home,
@@ -15,4 +17,6 @@ export default {
   proposals,
   setting,
   explore,
+  trade,
+  mine,
 };

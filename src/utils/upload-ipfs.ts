@@ -8,23 +8,12 @@ const reqUrl = import.meta.env.VITE_PINATA_URL;
 export const uploadIPFS: (file: File) => Promise<string> = async (file: File) => {
   const formData = new FormData();
   formData.append("file", file);
-  // formData.append("stream-channels", "true");
-  // formData.append("pin", "false");
-  // formData.append("wrap-with-directory", "false");
-  // formData.append("progress", "false");
   try {
-    const res = await axios.post<IUploadIPFS>(
-      "https://test-ipfs-content.hermodbridge.lat/api/v0/add?stream-channels=true&pin=true&wrap-with-directory=false&progress=false",
-      formData,
-      {
-        headers: {
-          "Content-Type": `multipart/form-data;`,
-          // pinata_api_key: key,
-          // pinata_secret_api_key: secretKey,
-        },
+    const res = await axios.post<IUploadIPFS>("https://ipfs.realflow.cc/api/v0/add", formData, {
+      headers: {
+        "Content-Type": `multipart/form-data;`,
       },
-    );
-    // console.log(res.data);
+    });
     return `${reqUrl}${res.data.Hash}`;
   } catch (error) {
     //console.log(error);

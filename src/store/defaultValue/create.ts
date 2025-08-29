@@ -1,14 +1,25 @@
 import {ICreatingStepItem, IExecution, IProfile, IStrategies, IVotings} from "@/type/store/create";
 
 export const profileDefaultValue: IProfile = {
-  name: "",
-  avatar: "",
-  background: "",
-  about: "",
+  projectChineseName: "",
+  projectEnglishName: "",
+  projectSymbol: "",
+  projectLogo: "",
+  releaseCount: 0,
+  releaseToken: "",
+  releaseAmount: 0,
+  releaseMinAmount: "",
+  releaseMaxAmount: "",
+  expectedRevenueCn: "",
+  expectedRevenueEn: "",
+  releaseStartTime: "",
+  releaseEndTime: "",
+  projectStartTime: "",
+  projectEndTime: "",
   website: "",
-  telegram: "",
-  twitter: "",
-  discord: "",
+  descriptionEn: "",
+  descriptionCn: "",
+  evidence: "",
 };
 
 export const strategiesDefaultValue: IStrategies = {

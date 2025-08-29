@@ -5,6 +5,8 @@ export enum SupportedChainId {
   PDA_TESTNET = 20240727,
   PDA_MAINNET = 140705,
   ROC = 8567,
+  BSC_TESTNET = 97,
+  BSC_MAINNET = 56,
 }
 const _chainList = {
   [SupportedChainId.PEGO]: {
@@ -56,6 +58,26 @@ const _chainList = {
     scan: "https://roacscan.com",
     rpc: "https://node.rocaggregationchn.com",
     multicall: "0xf4d7D811E0Eb39c2e5A502838e192494966d5334", // TODO - 'Multicall3.sol' contract address
+  },
+  [SupportedChainId.BSC_MAINNET]: {
+    name: "BSC",
+    chainId: SupportedChainId.BSC_MAINNET,
+    icon: PegoIcon,
+    symbol: "BNB",
+    weth: "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c", // TODO - Wrapped PDA (WPDA) contract address
+    scan: "https://bscscan.com/",
+    rpc: "https://bsc-dataseed1.binance.org",
+    multicall: "0xcA11bde05977b3631167028862bE2a173976CA11", // TODO - 'Multicall3.sol' contract address
+  },
+  [SupportedChainId.BSC_TESTNET]: {
+    name: "BSC",
+    chainId: SupportedChainId.BSC_TESTNET,
+    icon: PegoIcon,
+    symbol: "tBNB",
+    weth: "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd", // TODO - Wrapped PDA (WPDA) contract address
+    scan: "https://roacscan.com",
+    rpc: "https://node.rocaggregationchn.com",
+    multicall: "0xcA11bde05977b3631167028862bE2a173976CA11", // TODO - 'Multicall3.sol' contract address
   },
 };
 const _chainId: SupportedChainId =

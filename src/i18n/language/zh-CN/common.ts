@@ -28,4 +28,18 @@ export default {
   search: "搜索",
   copySuc: "复制成功!",
   uploadLimit: "文件最高支持512KB",
+  status: "状态",
+  operate: "操作",
+  success: "成功",
+  fail: "失败",
+  detail: "详情",
+
+  available: "可用",
+  release: "发布",
+  investment: "投资",
+  transaction: "交易",
+  document: "文档",
+  about: "关于",
+  privacyPolicy: "隐私政策",
+  inputPureLettersErr: "只能输入字母",
 };

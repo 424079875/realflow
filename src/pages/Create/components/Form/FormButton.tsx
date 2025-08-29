@@ -1,13 +1,12 @@
 import {useTranslation} from "react-i18next";
 import Button from "@/components/library/Button";
-import {useAppDispatch, useAppSelector} from "@/store/hook";
-import {setCurrentStep, setMaxNextStep} from "@/store/module/create";
 import {useMemo} from "react";
 import {Message} from "@/utils/toast";
 import classNames from "classnames";
 interface IFormButton {
   nextText?: string;
   isNext: boolean;
+  loading?: boolean;
   classNmae?: string;
   isTrasnlation?: boolean;
   tips?: string;
@@ -16,13 +15,12 @@ interface IFormButton {
   beforeNext?: () => void;
 }
 const FormButton = (props: IFormButton) => {
-  const dispatch = useAppDispatch();
-  const currentStep = useAppSelector((state) => state.create.currentStep);
   const {
     isNext,
     nextText,
     classNmae = "",
     disabled = false,
+    loading = false,
     isTrasnlation = true,
     tips = "create.reuqire",
     handleNext,
@@ -38,21 +36,20 @@ const FormButton = (props: IFormButton) => {
   const onNext = () => {
     //console.log("123123");
     if (!isNext) return Message.error(tipsMessage);
-    if (disabled) return;
+    if (disabled || loading) return;
     if (handleNext) {
       return handleNext();
     }
     beforeNext && beforeNext();
-    dispatch(setCurrentStep(currentStep + 1));
-    dispatch(setMaxNextStep(currentStep + 1));
   };
   return (
     <Button
       className={classNames(
-        "min-w-[152px] h-[56px] rounded-xl bg-primary-color border-none text-white",
-        !isNext ? "!bg-btn-disabled-color md:hover:!bg-btn-disabled-color" : "",
+        "w-[440px] h-[42px] rounded-xl bg-gradient-to-r from-[#040CAF] to-[#6A71FF] border-none text-white",
+        !isNext ? "!bg-btn-disabled-color md:hover:!bg-btn-disabled-color opacity-60" : "",
         classNmae,
       )}
+      loading={loading}
       disabled={disabled}
       onClick={onNext}
     >

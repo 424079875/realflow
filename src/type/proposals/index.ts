@@ -14,4 +14,4 @@ export interface IProposalsDetail extends IGraphGovernorProposal {
   };
 }
 
-export type IStatus = "Any" | "Active" | "Pending" | "Closed";
+export type IStatus = "" | "0" | "1" | "2" | "3";

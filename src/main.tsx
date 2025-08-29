@@ -4,6 +4,7 @@ import App from "./App.tsx";
 import "./i18n/index.ts";
 import "./index.css";
 import "@rainbow-me/rainbowkit/styles.css";
+import "antd/dist/reset.css";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />

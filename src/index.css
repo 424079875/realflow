@@ -4,7 +4,7 @@
 :root {
   --primary-color: #778bff;
   --nav-color: white;
-  --bg-color: #f5f8ff;
+  --bg-color: #fff;
   --text-color: #1b1f33;
   --link-color: #1b1f33;
   --content-color: rgba(17, 17, 17, 0.8);
@@ -91,9 +91,13 @@ h5 {
   font-size: 14px;
   font-weight: 500;
 }
+p {
+  margin-bottom: 0 !important;
+}
 input {
   background: transparent;
 }
+
 .mono {
   font-family:
     Space Mono,

@@ -2,6 +2,7 @@ import i18n from "i18next";
 import {initReactI18next} from "react-i18next";
 import en from "./language/en";
 import zh from "./language/zh-CN";
+import zhHK from "./language/zh-HK";
 
 const resources = {
   en: {
@@ -9,6 +10,9 @@ const resources = {
   },
   "zh-CN": {
     translation: zh,
+  },
+  "zh-HK": {
+    translation: zhHK,
   },
 };
 

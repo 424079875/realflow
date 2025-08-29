@@ -25,9 +25,9 @@ const FormItem = (props: PropsWithChildren<IFormItem>) => {
     tipText = "",
   } = props;
   return (
-    <div className={classNames("mb-6 flex-1", className)}>
-      <div className="flex items-center justify-start gap-2">
-        {label && <p className="text-[12px]">{`${t(label)} ${isRequire ? "*" : ""}`}</p>}
+    <div className={classNames("mb-6 flex-1 flex", className)}>
+      <div className="flex items-center justify-start gap-2 max-w-[105px] w-full pr-3">
+        {label && <p className="text-sm text-[#303132]">{`${t(label)} ${isRequire ? "*" : ""}`}</p>}
         {tipText && (
           <ToolTip
             className="max-w-xs"
@@ -41,16 +41,23 @@ const FormItem = (props: PropsWithChildren<IFormItem>) => {
           </ToolTip>
         )}
       </div>
-      {children && (
-        <div
-          className={classNames("relative mt-2", error ? " border-border-error text-error" : "")}
-        >
-          {children}
-        </div>
-      )}
-      {error && (
-        <span className="block pt-1 text-error">{isTranslation ? t(errorMsg) : errorMsg}</span>
-      )}
+      <div className="w-full">
+        {children && (
+          <div
+            className={classNames(
+              "relative w-full",
+              error ? " border-border-error text-error" : "",
+            )}
+          >
+            {children}
+          </div>
+        )}
+        {error && (
+          <span className="block pt-1 text-error text-xs absolute">
+            {isTranslation ? t(errorMsg) : errorMsg}
+          </span>
+        )}
+      </div>
     </div>
   );
 };

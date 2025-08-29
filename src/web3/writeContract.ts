@@ -5,7 +5,7 @@ import {
   getPublicClient,
   getAccount,
 } from "@wagmi/core";
-import {parseGwei} from "viem";
+// import {parseGwei} from "viem";
 
 export interface IWriteContact {
   contractAddress: string;
@@ -36,8 +36,8 @@ const writeContractUtil = async ({
     functionName: functionName,
     args: args,
     gas: gas,
-    maxFeePerGas: parseGwei("800"),
-    maxPriorityFeePerGas: parseGwei("50"),
+    // maxFeePerGas: parseGwei("800"),
+    // maxPriorityFeePerGas: parseGwei("50"),
   });
   const {hash} = await writeContract(request);
   const receipt = await waitForTransaction({hash});

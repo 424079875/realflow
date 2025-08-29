@@ -1,17 +1,48 @@
 import {ConnectButton} from "@rainbow-me/rainbowkit";
 import Button from "../../library/Button";
-import {HiOutlineArrowLeftOnRectangle} from "react-icons/hi2";
-import AccountModal, {IAccountModalRef} from "./AccountModal";
-import {useRef} from "react";
 import UserButton from "./UserButton";
 import {useTranslation} from "react-i18next";
-
+import {Dropdown, MenuProps} from "antd";
+import {Link} from "react-router-dom";
+import {disconnect} from "wagmi/actions";
+import {IoWallet} from "react-icons/io5";
 const CustomButton = () => {
   const {t} = useTranslation();
-  const accountModalRef = useRef<IAccountModalRef>(null);
-  const opemAccountModal = () => {
-    accountModalRef.current?.open();
-  };
+
+  const items: MenuProps["items"] = [
+    {
+      key: "1",
+      label: (
+        <Link to="/mine/project">
+          <div className="w-full text-center py-1 border-b">{t("header.myProjects")}</div>
+        </Link>
+      ),
+    },
+    {
+      key: "2",
+      label: (
+        <Link to="/mine/sell">
+          <div className="w-full text-center py-1 border-b">{t("header.mySell")}</div>
+        </Link>
+      ),
+    },
+    {
+      key: "3",
+      label: (
+        <Link to="/mine/order">
+          <div className="w-full text-center py-1 border-b">{t("header.orderHistory")}</div>
+        </Link>
+      ),
+    },
+    {
+      key: "4",
+      label: (
+        <div className="w-full text-center py-1" onClick={() => disconnect()}>
+          {t("header.logout")}
+        </div>
+      ),
+    },
+  ];
   return (
     <ConnectButton.Custom>
       {({account, chain, openConnectModal, mounted}) => {
@@ -24,10 +55,13 @@ const CustomButton = () => {
                 return (
                   <Button
                     onClick={openConnectModal}
-                    className="rounded-lg !h-[36px]  bg-nav-bg dark:border-white/20"
+                    className="flex max-lg:!p-0 items-center gap-2 rounded-xl !h-[44px]  bg-nav-bg border-none"
                   >
-                    <span className="hidden sm:block text-sm">{t("header.connect")}</span>
-                    <HiOutlineArrowLeftOnRectangle size={20} className="sm:hidden inline-block" />
+                    <IoWallet size={24} />
+                    <span className="hidden lg:block text-base font-bold">
+                      {t("header.connect")}
+                    </span>
+                    {/* <HiOutlineArrowLeftOnRectangle size={20} className="sm:hidden inline-block" /> */}
                   </Button>
                 );
               }
@@ -42,17 +76,21 @@ const CustomButton = () => {
               //connect
               return (
                 <div style={{display: "flex", gap: 12}}>
-                  <UserButton
-                    onClick={opemAccountModal}
-                    className="rounded-lg !h-[36px] bg-nav-bg dark:border-white/20"
-                    address={account.address}
-                    displayName={account.displayName}
-                  />
-                  <AccountModal
+                  <Dropdown menu={{items}} placement="bottom" arrow>
+                    <div>
+                      <UserButton
+                        className="rounded-xl !h-[44px] bg-nav-bg max-lg:!p-0 border-none"
+                        address={account.address}
+                        displayName={account.displayName}
+                      />
+                    </div>
+                  </Dropdown>
+
+                  {/* <AccountModal
                     ref={accountModalRef}
                     address={account.address}
                     displayName={account.displayName}
-                  />
+                  /> */}
                 </div>
               );
             })()}

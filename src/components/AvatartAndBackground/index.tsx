@@ -18,7 +18,7 @@ const AvatartAndBackground = (props: IAvatarAndBackground) => {
   };
 
   return (
-    <div className={classNames("mb-6", className)}>
+    <div className={classNames(className)}>
       {/* <BackgroundUpload
         bannerHegith={bannerHeight}
         prevent={preventBg}

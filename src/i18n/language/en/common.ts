@@ -28,4 +28,18 @@ export default {
   search: "Search",
   copySuc: "Copy successfully!",
   uploadLimit: "The maximum supported file size is 512KB",
+  status: "Status",
+  operate: "Operate",
+  success: "Success",
+  fail: "Fail",
+  detail: "Detail",
+
+  available: "Available",
+  release: "Release",
+  investment: "Investment",
+  transaction: "Transaction",
+  document: "Document",
+  about: "About",
+  privacyPolicy: "Privacy policy",
+  inputPureLettersErr: "Only letters can be entered",
 };

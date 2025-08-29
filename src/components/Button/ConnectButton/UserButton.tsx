@@ -1,9 +1,8 @@
-import React, {AnchorHTMLAttributes, useMemo} from "react";
+import React, {AnchorHTMLAttributes} from "react";
 import Button from "../../library/Button";
 import {HiOutlineArrowTopRightOnSquare} from "react-icons/hi2";
-import {useMediaQuery} from "usehooks-ts";
-import {getAddressAvatar} from "@/utils/getAvatar";
 import classNames from "classnames";
+import {IoWallet} from "react-icons/io5";
 interface IUserButton extends AnchorHTMLAttributes<HTMLButtonElement> {
   address: string;
   displayName: string;
@@ -13,16 +12,7 @@ interface IUserButton extends AnchorHTMLAttributes<HTMLButtonElement> {
 }
 const UserButton = (props: IUserButton) => {
   // const dispatch = useAppDispatch();
-  const {
-    avatar,
-    displayName,
-    address,
-    external = false,
-    className = "",
-    defaultButton = false,
-    onClick,
-  } = props;
-  const matches = useMediaQuery("(min-width: 544px)");
+  const {displayName, external = false, className = "", defaultButton = false, onClick} = props;
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     onClick && onClick(e);
   };
@@ -31,19 +21,13 @@ const UserButton = (props: IUserButton) => {
   //     dispatch(setProfileItem({avatar: getAddressSpceAvatar(address)}));
   //   }
   // }, [address, dispatch]);
-  const avatarUrl = useMemo(() => {
-    return avatar ? avatar : getAddressAvatar(address);
-  }, [avatar, address]);
   return (
-    <Button
-      buttonType={defaultButton ? "defaut" : matches ? "defaut" : "circle"}
-      className={className}
-      onClick={handleClick}
-    >
+    <Button className={className} onClick={handleClick}>
       <div className="flex justify-center items-center gap-2">
-        <img className="w-[18px] h-[18px] rounded-full" src={avatarUrl} alt="" />
+        {/* <img className="w-[18px] h-[18px] rounded-full" src={avatarUrl} alt="" /> */}
+        <IoWallet size={24} />
         <span
-          className={classNames(" sm:block text-sm pb-[2px]", defaultButton ? "block" : "hidden")}
+          className={classNames(" sm:block text-sm font-bold", defaultButton ? "block" : "hidden")}
         >
           {displayName}
         </span>

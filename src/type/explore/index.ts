@@ -1,6 +1,16 @@
-import {IIExploreItem} from "../graph";
-import {IProfile} from "../store/create";
-type IExp = Omit<IIExploreItem, "metadata">;
-export interface IExplore extends IExp {
-  metadata: IProfile;
+import {IToken} from "../common";
+
+export interface IExplore {
+  releaseID: string;
+  projectSymbol: string;
+  projectLogo: string;
+  releasePrice: string;
+  releaseAmount: string;
+  currentReleaseAmount: string;
+  expectedRevenueEn: string;
+  expectedRevenueCn: string;
+  status: number;
+  priceUnit: number;
+  releaseAssetUnit: number;
+  releaseToken: IToken;
 }

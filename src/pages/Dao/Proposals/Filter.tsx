@@ -5,19 +5,23 @@ import {IStatus} from "@/type/proposals";
 const statusList: IFilteItem[] = [
   {
     label: "dao.proposals.status.any",
-    value: "Any",
+    value: "",
   },
   {
-    label: "dao.proposals.status.pending",
-    value: "Pending",
+    label: "explore.pending",
+    value: "0",
   },
   {
-    label: "dao.proposals.status.active",
-    value: "Active",
+    label: "explore.inProgress",
+    value: "1",
   },
   {
-    label: "dao.proposals.status.close",
-    value: "Closed",
+    label: "explore.ongoing",
+    value: "2",
+  },
+  {
+    label: "explore.ended",
+    value: "3",
   },
 ];
 
@@ -35,17 +39,16 @@ export default function Filter({status, changeStatua}: IFilter) {
   }, [status]);
   const changeStatus = (item: IFilteItem) => {
     setCurrentStatus(item);
-    console.log("item.value", item.value);
     changeStatua(item.value!);
   };
   return (
-    <div className="w-full max-w-fit">
+    <div className="w-full max-w-full">
       <Popover className="relative">
         {() => (
           <>
-            <Popover.Button className="outline-none">
-              <div className="flex items-center justify-center pr-4 py-1.5">
-                <FilterItem label={currentStatus.label} />
+            <Popover.Button className="outline-none w-full bg-white rounded-md">
+              <div className="w-full  flex items-center text-sm justify-between px-4 py-1.5">
+                <FilterItem label={currentStatus.label} showDown />
               </div>
             </Popover.Button>
             <Transition

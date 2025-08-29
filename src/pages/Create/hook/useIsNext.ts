@@ -15,21 +15,14 @@ const useIsNext = () => {
   const execution = useAppSelector((state) => state.create.execution);
   const {parseTime} = useTimeLock();
   const profileIsNext = useMemo(() => {
-    if (!profile.name) {
+    const {website, ...restProfile} = profile;
+    if (Object.values(restProfile).some((value) => value === "" || value === 0 || value === null)) {
       return false;
     }
     if (profile.website.length > 0 && !profile.website.startsWith("http")) {
       return false;
     }
-    if (profile.telegram.length > 0 && !profile.telegram.startsWith("https://t.me/")) {
-      return false;
-    }
-    if (profile.twitter.length > 0 && !profile.twitter.startsWith("https://twitter.com/")) {
-      return false;
-    }
-    if (profile.discord.length > 0 && !profile.discord.startsWith("https://discord.com/")) {
-      return false;
-    }
+
     return true;
   }, [profile]);
   const strategiesIsNext = useMemo(() => {

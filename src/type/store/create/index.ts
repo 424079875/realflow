@@ -1,12 +1,23 @@
 export interface IProfile {
-  name: string;
-  avatar: string;
-  background: string;
-  about: string;
+  projectChineseName: string;
+  projectEnglishName: string;
+  projectSymbol: string;
+  projectLogo: string;
+  releaseCount: number;
+  releaseToken: string;
+  releaseAmount: number;
+  releaseMinAmount: string;
+  releaseMaxAmount: string;
+  expectedRevenueEn: string;
+  expectedRevenueCn: string;
+  releaseStartTime: string;
+  releaseEndTime: string;
+  projectStartTime: string;
+  projectEndTime: string;
   website: string;
-  twitter: string;
-  discord: string;
-  telegram: string;
+  descriptionEn: string;
+  descriptionCn: string;
+  evidence: string;
 }
 
 export interface IStrategies {

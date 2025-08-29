@@ -25,7 +25,6 @@ import usePayTokenAddress2 from "@/Hook/common/usePayTokenAddress2";
 import useSignMessageHandler from "@/Hook/common/useSignMessageHandler";
 import {chainInfo} from "@/utils/constants/global";
 import {setfollowAdmin} from "@/api";
-import {upDateFollowList} from "@/store/module/common";
 import {useTranslation} from "react-i18next";
 
 const strategyAddress = import.meta.env.VITE_STRATEGY_ADDRESS;
@@ -77,7 +76,6 @@ const useCreate = () => {
   }, [profile, dispatch]);
   const createGov = async () => {
     try {
-      console.log(getSignature(import.meta.env.VITE_SIGN_DATA));
       //console.log(createInfo);
       //step1 approve
       await checkApprove();
@@ -187,9 +185,7 @@ const useCreate = () => {
       sig: getSignature(),
       space: receipt.transactionHash,
       follower: address,
-    }).then(() => {
-      dispatch(upDateFollowList());
-    });
+    }).then(() => {});
   };
   return {
     createGov,

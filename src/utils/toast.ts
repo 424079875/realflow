@@ -1,9 +1,7 @@
 import {toast} from "react-hot-toast";
-
 interface IToastOptions {
   duration: number;
 }
-
 export const Message = {
   success: (message: string, option?: IToastOptions) => {
     toast.success(message, option);

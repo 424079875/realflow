@@ -1,11 +1,11 @@
+import {NoData} from "@/utils/constants/assets";
 import {useTranslation} from "react-i18next";
-import {HiOutlineExclamationCircle} from "react-icons/hi";
 
 const Empty = ({tips}: {tips?: string}) => {
   const {t} = useTranslation();
   return (
-    <div className="flex items-center justify-start w-full gap-2 text-text-color">
-      <HiOutlineExclamationCircle size={20} />
+    <div className="flex flex-col lg:pt-32 max-lg:pt-20 items-center justify-center w-full gap-2 text-text-color">
+      <img src={NoData} width={156} alt="" />
       <span>{t(tips ? tips : "dao.empty")}</span>
     </div>
   );

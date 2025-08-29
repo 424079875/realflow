@@ -28,3 +28,15 @@ export interface IChainInfo {
   weth: string;
   scan: string;
 }
+
+export interface IToken {
+  id: number;
+  decimals: number;
+  imageUrl: string;
+  address: string;
+  createdAt: string;
+  name: string;
+  symbol: string;
+  totalSupply: string;
+  updatedAt: string;
+}

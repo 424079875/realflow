@@ -2,7 +2,6 @@ import {BrowserRouter, Routes, Route} from "react-router-dom";
 import {Suspense, FC, lazy} from "react";
 import Home from "@/pages/Home/Home2";
 import RootLayout from "@/components/Layout/RootLayout";
-import DaoLayout from "@/components/Layout/DaoLayout";
 import RouterLoading from "./Loading";
 interface IRoute {
   path: string;
@@ -29,34 +28,28 @@ const MyRoute: FC = () => {
           component: lazy(() => import("@/pages/Create")),
         },
         {
-          path: "/timeline",
-          component: lazy(() => import("@/pages/Timeline")),
+          path: "/trade",
+          component: lazy(() => import("@/pages/Trade")),
         },
         {
-          path: "/:id",
-          component: DaoLayout,
-          children: [
-            {
-              path: "/:id",
-              component: lazy(() => import("@/pages/Dao/Proposals")),
-            },
-            // {
-            //   path: "/:id/proposals",
-            //   component: lazy(() => import("@/pages/Dao/Proposals")),
-            // },
-            {
-              path: "/:id/treasury",
-              component: lazy(() => import("@/pages/Dao/Treasury")),
-            },
-            {
-              path: "/:id/member",
-              component: lazy(() => import("@/pages/Dao/Member")),
-            },
-            {
-              path: "/:id/settings",
-              component: lazy(() => import("@/pages/Dao/Settings")),
-            },
-          ],
+          path: "/sell",
+          component: lazy(() => import("@/pages/Trade/Sell")),
+        },
+        {
+          path: "/mine/project",
+          component: lazy(() => import("@/pages/Mine/Project")),
+        },
+        {
+          path: "/mine/sell",
+          component: lazy(() => import("@/pages/Mine/Sell")),
+        },
+        {
+          path: "/mine/order",
+          component: lazy(() => import("@/pages/Mine/Order")),
+        },
+        {
+          path: "/invest/:id",
+          component: lazy(() => import("@/pages/Explore/Detail")),
         },
         // {
         //   path: "/setting",
@@ -72,15 +65,6 @@ const MyRoute: FC = () => {
         //     },
         //   ],
         // },
-
-        {
-          path: "/:id/create",
-          component: lazy(() => import("@/pages/Proposals/Create")),
-        },
-        {
-          path: "/:id/proposals/:proposalsId",
-          component: lazy(() => import("@/pages/Proposals/Detail")),
-        },
       ],
     },
     {

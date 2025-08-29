@@ -6,3 +6,39 @@
 .btnDescription {
   padding: 0 10px 0 0;
 }
+:where(.css-dev-only-do-not-override-hheztt).ant-btn-variant-solid {
+  background-color: #1677ff !important;
+}
+.ant-btn-variant-solid {
+  background-color: #1677ff !important;
+  color: #fff !important;
+}
+
+#_rht_toaster {
+  z-index: 99999 !important;
+}
+
+/* 自定义光标动画 */
+@keyframes smooth-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.animate-blink {
+  animation: smooth-blink 1.2s ease-in-out infinite;
+  border-right-width: 3px;
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+/* 移动端优化 */
+@media (max-width: 640px) {
+  .text-blue {
+    display: inline-block; /* 防止换行问题 */
+    padding-left: 2px; /* 保持字母间距 */
+  }
+}

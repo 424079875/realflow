@@ -2,6 +2,10 @@ import {Popover, Transition} from "@headlessui/react";
 import {Fragment} from "react";
 import {HiOutlineGlobeAlt} from "react-icons/hi2";
 import {useTranslation} from "react-i18next";
+import {useAppSelector} from "@/store/hook";
+import "dayjs/locale/zh-cn";
+import "dayjs/locale/zh-HK";
+import dayjs from "dayjs";
 const languageList = [
   {
     label: "English",
@@ -11,22 +15,33 @@ const languageList = [
     label: "简体中文",
     value: "zh-CN",
   },
+  {
+    label: "繁体中文",
+    value: "zh-HK",
+  },
 ];
 export default function LanguageButton() {
   const {i18n} = useTranslation();
+  const isPc = useAppSelector((state) => state.common.isPc);
   const changeLanguate = (lang: string) => {
-    //console.log(i18n);
+    // console.log(i18n);
     i18n.changeLanguage(lang);
+    dayjs.locale("zh-cn");
     localStorage.setItem("lang", lang);
   };
   return (
-    <div className="w-full max-w-fit">
+    <div className="w-full max-w-fit h-6">
       <Popover className="relative">
         {() => (
           <>
             <Popover.Button className="outline-none">
-              <div className="flex items-center justify-center w-[36px] h-[36px] border rounded-lg md:hover:bg-primary-color md:hover:text-white dark:border-white/20">
-                <HiOutlineGlobeAlt size={14} />
+              <div className="flex items-center justify-center font-bold text-sm md:hover:text-[#656DFD] lg:text-white">
+                <HiOutlineGlobeAlt size={24} />
+                {isPc && (
+                  <div className=" ml-2">
+                    {languageList.find((item) => item.value === i18n.language)?.label}
+                  </div>
+                )}
               </div>
             </Popover.Button>
             <Transition

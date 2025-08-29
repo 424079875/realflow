@@ -63,3 +63,104 @@ export const unfollow = async (data: object) => {
     throw error;
   }
 };
+
+//
+export const verifyToken = async (data: object) => {
+  try {
+    const response = await apiClient.post("auth/verify", data);
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const createProject = async (data: object) => {
+  try {
+    const response = await apiClient.post("project/create", data);
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const getTokenList = async (data: object) => {
+  try {
+    const response = await apiClient.get("token/list", {params: data});
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const getSellTokenList = async (data: object) => {
+  try {
+    const response = await apiClient.get("token/sell/list", {params: data});
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const getInvestList = async (data: object) => {
+  try {
+    const response = await apiClient.get("invest/list", {params: data});
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const getMarkettList = async (data: object) => {
+  try {
+    const response = await apiClient.get("market/list", {params: data});
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const getUserProjectList = async (data: object) => {
+  try {
+    const response = await apiClient.get("user/project/list", {params: data});
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const getUserSellList = async (data: object) => {
+  try {
+    const response = await apiClient.get("user/sell/list", {params: data});
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const getUserOrderList = async (data: object) => {
+  try {
+    const response = await apiClient.get("user/order/list", {params: data});
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+export const getInvestDetail = async (releaseId: string) => {
+  try {
+    const response = await apiClient.get(`/invest/details/${releaseId}`);
+    return response;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};

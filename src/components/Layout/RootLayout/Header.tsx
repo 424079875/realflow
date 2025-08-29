@@ -1,43 +1,76 @@
 import {HiBars3BottomLeft} from "react-icons/hi2";
-import {useMediaQuery} from "usehooks-ts";
-import {useMemo} from "react";
 import ConnectButton from "../../Button/ConnectButton";
-import ThemeToggle from "../../ThemeToggle";
 import LanguageButton from "../../LanguageButton";
 import classNames from "classnames";
 import "./style.css";
+import {LogoWhite} from "@/utils/constants/assets";
+import {Link, useMatch} from "react-router-dom";
+import {useAppSelector} from "@/store/hook";
+import {useTranslation} from "react-i18next";
 interface IHeader {
-  showAside: boolean;
-  asidePadding: boolean;
   changeAside: () => void;
 }
-const Header = ({showAside, asidePadding, changeAside}: IHeader) => {
-  const matches = useMediaQuery("(min-width: 1012px)");
-  //console.log("matches", matches);
-  const showThemeToggle = useMemo(() => {
-    if (showAside && !matches) {
-      return false;
-    }
-    return true;
-  }, [matches, showAside]);
+const Header = ({changeAside}: IHeader) => {
+  const {t} = useTranslation();
+  const isPc = useAppSelector((state) => state.common.isPc);
+  const pageNavList = [
+    {
+      label: "common.release",
+      path: "/create",
+    },
+    {
+      label: "common.investment",
+      path: "/explore",
+    },
+    {
+      label: "common.transaction",
+      path: "/trade",
+    },
+    {
+      label: "common.document",
+      path: "#",
+    },
+  ];
   return (
     <header
       className={classNames(
-        "h-[60px] fixed z-[20]  bg-nav-bg top-0 right-0 text-text-color px-6 left_transtion",
-        asidePadding ? "left-[72px]" : "left-0",
+        "w-full lg:h-[66px] max-lg:h-[54px] fixed z-[10001]   top-0 right-0 text-text-color ",
+        isPc ? "px-12 bg-gradient-to-r from-[#020766] to-[#040ECC]" : "bg-white px-5",
       )}
     >
       <div className="w-full h-full flex justify-between items-center">
         <div className="flex items-center gap-6">
-          <HiBars3BottomLeft size={20} className="block lg:hidden" onClick={changeAside} />
-          <a href="/" className=" text-xl" style={{letterSpacing: 2}}>
-            THEMIS
+          <a href="/" className="text-lg font-bold flex lg:text-white" style={{letterSpacing: 2}}>
+            <img className="w-[32px] mr-2" src={LogoWhite} alt="" />
+            <span>RealFlow</span>
           </a>
         </div>
-        <div className="flex items-center gap-2">
+        <div className=""></div>
+        <div
+          className={classNames(
+            "flex items-center justify-around font-bold gap-16",
+            isPc ? "" : "hidden",
+          )}
+        >
+          {pageNavList.map((item, index) => (
+            <Link to={`${item.path}`} key={`${item.path}-${index}-link`}>
+              <span
+                className={classNames(
+                  "text-sm lg:text-base lg:text-white lg:hover:text-[#DBA740]",
+                  useMatch(item.path) ? "!text-[#DBA740]" : "",
+                )}
+              >
+                {t(item.label)}
+              </span>
+            </Link>
+          ))}
+        </div>
+        <div className="flex items-center gap-4 lg:gap-12">
           <ConnectButton />
           <LanguageButton />
-          {showThemeToggle && <ThemeToggle />}
+          {!isPc && (
+            <HiBars3BottomLeft size={24} className="block lg:hidden" onClick={changeAside} />
+          )}
         </div>
       </div>
     </header>

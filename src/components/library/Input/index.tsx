@@ -14,6 +14,7 @@ interface IInput extends AnchorHTMLAttributes<HTMLInputElement> {
   append?: React.ReactNode;
   maxLength?: number;
   unitClick?: React.MouseEventHandler<HTMLSpanElement>;
+  placeholder?: string;
 }
 const Input = (props: IInput) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -53,8 +54,8 @@ const Input = (props: IInput) => {
   return (
     <div
       className={classNames(
-        "flex items-center border text-text-color font-normal rounded-xl bg-nav-bg shadow-orange-50 border-transparent",
-        isFocus && !error ? "!border-primary-color" : "",
+        "flex items-center border text-text-color font-normal rounded-md bg-nav-bg border-[#DADADA]",
+        isFocus && !error ? "!border-[#6D73D7]" : "",
         error ? "!border-border-error focus:!border-border-error !text-error" : "",
         disabled ? "cursor-not-allowed" : "cursor-auto",
         className,
@@ -69,7 +70,7 @@ const Input = (props: IInput) => {
         ref={inputRef}
         {...reset}
         className={classNames(
-          `block p-4 ring-0 outline-none w-full border-transparent`,
+          `block p-4 ring-0 outline-none w-full border-transparent text-sm`,
           unit ? "pr-2" : "",
           disabled ? "cursor-not-allowed" : "cursor-auto",
         )}

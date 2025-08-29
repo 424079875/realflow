@@ -20,7 +20,7 @@ For project deployment, execute `npm run build` and a folder name `dist` will be
 - Open `.env` file and provide value accordingly.
 
 ```
-VITE_ENV="" # TODO - 'dev' for testnet, 'prod' for mainnet
+VITE_ENV="dev" # TODO - 'dev' for testnet, 'prod' for mainnet
 VITE_PINATA_URL="" # TODO - gateway of Pinata account
 VITE_PINATA_API_KEY="" # TODO - get it from https://www.pinata.cloud/
 VITE_PINATA_API_SECRET="" # TODO - get it from https://www.pinata.cloud/
@@ -45,7 +45,7 @@ VITE_GRACE_MINUTE= # TODO - Follow GRACE_PERIOD of 'Timelock.sol'
 VITE_SIGN_DATA="" # TODO - Sign text
 VITE_TESTNET_CHAIN_ID="" # TODO - Testnet Chain Id
 VITE_MAINNET_CHAIN_ID="" # TODO - Mainnet Chain Id
-VITE_TESTNET_BASE_URL="" # TODO - testnet api
+VITE_TESTNET_BASE_URL="https://api.realflow.cc/v1/" # TODO - testnet api
 VITE_MAINNET_BASE_URL="" # TODO - mainnet api
 ```
 
